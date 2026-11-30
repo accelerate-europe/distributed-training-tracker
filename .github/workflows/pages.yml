@@ -1,0 +1,51 @@
+# Builds the tracker from src/ and data/record.json, checks the page and, on main, publishes it to GitHub Pages.
+# Pages: Settings > Pages > Source: GitHub Actions; custom domain distributed-training.accelerate-europe.org; Enforce HTTPS.
+name: pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+# Least privilege: the build reads the repository; only deploy may publish to Pages.
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build the page
+        working-directory: src
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          python3 build.py --public ../data/record.json "$RUNNER_TEMP/site/index.html" --site
+          touch "$RUNNER_TEMP/site/.nojekyll"
+      - name: Check the page
+        run: |
+          f="$RUNNER_TEMP/site/index.html"
+          grep -q 'window.__SNAP=' "$f"
+          grep -q 'var CITE_URL="https://distributed-training.accelerate-europe.org/"' "$f"
+          if grep -q 'noindex' "$f"; then echo "the page asks search engines not to list it" >&2; exit 1; fi
+          if grep -qE '"(review|ruleDraft|pred|predWhy|scopeNote)":' "$f"; then echo "an internal field reached the page" >&2; exit 1; fi
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    if: github.repository == 'accelerate-europe/distributed-training-tracker' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

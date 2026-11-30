@@ -1,0 +1,186 @@
+/* Accelerate Europe's shared design language, adopted on 30 November 2026 at his word ("harmonised plus AISI map
+   design. ship that."): the tokens of the readiness tracker and the AISI tracker (cream page, beige bands, dark ink,
+   hairlines, 4 px corners, orange only for the wordmark and the record), the site's bar above the tracker's own row,
+   and a footer band with the links all the outputs share. Spliced in last by build.py, so it is read over shell.html,
+   map.css and cr.css; every rule hangs on html.ae (the root's class in shell.html). The AISI tracker's map colours
+   (beige land on the cream page) are the light map tokens in shell.html. */
+
+/* the shared tokens; the dark map keeps its own colours (map.css) */
+html.ae{
+  --ground:#FAF7F2; --panel:#FAF7F2; --sunk:#F3EDE4; --raised:#FFFFFF;
+  --ink:#1A1A1A; --ink2:#3F3A35; --ink3:#5A544E;
+  --line:#E0D9D0; --line2:#EBE5DC; --edge:#CFC6BB;
+  --surface:#F3EDE4; --tint:#EFE8DE; --link-line:#8F8880;
+  --accent-soft:#EFE8DE;
+}
+html.ae[data-theme="dark"]{
+  --ground:#141516; --panel:#17191A; --sunk:#1C1E1F; --raised:#242627;
+  --ink:#F1EEE9; --ink2:#D3CEC7; --ink3:#AAA69F;
+  --line:#2E3133; --line2:#232628; --edge:#45494B;
+  --surface:#1C1E1F; --tint:#1F2224; --link-line:#8A857E;
+  --accent-soft:#1F2224;
+}
+
+/* The header in two rows, as on the readiness tracker. The site's bar is slim and quiet: the wordmark and small grey
+   links on the beige band. The tracker's own row sits on the page colour, its name and tabs larger and in dark ink, so
+   it reads as part of the tool and not of the website. */
+html.ae .app{grid-template-rows:auto auto minmax(0,1fr)}
+html.ae .aebar{display:flex;align-items:center;gap:6px 18px;min-height:42px;padding:env(safe-area-inset-top,0px) 10px 0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+html.ae .aeid{margin-right:auto;display:flex;align-items:center;gap:12px;min-width:0}
+html.ae .aebar .aelink{display:block;padding:5px 0;border:0;font-size:1.05rem}
+/* the appearance button as on Accelerate Europe's other trackers: a ring, filled in dark */
+html.ae .aebar .themebtn{width:34px;height:34px;border-radius:50%;color:var(--ink)}
+html.ae .aebar .themebtn::before{content:"";width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
+html.ae .aebar .themebtn[data-mode="dark"]::before{background:var(--ink)}
+html.ae .aebar .themebtn:hover{background:var(--tint)}
+html.ae .aebar .fbbtn{margin-left:0;border-radius:4px}
+html.ae .top{gap:28px;min-height:58px;padding:0 20px;background:var(--ground);border-bottom:1px solid var(--line)}
+/* the tracker's name leads back to the landing view (goHome in map.js) */
+html.ae .top .wm{font:600 17px/1 var(--read);letter-spacing:-.015em;color:var(--ink);text-decoration:none}
+html.ae .top .wm:hover{text-decoration:underline;text-decoration-color:var(--link-line);text-underline-offset:4px}
+html.ae .top .brand{padding-right:28px;border-right:1px solid var(--line);align-self:center;min-height:28px}
+html.ae .tabs{align-self:stretch;gap:26px;margin-right:0}
+html.ae .tabs a{min-height:58px;padding:0 1px;border-radius:0;background:none;box-shadow:none;color:var(--ink3);font:600 16px/1 var(--read);letter-spacing:-.01em;position:relative}
+html.ae .tabs a:hover,html.ae .tabs a[aria-current="page"]:hover{color:var(--ink);background:none}
+html.ae .tabs a[aria-current="page"]{color:var(--ink);font-weight:650;background:none;box-shadow:none}
+html.ae .tabs a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink)}
+html.ae #writeBtn{margin-left:auto}
+@media (max-width:899px){ html.ae .top .brand{display:none} }
+@media (max-width:719px){
+  html.ae .aebar{min-height:40px;padding:env(safe-area-inset-top,0px) 4px 0 16px;gap:10px}
+  html.ae .aebar .aelink{font-size:1rem}
+  html.ae .top{min-height:50px;padding:0 16px}
+  html.ae .tabs{display:flex;padding:0;border-radius:0;background:none;gap:0;justify-content:space-between;flex:1}
+  html.ae .tabs a,html.ae:not(.share) .tabs a{min-height:50px;padding:0 4px;font-size:16px;letter-spacing:-.01em}
+}
+@media (max-width:359px){ html.ae .tabs a,html.ae:not(.share) .tabs a{font-size:15px} }
+
+/* orange stays for the wordmark and the record (runs, markers, lines in charts); controls and links are dark */
+html.ae a:not(.aelink):not(.saelink){text-decoration-color:var(--link-line)}
+html.ae .sig a:not(.saelink),html.ae .sig .scite,html.ae .wtext a,html.ae .mfbody .blink,html.ae .mwhy .blink{text-decoration-color:var(--link-line);color:var(--ink)}
+html.ae .mfgo{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}
+html.ae .mfhd svg:first-child{color:var(--ink3)}
+html.ae .trsw-th{background:var(--ink);height:2px;border-radius:0}
+html.ae .trsw button[aria-selected="true"] svg{color:var(--ink)}
+html.ae .trsw button{font-weight:600;font-size:17px;border-radius:0}
+html.ae .btn.primary{border-radius:4px}
+html.ae[data-theme="dark"] .btn.primary{background:var(--ink);color:var(--ground)}
+html.ae[data-theme="dark"] .btn.primary:hover{background:#FFFFFF}
+html.ae :focus-visible{outline-color:var(--ink)}
+
+/* shapes: 4 px corners and hairlines on the cream page, in place of white rounded cards */
+html.ae .card,html.ae .tile,html.ae .tcard,html.ae .chart{border-radius:4px}
+html.ae .tile{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+html.ae .tile b{font-weight:600}
+html.ae .card{background:transparent}
+html.ae .btn{border-radius:4px}
+html.ae .btn.quiet{background:transparent;box-shadow:inset 0 0 0 1px var(--edge)}
+html.ae .segc{border-radius:5px}
+html.ae .segc button{border-radius:3px}
+html.ae input[type=text],html.ae input[type=search],html.ae textarea{border-radius:4px;background:var(--tint);border-color:transparent}
+html.ae input[type=text]:focus,html.ae input[type=search]:focus{background:var(--ground);border-color:var(--ink)}
+html.ae .chip{border-radius:3px}
+html.ae .mpanel{border-radius:10px 10px 0 0}
+html.ae .mtop .mlayer,html.ae .mfbtn,html.ae .mzoom,html.ae .mworld,html.ae .mlg>button,html.ae .mlg>div{border-radius:6px}
+html.ae .mtop .mlayer button{border-radius:4px}
+@media (min-width:900px),(min-width:720px) and (orientation:landscape),(min-width:560px) and (max-height:500px){ html.ae .mpanel{border-radius:0} }
+
+/* type: Inter 600 for titles and headings, Source Sans 3 for reading */
+html.ae .h1{font:600 clamp(1.875rem,1.25rem + 2.2vw,2.875rem)/1.08 var(--read);letter-spacing:-.03em}
+html.ae .h2{font:600 1.375rem/1.2 var(--read);letter-spacing:-.02em}
+html.ae .method p,html.ae .method li{font:400 1.0625rem/1.6 var(--ui)}
+html.ae .method .h2+p{font-size:1.1875rem;line-height:1.55}
+html.ae .tchart h2,html.ae .chart h2{font-weight:600}
+html.ae .mkey b{font-weight:650}
+
+/* the foot of every page: a band in the surface colour, ending in the links all Accelerate Europe's outputs share */
+html.ae .sig{border-top:0;background:var(--surface);box-shadow:0 0 0 100vmax var(--surface);clip-path:inset(0 -100vmax);margin-top:64px;padding-top:28px}
+html.ae #mBody .sig{box-shadow:none;clip-path:none;margin:40px -18px -40px;min-height:50%;padding:24px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+html.ae .aefoot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
+
+/* short landscape screens (a phone turned sideways) keep both rows compact, so the map and the corridor keep their room */
+@media (max-height:500px) and (min-width:720px){
+  html.ae .aebar{min-height:34px}
+  html.ae .aebar .aelink{padding:2px 0}
+  html.ae .aebar .themebtn{height:32px}
+  html.ae .top{min-height:46px}
+  html.ae .tabs a{min-height:46px}
+}
+
+/* Type: one scale, as on the readiness tracker, after Jason Hoelscher-Obermaier found too many changes of size as the eye
+   scans (30 November 2026). 13 labels and meta lines, 14 notes and controls, 15.5 rows, 16 reading, 17 card titles,
+   19 the opening sentence, 22 headings, 24 figures, page titles from 30 to 46. Inter at 600 for headings, labels and
+   figures; Source Sans 3 at 400, and 600 where a word stands out. */
+html.ae .bst span,html.ae .mcell span,html.ae .mcell small,html.ae .mhead .mk,html.ae .mlk span,html.ae .tkey,html.ae .tkey span,html.ae .rq-f,html.ae .est span,html.ae .kx>span,html.ae .bval small,html.ae .bsrc,html.ae p.bsrc,html.ae .bsrc a,html.ae p.bsrc a,html.ae .mrow-f em,html.ae .mrow-t small,html.ae .mjt span,html.ae .meta,html.ae .meta b,html.ae .meta span,html.ae .chart-h .n,html.ae .tile span,html.ae .facts dd small,html.ae .tfit-note,html.ae .tfit-note span,html.ae .mnav .n,html.ae .msb .mcount,html.ae .rqd>summary .n{font-size:13px}
+html.ae .mlab,html.ae .rqd>summary,html.ae .grp,html.ae .chip,html.ae .rpill,html.ae .ryr{font-size:13px;font-weight:600;letter-spacing:0}
+html.ae .mfgo,html.ae .bwhy .bwmore,html.ae .mlgb,html.ae .mlgi{font-size:13px;font-weight:600}
+html.ae .mhead .mo,html.ae .mjhead p,html.ae .tsay,html.ae .facts dt,html.ae .mtop .mlayer button,html.ae .mfbtn,html.ae .mworld span,html.ae .segc button,html.ae .mchip,html.ae .kchip,html.ae .btn,html.ae .kfbtn span{font-size:14px}
+html.ae .mchip,html.ae .kchip,html.ae .segc button,html.ae .mtop .mlayer button,html.ae .mfbtn,html.ae .btn{font-weight:600}
+html.ae .mrow-t b,html.ae .bname b,html.ae .msb b,html.ae .ent-body p,html.ae .rp,html.ae .rbody p,html.ae .facts dd,html.ae .mfhd .mfline,html.ae .bwhy .bl,html.ae .mcell b.na{font-size:15.5px}
+html.ae .mrow-t b,html.ae .bname b,html.ae .msb b{font-weight:600;font-family:var(--ui)}
+html.ae .mjt b{font:600 15.5px/1.3 var(--read);letter-spacing:-.005em}
+html.ae .mplain,html.ae .ent-body p.plain,html.ae .wtext p,html.ae .method p,html.ae .method li,html.ae .mback{font-size:16px}
+html.ae .chart-h h2,html.ae .tchart h2,html.ae .board h3,html.ae .rt,html.ae .trsw button{font:600 17px/1.25 var(--read);letter-spacing:-.01em}
+html.ae .method .h2+p{font-size:19px}
+html.ae .wtext p.wlead,html.ae .mfbody .wtext p.wlead,html.ae .mwhy .wtext p.wlead,html.ae .mwhy .wtext p{font:400 16px/1.55 var(--ui);letter-spacing:0;color:var(--ink)} /* the opened text is one size (30 November 2026) */
+html.ae .mt,html.ae .mjhead h2{font:600 22px/1.2 var(--read);letter-spacing:-.02em}
+html.ae .tile b{font:600 min(24px,17.5cqi)/1.1 var(--read);letter-spacing:-.02em}
+html.ae .bst b{font:600 min(24px,16cqi)/1.1 var(--read);letter-spacing:-.02em}
+html.ae .mcell b{font:600 24px/1.1 var(--read);letter-spacing:-.02em}
+html.ae .mrow-f,html.ae .brk,html.ae .mlk b{font:600 14px/1.25 var(--read);letter-spacing:0}
+html.ae .bval,html.ae .mcount b{font:600 15.5px/1.2 var(--read);letter-spacing:-.005em}
+html.ae .mjur b{font-weight:700}
+
+/* Glyphs in place of words where a glyph is universally read (Jason Hoelscher-Obermaier, 30 November 2026): the
+   introduction opens and closes with a chevron, as do the Trends leaderboards; the words stay for screen readers. */
+html.ae .mfgo{width:30px;height:30px;padding:0;justify-content:center;border-radius:50%}
+html.ae .mfgo svg{width:15px;height:15px}
+html.ae .bwhy .bwmore{width:24px;height:24px;padding:0;margin-left:4px;justify-content:center;border-radius:50%;vertical-align:-6px}
+html.ae .bwhy .bwmore svg{width:13px;height:13px}
+html.ae .btop{display:grid;place-items:center;width:36px;min-height:36px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px var(--edge);color:var(--ink)}
+html.ae .btop svg{width:16px;height:16px}
+/* stragglers of the scale */
+html.ae .mkey span,html.ae .board header,html.ae .board header em,html.ae .board header span{font-size:13px}
+html.ae .mkey b{font:600 24px/1.1 var(--read);letter-spacing:-.02em}
+html.ae .mcell b.na{font:400 15.5px/1.2 var(--ui);letter-spacing:0}
+html.ae .mcell small,html.ae .est span,html.ae .tfit-note span,html.ae .chart-h .n{font-weight:600}
+html.ae .tabs a,html.ae .tabs a[aria-current="page"]{font-weight:600}
+html.ae .mworld span,html.ae .kfbtn span{font-weight:600}
+html.ae .sources a{font-size:14px;font-weight:400}
+html.ae .mlists .n,html.ae .tabs .n,html.ae .segc.kbseg button .n,html.ae .rq-f,html.ae .rq-f a.gl,html.ae .rquotes a{font-size:13px}
+html.ae .mfl,html.ae .kth{font:600 13px/1.3 var(--read);letter-spacing:0;text-transform:none;color:var(--ink3)}
+/* count badges on Filter buttons are ink, as orange is kept for the wordmark and the record */
+html.ae .mfbtn .n,html.ae .kfbtn .n{background:var(--ink);color:var(--ground);font-size:12px;font-weight:600}
+html.ae .bname small,html.ae .bname small em{font-size:13px}
+html.ae .mcolist .mcorow em.rb,html.ae .board p,html.ae .board header a.gl,html.ae .msb span,html.ae .ent-run b,html.ae .pol-q b,html.ae table th,html.ae .mkinds .mkind .n,html.ae .pol-tl time{font-size:13px}
+html.ae .mcolist .mcorow em.rb,html.ae .ent-run b,html.ae .pol-q b,html.ae table th{font-weight:600}
+html.ae table td,html.ae table td a,html.ae .mkinds .mkind,html.ae .aefoot a,html.ae .ksh{font-size:14px}
+html.ae .mkinds .mkind{font-weight:600}
+html.ae .pol-q,html.ae .pol-q span,html.ae .mnote,html.ae .mcorow b{font-size:15.5px}
+html.ae .mcorow b{font-weight:600}
+html.ae .mfhead h2{font:600 22px/1.2 var(--read);letter-spacing:-.02em}
+
+/* The headline: the question (Inter 600, 30 px, the page's title) and its answer at lede size above the map on large
+   screens, with the chevron for the rest; on phones the sheet opens with them, the question at 22 px. */
+html.ae .hqw{display:flex;align-items:flex-start;gap:16px;padding:18px 20px 16px 24px}
+html.ae .hq{flex:1;min-width:0;max-width:900px}
+html.ae .hq-q{margin:0;font:600 27px/1.15 var(--read);letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+html.ae .hq-a{margin:6px 0 0;font:400 17px/1.45 var(--ui);color:var(--ink2);text-wrap:pretty}
+html.ae .hq-a b{font-weight:600;color:var(--ink);white-space:nowrap}
+html.ae .mfhd.hqbtn{width:auto;min-height:0;padding:2px 0 0;flex:none}
+html.ae .hqp{display:block;width:100%;text-align:left;padding:4px 2px 14px;color:var(--ink)}
+html.ae .hqp .hq-q{display:block;font:600 20px/1.2 var(--read);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+html.ae .hqp .hq-a{display:block;margin-top:6px;font:400 15.5px/1.45 var(--ui);color:var(--ink2)}
+html.ae .hqp .bwmore{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:4px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--edge);vertical-align:-6px;color:var(--ink)}
+html.ae .hqp .bwmore svg{width:13px;height:13px}
+html.ae .mwhyrow{margin:8px 0 6px}
+
+/* The invitation to read on: a filled pill naming what it opens; on a laptop the whole headline opens it too. */
+html.ae .mfgo.hqgo{width:auto;height:36px;padding:0 12px 0 16px;gap:6px;border-radius:999px;background:var(--ink);color:var(--ground);box-shadow:none;font:600 14px/1 var(--read);white-space:nowrap;transition:background .16s var(--ease),transform .16s var(--ease)}
+html.ae .mfgo.hqgo svg{width:15px;height:15px;color:var(--ground)}
+html.ae .hqw.fold .hq{cursor:pointer}
+@media (hover:hover){ html.ae .hqw.fold:hover .mfgo.hqgo{background:var(--ink2)} html.ae .hqw.fold .hq:hover .hq-q{text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:2px;text-underline-offset:5px} }
+html.ae .hqp .hqcta{display:inline-flex;align-items:center;gap:6px;margin-top:12px;height:36px;padding:0 12px 0 16px;border-radius:999px;background:var(--ink);color:var(--ground);font:600 14px/1 var(--read)}
+html.ae .hqp .hqcta svg{width:14px;height:14px;color:var(--ground)}
+html.ae .hqp:active .hqcta{background:var(--ink2)}

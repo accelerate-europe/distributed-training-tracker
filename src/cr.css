@@ -1,0 +1,52 @@
+/* ---------- Knowledge base: the list or the corridor ---------- */
+.kbhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.segc.kview{grid-template-columns:repeat(2,40px);flex:none}
+.segc.kview button{display:grid;place-items:center;min-height:34px;padding:0}
+.segc.kview svg{width:18px;height:18px}
+.segc.kview button[aria-pressed="true"] svg{color:var(--hot-d)}
+@media (max-width:719px){ .segc.kview button{min-height:36px} }
+/* in the corridor the list's own controls step aside; the search stays, and fades the books that do not match */
+#v-database.corrv #dbSeg,#v-database.corrv .ksort,#v-database.corrv #kbF,#v-database.corrv #kbPills,#v-database.corrv #dbRuns,#v-database.corrv #dbCons,#v-database.corrv #dbDevs,#v-database.corrv #dbReg,#v-database.corrv #dbMet{display:none!important}
+/* while the corridor walks, the list it leads to is laid out unseen beneath it */
+.kpre{opacity:0}
+#v-database.corrv.corrpre #dbSeg.kpre{display:grid!important}
+#v-database.corrv.corrpre div.kpre:not(#dbSeg){display:block!important}
+.kin{animation:kin .55s var(--ease) both}
+@keyframes kin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.corr{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:var(--sunk);box-shadow:0 0 0 1px var(--line),0 26px 50px -36px rgba(40,28,18,.5);transition:opacity .28s var(--ease)}
+.corr.gone{opacity:0}
+.corr canvas{display:block;width:100%;outline:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.corr canvas.pt{cursor:pointer}
+/* the open book's light, breathing slowly; the browser animates it, so the corridor itself asks for no frames */
+.caura{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;pointer-events:none}
+.caura[hidden]{display:none}
+/* faint over the page itself, so the map keeps its colours, and strongest just beyond its edge */
+.caura i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,190,.14),rgba(255,224,186,.36) 20%,rgba(255,216,176,.42) 32%,rgba(255,210,164,.22) 55%,rgba(255,206,160,.07) 78%,rgba(255,206,160,0));animation:caura 4.6s ease-in-out infinite alternate}
+/* a mouse over the book: its glow brightens a little and holds */
+.caura::after{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,224,188,.42),rgba(255,218,178,.18) 55%,rgba(255,214,170,0));opacity:0;transition:opacity .25s var(--ease)}
+.caura.hov::after{opacity:1}
+@keyframes caura{from{opacity:.1;transform:scale(.9)}to{opacity:.3;transform:scale(1.08)}}
+@keyframes caurad{from{opacity:.34;transform:scale(.88)}to{opacity:.72;transform:scale(1.1)}}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .caura i{animation-name:caurad} }
+:root[data-theme="dark"] .caura i{animation-name:caurad}
+.clabs{position:absolute;inset:0;pointer-events:none}
+/* the pill is what shows; the button round it, padded evenly, is the tap target, so neighbouring labels never share one */
+.clab{position:absolute;left:0;top:0;display:block;padding:7px;opacity:0;pointer-events:none;transition:opacity .16s var(--ease);will-change:transform}
+.clab>span{display:flex;align-items:baseline;gap:6px;padding:6px 10px;border-radius:999px;background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 8px 20px -10px rgba(0,0,0,.45);font:750 11px/1 var(--read);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:box-shadow .16s var(--ease)}
+.clab .n{font:600 12px/1 var(--ui);letter-spacing:0;text-transform:none;color:var(--ink3)}
+.clab.on,.clab:focus-visible{opacity:1;pointer-events:auto}
+.clab.on>span,.clab:focus-visible>span{box-shadow:0 0 0 1.5px var(--hot),0 8px 20px -10px rgba(0,0,0,.45)}
+.clab:focus-visible{outline:none}
+.clab.off{visibility:hidden}
+@media (hover:none){ .clab{opacity:1;pointer-events:auto} .clab>span{padding:4px 7px;font-size:9.5px;letter-spacing:.08em;gap:4px} .clab .n{font-size:10.5px} }
+/* the linking book's moment of warm white on the way to the map */
+.clink{position:fixed;inset:0;z-index:60;background:var(--ground);opacity:0;transition:opacity .34s ease;pointer-events:none}
+.clink:not(.on){transition-duration:.55s}
+.clink.quick.on{transition-duration:.16s}
+.clink.on{opacity:1}
+/* in the dark the hand-over to the map passes through a warm dark tone, never a flash of light */
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .clink{background:color-mix(in srgb,var(--hot) 12%,var(--ground))} }
+:root[data-theme="dark"] .clink{background:color-mix(in srgb,var(--hot) 12%,var(--ground))}
+/* on a short screen the corridor sits a little closer under the search, so more of it fits */
+@media (max-height:520px){ .corr{margin-top:8px} }
+@media (prefers-reduced-motion:reduce){ .kin{animation:none} .corr,.clink{transition:none} .caura{display:none!important} }
