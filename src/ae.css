@@ -30,8 +30,9 @@ html.ae .aeid{margin-right:auto;display:flex;align-items:center;gap:12px;min-wid
 html.ae .aebar .aelink{display:block;padding:5px 0;border:0;font-size:1.05rem}
 /* the appearance button as on Accelerate Europe's other trackers: a ring, filled in dark */
 html.ae .aebar .themebtn{width:34px;height:34px;border-radius:50%;color:var(--ink)}
-html.ae .aebar .themebtn::before{content:"";width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
-html.ae .aebar .themebtn[data-mode="dark"]::before{background:var(--ink)}
+/* The appearance button is the contrast glyph, a ring with its right half filled, in both appearances (his word, 30 November 2026,
+   from the other trackers' button); its label and the toast name the setting. */
+html.ae .aebar .themebtn::before,html.ae .aebar .themebtn[data-mode="dark"]::before{content:"";width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);background:linear-gradient(90deg,transparent 50%,var(--ink) 50%)}
 html.ae .aebar .themebtn:hover{background:var(--tint)}
 html.ae .aebar .fbbtn{margin-left:0;border-radius:4px}
 html.ae .top{gap:28px;min-height:58px;padding:0 20px;background:var(--ground);border-bottom:1px solid var(--line)}
