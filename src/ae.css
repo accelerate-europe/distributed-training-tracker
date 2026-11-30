@@ -94,7 +94,7 @@ html.ae .tchart h2,html.ae .chart h2{font-weight:600}
 html.ae .mkey b{font-weight:650}
 
 /* the foot of every page: a band in the surface colour, ending in the links all Accelerate Europe's outputs share */
-html.ae .sig{border-top:0;background:var(--surface);box-shadow:0 0 0 100vmax var(--surface);clip-path:inset(0 -100vmax);margin-top:64px;padding-top:28px}
+html.ae .sig{border-top:0;background:var(--surface);box-shadow:0 0 0 100vmax var(--surface);clip-path:inset(0 -100vmax -100vmax);margin-top:64px;padding-top:28px} /* the band runs on to the bottom of the screen, on short pages too */
 html.ae #mBody .sig{box-shadow:none;clip-path:none;margin:40px -18px -40px;min-height:50%;padding:24px 16px calc(32px + env(safe-area-inset-bottom,0px))}
 html.ae .aefoot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
@@ -184,3 +184,77 @@ html.ae .hqw.fold .hq{cursor:pointer}
 html.ae .hqp .hqcta{display:inline-flex;align-items:center;gap:6px;margin-top:12px;height:36px;padding:0 12px 0 16px;border-radius:999px;background:var(--ink);color:var(--ground);font:600 14px/1 var(--read)}
 html.ae .hqp .hqcta svg{width:14px;height:14px;color:var(--ground)}
 html.ae .hqp:active .hqcta{background:var(--ink2)}
+
+/* Final QA of 30 November 2026, Trends: the last sizes off the scale (card labels and meta lines, tooltips' second
+   lines, the zoom pill, the fit line's note, Filter counts and the tiles' Indicative mark, which now matches the boards'),
+   4 px corners on the boards, their rows and the Filter buttons, a number kept with its unit, an opened board row shown
+   in full, and in the dark a selected option that stands clear of its track. */
+html.ae .tcard-h,html.ae .tcard-h span,html.ae .tcard-m,html.ae .ttip span,html.ae .tfit-tip span,html.ae .tfit-tip small,html.ae .tzoomx,html.ae .kfbtn .n,html.ae .mfbtn .n{font-size:13px}
+html.ae .tcard-f{font:600 14px/1.35 var(--read);letter-spacing:0}
+html.ae .tile small{font-size:13px;font-weight:600;color:var(--ink2)}
+html.ae .board,html.ae .brow,html.ae .kfbtn{border-radius:4px}
+.nw{white-space:nowrap}
+html.ae .brow[aria-expanded="true"] .bname b{display:block;-webkit-line-clamp:unset;overflow:visible}
+html.ae .brow[aria-expanded="true"] .bname small{white-space:normal}
+html.ae .brow[aria-expanded="true"] .bname small span{overflow:visible}
+html.ae[data-theme="dark"] .segc:not(.mlayer) button{color:var(--ink3)}
+html.ae[data-theme="dark"] .segc:not(.mlayer) button[aria-pressed="true"]{background:#3A3D3F;color:var(--ink);box-shadow:0 0 0 1px #4B4F52} /* the map's layer switch keeps its own colours */
+@media (max-width:719px){ #trTiles .tile.span2{grid-column:1/-1} }
+@media (min-width:720px){ #trTiles{grid-template-columns:repeat(var(--tn,4),minmax(0,1fr))} }
+/* A phone turned sideways keeps room for a whole chart under the pinned Charts | Records bar. */
+@media (max-height:500px) and (min-width:720px){ html.ae .trsw button{min-height:40px} }
+html.ae .trsw-wrap.stuck{background:color-mix(in srgb,var(--ground) 96%,transparent)}
+
+/* Final QA of 30 November 2026, Knowledge: news inside a regulation entry as plain left-aligned links that wrap without
+   overlapping; the sources fold full width with its arrow at the end, pointing down while closed; one style for the
+   labels inside an entry (Sites, Companies, Provisions, News, Read in the sources); the view switch pressed in ink;
+   4 px corners on the Cite text and the centred sheets, 10 px on a phone sheet's top; a section switch whose five
+   names fit a phone. */
+html.ae .pol-tl .link{display:block;min-height:0;margin:0;padding:0;border-radius:0;text-align:left;font:600 15.5px/1.4 var(--ui);color:var(--ink);text-decoration:underline;text-decoration-color:var(--link-line);text-underline-offset:3px}
+html.ae .pol-tl li{align-items:baseline}
+html.ae .rqd{display:block}
+html.ae .rqd>summary{width:100%}
+html.ae .rqd>summary .n{font-size:13px}
+html.ae .kx>span:first-child,html.ae .pol-h{font:600 13px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--ink3)}
+html.ae .rqd>summary{color:var(--ink3)}
+html.ae .segc.kview button[aria-pressed="true"] svg{color:var(--ink)}
+html.ae .cite-out{border-radius:4px}
+html.ae .mfpanel{border-radius:10px 10px 0 0}
+@media (min-width:720px){ html.ae .mfpanel{border-radius:4px} }
+@media (max-width:419px){ html.ae .segc.kbseg{grid-template-columns:repeat(5,auto)} html.ae .segc.kbseg button{padding:4px 3px} }
+@media (max-width:359px){ html.ae .segc.kbseg button{font-size:13px} }
+/* A run's button row fits the narrowest phones: the "1 of 87" count goes first, then the buttons close up. */
+@container (max-width:340px){ .mnav>.n{display:none} }
+@container (max-width:300px){ .mnav .mstep{width:34px;min-width:34px} }
+/* The narrowest phones (under 360 px): the map's layer switch keeps its three names whole, as the Filters button shows only
+   its icon and count; in Knowledge, Sort and Filter show their icons so the search field keeps its width. The words stay
+   for screen readers. */
+@media (max-width:359px){
+  html.ae .mtop .mlayer button{font-size:13px;padding:0 3px}
+  html.ae .mfbtn{font-size:0;gap:4px;padding:0 10px}
+  html.ae .mfbtn .n{font-size:13px}
+  html.ae #kbSortL,html.ae #kbF>span:not(.n){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html.ae .ksort,html.ae #kbF{padding:0 10px;gap:4px}
+}
+/* Compare, company run lists and other last stragglers on the scale; every focus ring in ink. */
+html.ae .mcmpr b{font-size:15.5px;font-weight:600}
+html.ae .mcmpr b.na{font-size:14px}
+html.ae .mcmpr b small,html.ae .mcell small,html.ae .mcorow .rb,html.ae .bsrc{font-size:13px}
+html.ae .mcmpbar{font-size:14px}
+html.ae .mothers b,html.ae .rbody>p,html.ae .mbrief .bb{font-size:15.5px}
+html.ae .tfit-note.on:focus-visible{outline-color:var(--ink)}
+/* On wider screens the toast rises at the bottom centre, clear of the map's Key and scale bar at the bottom left. */
+@media (min-width:720px){ html.ae .toast{left:50%;transform:translate(-50%,12px)} html.ae .toast.on{transform:translate(-50%,0)} }
+/* On phones, an active filter shows as the Filters button's count beside its icon, so the layer names keep their room. */
+@media (max-width:419px){ html.ae .mfbtn:has(.n:not(:empty)){font-size:0;gap:4px;padding:0 10px} html.ae .mfbtn .n{font-size:13px} }
+/* Links stay ink on hover, with an underline, never orange; product names in a company card are plain tags, not buttons. */
+@media (hover:hover){ html.ae .rquotes a:hover{color:var(--ink)} html.ae .mothers button:hover b{color:var(--ink);text-decoration:underline;text-decoration-color:var(--link-line)} }
+html.ae .kchip.static,html.ae .kchip.static:hover{background:var(--sunk);box-shadow:none;border-color:transparent;cursor:default;font-weight:400;color:var(--ink2)}
+html.ae .rq-w{display:block;margin-top:2px;font-size:13px;color:var(--ink3)}
+/* The way into Why it matters stays at the right of the field on the widest screens; opened, the text scrolls within
+   about two fifths of the screen, so the map keeps its room on a laptop. */
+html.ae .mfhd.hqbtn{margin-left:auto}
+html.ae #mOver .mfbody{max-height:42vh;overflow-y:auto;overscroll-behavior:contain}
+html.ae .mfhead .link[disabled]{opacity:.38;cursor:default;pointer-events:none}
+/* Self-reported reads the same everywhere: 13 px, semibold, in grey. */
+html.ae .mcell small,html.ae .mcmpr b small,html.ae .facts dd small.n{color:var(--ink3);font-weight:600;font-size:13px}

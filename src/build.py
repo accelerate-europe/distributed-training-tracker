@@ -5,8 +5,7 @@
   python3 build.py --public SNAP.json OUT   the public preview: the share copy plus Method, without internal fields
   add --no-corridor to any of these to leave out the Knowledge base corridor
   add --feedback to the public build to bring back Feedback (GitHub issues) in the site's bar
-  add --site to the public build for Accelerate Europe's website: the same page, open to search engines,
-  citing the website's address
+  add --site to the public build for Accelerate Europe's website: the same page, open to search engines
   python3 build.py --export SNAP.json OUT.json   the public record alone, as the website's repository holds it
 
 shell.html  markup and styles, with /*MAPCSS*/, /*GEO*/ and /*APP*/ markers
@@ -82,13 +81,22 @@ if len(sys.argv) > 1 and sys.argv[1] in ('--share', '--public', '--export'):
         # The team link is unlisted: search engines are asked not to list it. The copy for Accelerate Europe's
         # website (--site, since 30 November 2026) leaves the request out, so the page there can be found.
         assert out.count('<meta charset') == 1
+        # What a shared link shows: a description, a preview card and Accelerate Europe's icon, copied from its website
+        # (accelerate-europe-website/favicon), since 30 November 2026.
+        import base64, html as H
+        desc = ('A record of AI training runs carried out across distant data centres or by several owners, the companies '
+                'building their software and networks, the regulation that bears on them and the trends they show. '
+                'Curated by Accelerate Europe.')
+        ico = lambda f: 'data:image/png;base64,' + base64.b64encode(open('icons/' + f, 'rb').read()).decode()
+        head = ('<meta name="description" content="%s">\n<meta property="og:type" content="website">\n'
+                '<meta property="og:site_name" content="Accelerate Europe">\n<meta property="og:title" content="Distributed Training Tracker">\n'
+                '<meta property="og:description" content="%s">\n<meta property="og:url" content="%s">\n<meta name="twitter:card" content="summary">\n'
+                '<link rel="icon" type="image/png" sizes="96x96" href="%s">\n<link rel="apple-touch-icon" sizes="180x180" href="%s">\n'
+                % (H.escape(desc), H.escape(desc), SITE_URL, ico('favicon-96x96.png'), ico('apple-touch-icon.png')))
+        out = out.replace('<meta charset', head + '<meta charset', 1).replace(head + '<meta charset="utf-8">', '<meta charset="utf-8">\n' + head, 1)
         if not site:
             out = out.replace('<meta charset', '<meta name="robots" content="noindex, nofollow">\n<meta charset', 1)
-        else:
-            # On the website, citations link to the website's own address.
-            cite = 'var CITE_URL="https://accelerate-europe.github.io/pooling-tracker-preview/";'
-            assert out.count(cite) == 1, 'CITE_URL'
-            out = out.replace(cite, 'var CITE_URL="' + SITE_URL + '";', 1)
+        # Citations link to the website (CITE_URL in app.js, since 30 November 2026), where the team link now forwards.
         # Feedback as GitHub issues in the preview repository, only with --feedback since 30 November 2026;
         # it sits in the site's bar beside the appearance button.
         if feedback:

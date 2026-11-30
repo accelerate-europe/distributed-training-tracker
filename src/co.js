@@ -48,12 +48,12 @@ function coLabels(){ var lab=$("mCoLab"); if(!lab) return; var box=lab.getBoundi
   Array.prototype.forEach.call(lab.querySelectorAll(".mco:not(.cl) b"),function(b){ var el=b.parentNode; el.classList.remove("nol"); if(el.hidden) return; fit(el); var r=b.getBoundingClientRect();
     var bad=r.right>mb.right-4||r.left<mb.left+4||taken.some(function(t){ var mine=el.querySelector("i").getBoundingClientRect(); if(Math.abs(t[0]-mine.left+3)<1&&Math.abs(t[1]-mine.top+3)<1) return false; return r.left<t[2]&&t[0]<r.right&&r.top<t[3]&&t[1]<r.bottom; });
     if(bad) el.classList.add("nol"); else taken.push([r.left,r.top,r.right,r.bottom]); }); }
-function pickCo(id,fromList){ var opening=!!id&&!MP.coSel, closing=!id&&!!MP.coSel&&pushedHere(), back=!id&&!!MP.coSel; if(opening){ MP.coTop=$("mBody").scrollTop; MP.coClBack=MP.coCl; } MP.coSel=id; MP.coCl=back&&MP.coClBack?MP.coClBack:null; if(back) MP.coClBack=null; if(closing){ try{ history.back(); }catch(e){} } else setCoHash(opening); coPaint(); renderPanel(); /* back from a company, its list is where it was left */ if(back&&MP.coTop) $("mBody").scrollTop=MP.coTop; if(id&&!side()&&MP.detent!=="half") setDetent("half");
+function pickCo(id,fromList){ var opening=!!id&&!MP.coSel, closing=!id&&!!MP.coSel&&pushedHere()&&!MP.coFromRun, back=!id&&!!MP.coSel; MP.coFromRun=false; /* opened from a run, its back button stays in Companies, as it says; the browser's Back returns to the run */ if(opening){ MP.coTop=$("mBody").scrollTop; MP.coClBack=MP.coCl&&MP.coCl.indexOf(id)>=0?MP.coCl:null; } /* "Companies here" leads back only to a list that holds this company */ MP.coSel=id; MP.coCl=back&&MP.coClBack?MP.coClBack:null; if(back) MP.coClBack=null; if(closing){ try{ history.back(); }catch(e){} } else setCoHash(opening); coPaint(); renderPanel(); /* back from a company, its list is where it was left */ if(back&&MP.coTop) $("mBody").scrollTop=MP.coTop; if(id&&!side()&&MP.detent!=="half") setDetent("half");
   /* Picked from the list, the map moves so the company sits in view above the sheet. */
   var c=coBy(id); if(c&&fromList&&MP.built) requestAnimationFrame(function(){ if(MP.coSel!==id) return; var p=PROJ([c.lon,c.lat]); flyTo(fitT([p[0],p[1],p[0],p[1]],60,true),false,function(){ coPaint(); }); }); }
 /* The companies named in a run's organisation or listing the run, for the run's panel. */
 function runCos(r){ return S.companies.filter(function(c){ return coRuns(c).some(function(x){ return x.id===r.id; }); }); }
-function setCoHash(push){ var h="#map"+(MP.layer==="co"?"/c"+(MP.coSel?"/"+encodeURIComponent(MP.coSel):""):""); try{ if(push&&!pushedHere()) history.pushState({dtt:1},"",h); else history.replaceState(history.state,"",h); }catch(e){} }
+function setCoHash(push){ var h="#map"+(MP.layer==="co"?"/c"+(MP.coSel?"/"+encodeURIComponent(MP.coSel):""):""); try{ if(push&&(MP.forcePush||!pushedHere())) history.pushState({dtt:1},"",h); else history.replaceState(history.state,"",h); }catch(e){} }
 /* Markers carry finger-sized hit boxes that overlap when markers sit close together; a tap goes to the marker whose square is nearest. */
 function coNearest(cx,cy){ var lab=$("mCoLab"), best=null, bd=1e9; if(!lab) return null;
   Array.prototype.forEach.call(lab.children,function(el){ if(el.hidden) return; var i=el.querySelector("i"); if(!i) return; var r=i.getBoundingClientRect(), d=Math.hypot(r.left+r.width/2-cx,r.top+r.height/2-cy); if(d<bd){ bd=d; best=el; } });
@@ -78,7 +78,7 @@ function coHtml(){
   var h='<div class="mbar"><label class="sr" for="mQ">Search companies</label><input type="search" id="mQ" placeholder="Search companies, products, places" autocomplete="off" enterkeyhint="search" value="'+esc(MP.coQ)+'">'+(MP.coQ?'<button type="button" class="mqx" data-mqclear aria-label="Clear the search">'+XICON+'</button>':'')+'</div>';
   var list=coList(), sub=MP.coCl?list.filter(function(x){ return MP.coCl.indexOf(x.id)>=0; }):null;
   if(sub){ var cities=[]; sub.forEach(function(c){ var x=(c.city||c.country||"").replace(/\s*\(.*\)\s*$/,""); if(x&&cities.indexOf(x)<0) cities.push(x); }); var city=cities.length===1?cities[0]:cities.length===2?cities[0]+" and "+cities[1]:cities.length?cities.slice(0,-1).join(", ")+" and "+cities[cities.length-1]:""; h='<button type="button" class="mback" data-mcoall>'+BACK+'All companies</button>'+h+'<p class="mlab">'+plural(sub.length,"company")+(city?" in "+esc(city):"")+'</p><div class="mcolist">'+sub.map(coRow).join("")+'</div>'; return h; }
-  if(!list.length) return h+'<p class="empty">'+(MP.coQ?"The search finds no company.":"This filter leaves the list empty.")+'</p>';
+  if(!list.length) return h+'<p class="empty">'+(MP.coQ?"The search finds no company.":fEmpty())+'</p>';
   var of=function(t){ return list.filter(function(x){ return x.type===t||x.also===t; }); };
   /* A type opened from its row lists its companies, those with most runs on the record first. */
   if(MP.coAll){ var part=of(MP.coAll).sort(coRank); return '<button type="button" class="mback" data-mcoshelf="">'+BACK+'All companies</button>'+h+'<div class="mjhead"><span class="mjk cot t-'+MP.coAll+'"><i class="cosq"></i></span><div><h2>'+COT[MP.coAll]+'</h2><p>'+esc(coSum(part))+'</p></div></div><div class="mcolist">'+part.map(coRow).join("")+'</div>'; }
@@ -96,10 +96,10 @@ function coCard(c){
   if(c.products.length) h+='<p class="mlab">Products</p><div class="kprods">'+c.products.map(function(p){ return '<span class="kchip static">'+esc(p)+'</span>'; }).join("")+'</div>';
   var runs=coRuns(c);
   if(runs.length) h+='<p class="mlab">Runs in the record</p><div class="mothers">'+runs.map(function(o){ return '<button type="button" data-mcorun="'+esc(o.id)+'"><i class="kd '+kc(o)+'"></i><span><b>'+esc(o.name)+'</b><small>'+esc(fmtDate(o))+'</small></span></button>'; }).join("")+'</div>';
-  var devs=c.devs.map(function(id){ return BY[id]; }).filter(function(x){ return x&&st(x)==="approved"&&!wfItem(x); });
+  var devs=c.devs.map(function(id){ return BY[id]; }).filter(function(x){ return x&&st(x)==="approved"&&!wfItem(x); }).sort(function(a,b){ return newsKey(a)<newsKey(b)?1:-1; });
   if(devs.length) h+='<p class="mlab">News</p><ul class="pol-tl">'+devs.map(function(x){ return '<li><time>'+esc(x.when||x.found||"")+'</time><button type="button" class="link" data-rundb="'+esc(x.id)+'">'+esc(x.title)+'</button></li>'; }).join("")+'</ul>';
   var figs=c.figs.map(function(id){ return S.figs.filter(function(f){ return f.id===id; })[0]; }).filter(Boolean);
-  if(figs.length) h+='<p class="mlab">Figures</p><dl class="facts">'+figs.map(function(f){ return '<dt>'+esc(METRICS[f.m][1])+'</dt><dd data-cofig="'+esc(f.id)+'">'+figVal(f)+(f.self?' <small class="n">self-reported</small>':"")+'<small class="quiet">'+esc(f.subject)+'</small></dd>'; }).join("")+'</dl>';
+  if(figs.length) h+='<p class="mlab">Figures</p><dl class="facts">'+figs.map(function(f){ return '<dt>'+esc(METRICS[f.m][0]==="other"?f.subject:METRICS[f.m][1])+'</dt><dd data-cofig="'+esc(f.id)+'">'+figVal(f)+(f.self?' <small class="n">Self-reported</small>':"")+'<small class="quiet">'+esc(f.subject)+'</small></dd>'; }).join("")+'</dl>';
   var src={sources:(c.hq?[{n:c.hq.n,u:c.hq.u,g:c.hq.g}]:[]).concat(c.sources.filter(function(s){ return !c.hq||s.u!==c.hq.u; }))};
   return h+(c.note?'<p class="quiet">'+esc(c.note)+'</p>':"")+sourcesHtml(src);
 }

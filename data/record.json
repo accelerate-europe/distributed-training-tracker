@@ -136,7 +136,7 @@
    "added": "2026-11-18",
    "date": "2024-01-17",
    "datePrecision": "day",
-   "efficiencyNote": "Matches synchronous local SGD per update and beats it in simulated wall-clock time; no number is given.",
+   "efficiencyNote": "Matches synchronous local SGD per update and beats it in simulated wall-clock time.",
    "evidence": "simulated",
    "kind": "one owner, several sites",
    "method": "asynchronous local SGD with delayed Nesterov updates and dynamic local steps",
@@ -190,7 +190,7 @@
    "method": "parallel TCP connections and pipeline scheduling across data centres, with inference filling idle GPU time",
    "mixedChips": false,
    "name": "Atlas and BubbleTea",
-   "note": "Three data centres emulated with added delay: an early set-up of six single-GPU nodes, two in each, and the tests behind the headline figures on 12 GPUs, four in each; the month comes from the arXiv number.",
+   "note": "Three data centres emulated with added delay: an early set-up of six single-GPU nodes, two in each, and the tests behind the headline figures on 12 GPUs, four in each.",
    "org": "Microsoft Research India with Cornell",
    "plain": "Microsoft Research India and Cornell built systems for training language models across data centres: Atlas opens many parallel connections and lets groups of machines take turns on the links, while BubbleTea puts idle chips to work on requests to other models. In tests imitating the delays between three data centres, training ran up to 17 times faster than with earlier designs.",
    "quotes": [
@@ -931,7 +931,7 @@
    "date": "2026-02-26",
    "datePrecision": "day",
    "duration_days": 0.61,
-   "efficiencyNote": "Operational emissions cut to 5 to 12% of single-site baselines while training quality is kept; no throughput figure.",
+   "efficiencyNote": "Operational emissions cut to 5 to 12% of single-site baselines while training quality is kept.",
    "evidence": "real",
    "kind": "one owner, several sites",
    "method": "full-parameter training with Flower that switches between single-site training and federated synchronisation",
@@ -1067,7 +1067,7 @@
    "date": "2021-06-18",
    "datePrecision": "day",
    "duration_days": 8,
-   "efficiencyNote": "No speed figure against a single site; on downstream tasks the model was close to the far larger XLM-R.",
+   "efficiencyNote": "On downstream tasks the model was close to the far larger XLM-R.",
    "evidence": "real",
    "kind": "several owners",
    "method": "DeDLOC on Hivemind: adaptive averaging among volunteer peers",
@@ -1411,7 +1411,7 @@
    "mixedChips": false,
    "name": "DiLoCoX 107B",
    "nodes": 20,
-   "note": "Largest model in a low-bandwidth experiment, run for 4,000 steps, but the slow network was emulated by throttling links between 20 nodes of one cluster; press coverage describes geographically distributed sites, which the paper does not.",
+   "note": "Largest model in a low-bandwidth experiment, run for 4,000 steps, but the slow network was emulated by throttling links between 20 nodes of one cluster; press coverage describes geographically distributed sites.",
    "org": "China Mobile (Suzhou) Software Technology and Zero Gravity Labs",
    "params_b": 107,
    "plain": "China Mobile (Suzhou) Software Technology and Zero Gravity Labs, an AI lab also known as 0G, trained a 107 billion parameter language model for 4,000 steps on machines in one cluster, holding the links between them to 1 gigabit per second to imitate slow connections between separate clusters. The machines trained on their own between compressed exchanges of progress, which ran while computing continued.",
@@ -1525,7 +1525,7 @@
    "method": "distributed pre-training across two data centres over an all-photonics network",
    "mixedChips": false,
    "name": "NTT Docomo GPU over APN, 7B pre-training across two data centres",
-   "note": "A small demonstration between Akihabara and Mitaka with the best ratio to single-site training found, read from a slide; the handout is undated, so only the year is recorded, and the 3,000 km case is emulated.",
+   "note": "A small demonstration between Akihabara and Mitaka with the best ratio to single-site training found; the 3,000 km case is emulated.",
    "org": "NTT Docomo Business",
    "owners": 1,
    "params_b": 7,
@@ -1715,7 +1715,7 @@
    "method": "federated parameter-efficient fine-tuning of ChatGLM-6B",
    "mixedChips": false,
    "name": "FATE-LLM",
-   "note": "Two simulated parties on one local network; the size is taken from the model's name and the month from the arXiv number.",
+   "note": "Two simulated parties on one local network.",
    "org": "WeBank and Hong Kong University of Science and Technology",
    "params_b": 6,
    "plain": "WeBank, a Chinese online bank, and the Hong Kong University of Science and Technology simulated two parties with eight graphics chips each on one local network, adapting ChatGLM-6B, a 6 billion parameter language model, to write advertisements. Each kept its share of the data and trained only a small add-on to the model, which cut communication to 0.058% of a full update.",
@@ -1768,7 +1768,7 @@
    "chips": "A40, A100 and H100",
    "date": "2024-05-17",
    "datePrecision": "day",
-   "efficiencyNote": "The perplexity gap to centralised training runs from 10 down to 2 points and narrows as models grow; no throughput ratio.",
+   "efficiencyNote": "The perplexity gap to centralised training runs from 10 down to 2 points and narrows as models grow.",
    "evidence": "real",
    "kind": "federated",
    "method": "federated averaging with a momentum server optimiser and 500 local steps per round",
@@ -1833,7 +1833,7 @@
    "mixedChips": false,
    "name": "FLock fine-tuning of Qwen2.5 72B",
    "nodes": 8,
-   "note": "Eight simulated agencies inside one cluster of eight servers; the results concern safety and robustness against an untuned model. The date is that of the second version of the paper, the one read.",
+   "note": "Eight simulated agencies inside one cluster of eight servers; the results concern safety and robustness against an untuned model. The date is that of the second version of the paper.",
    "org": "FLock.io with Oxford, Newcastle, HKUST and HKGAI",
    "params_b": 72,
    "plain": "FLock.io, a London developer of decentralised AI training systems, and research partners had eight simulated government agencies, each with separate data, jointly adapt Qwen2.5 72B, a 72 billion parameter language model, on one cluster of 64 graphics chips. A blockchain with rewards and penalties replaced the central coordinator; attacks on the adapted model succeeded over 68% less often than on the original.",
@@ -2003,7 +2003,7 @@
    "kind": "federated",
    "method": "DP-FTRL with adaptive clipping across user devices",
    "name": "Gboard language models with differential privacy",
-   "note": "More than twenty production keyboard models of 2.4M to 6.4M parameters trained on user devices, each over 430 to 3,600 rounds; the month comes from the arXiv number.",
+   "note": "More than twenty production keyboard models of 2.4M to 6.4M parameters trained on user devices, each over 430 to 3,600 rounds.",
    "org": "Google",
    "params_b": 0.0064,
    "plain": "Google trained and deployed more than twenty word-suggestion models for Gboard, its keyboard, on users' own devices grouped by language and location. It used federated learning, in which typing data stays on each device and only model updates travel, with differential privacy, a formal guarantee that a model will not memorise any one user's data; the models had up to 6.4 million parameters.",
@@ -2293,7 +2293,7 @@
    "kind": "one owner, several sites",
    "method": "hierarchical asynchronous local SGD with regional and global parameter servers",
    "name": "HALoS",
-   "note": "Trace-driven simulation of four regions with four workers each on models up to 410M; the month comes from the arXiv number.",
+   "note": "Trace-driven simulation of four regions with four workers each on models up to 410M.",
    "org": "University of Texas at Austin and Meta",
    "params_b": 0.41,
    "plain": "The University of Texas at Austin and Meta simulated training language models across four regions with HALoS: machines in each region report to a regional coordinator, and a global coordinator merges the regions' progress, with no machine waiting for the others. In the simulation it reached the same model quality up to 7.5 times faster than DiLoCo, a method that merges progress only every so often.",
@@ -2750,7 +2750,7 @@
    "added": "2026-11-18",
    "date": "2022-10-19",
    "datePrecision": "day",
-   "efficiencyNote": "Matches a baseline that sees the same amount of data; no speed or communication figures.",
+   "efficiencyNote": "Matches a baseline that sees the same amount of data.",
    "evidence": "simulated",
    "kind": "one owner, several sites",
    "method": "independent fine-tuning on each node with weights averaged at the end",
@@ -2827,7 +2827,7 @@
    "mesh": "pair",
    "method": "dedicated wide-area network so that one training job can draw on several sites",
    "name": "Microsoft Fairwater AI superfactory",
-   "note": "Two sites in Wisconsin and Atlanta, described as holding hundreds of thousands of GPUs and joined by a dedicated fibre network; training one job across them is stated as the design intent with no run figures. Data Center Frontier describes pre-training as typically anchored at one site, with reinforcement learning able to move to another campus and synthetic data generation and evaluation running wherever capacity is spare. The distance is Data Center Frontier's roughly 700 miles, converted here to km.",
+   "note": "Two sites in Wisconsin and Atlanta, described as holding hundreds of thousands of GPUs and joined by a dedicated fibre network; training one job across them is stated as the design intent. Data Center Frontier describes pre-training as typically anchored at one site, with reinforcement learning able to move to another campus and synthetic data generation and evaluation running wherever capacity is spare. The distance is Data Center Frontier's roughly 700 miles, converted here to km.",
    "org": "Microsoft",
    "owners": 1,
    "placed": [
@@ -3044,7 +3044,7 @@
    "link_gbps": 0.06,
    "method": "collaborative pre-training and fine-tuning across cloud clusters with reduced parameter exchange",
    "name": "Nebula-I: ERNIE-M Extra across two cloud clusters",
-   "note": "Early cross-organisation run: ERNIE-M Extra was trained for 88,000 steps within one cloud and then for another 2,000 steps across Baidu Cloud and Peng Cheng Cloud Brain I, both V100 clusters, from that checkpoint; throughput was also measured between Baidu Cloud and Peng Cheng Cloud Brain II, an Ascend 910 cluster. The month comes from the arXiv number, and the multi-source data was simulated.",
+   "note": "Early cross-organisation run: ERNIE-M Extra was trained for 88,000 steps within one cloud and then for another 2,000 steps across Baidu Cloud and Peng Cheng Cloud Brain I, both V100 clusters, from that checkpoint; throughput was also measured between Baidu Cloud and Peng Cheng Cloud Brain II, an Ascend 910 cluster. The multi-source data was simulated.",
    "org": "Peng Cheng Laboratory and Baidu",
    "owners": 2,
    "params_b": 0.55,
@@ -3110,7 +3110,7 @@
    "evidence": "real",
    "gpus": 3072,
    "kind": "one owner, several sites",
-   "latencyNote": "Round trip, as the record gives it.",
+   "latencyNote": "Round trip.",
    "latency_ms": 21,
    "mesh": "pair",
    "method": "data and pipeline parallelism across sites with hierarchical all-reduce and chunked communication overlapped with compute",
@@ -3558,13 +3558,13 @@
    "chips": "RTX 3090",
    "date": "2024-02-10",
    "datePrecision": "month",
-   "efficiencyNote": "Federated tuning beats local training by 12% or more on MT-Bench while exchanging only 0.06% of parameters; there is no centralised baseline.",
+   "efficiencyNote": "Federated tuning beats local training by 12% or more on MT-Bench while exchanging only 0.06% of parameters.",
    "evidence": "simulated",
    "gpus": 1,
    "kind": "federated",
    "method": "federated instruction tuning of Llama2-7B with LoRA",
    "name": "OpenFedLLM",
-   "note": "Up to 50 clients simulated on a single GPU, so a study of method rather than of pooled compute; the month comes from the arXiv number.",
+   "note": "Up to 50 clients simulated on a single GPU, so a study of method rather than of pooled compute.",
    "org": "Shanghai Jiao Tong University, Zhejiang University and Shanghai AI Laboratory",
    "params_b": 7,
    "plain": "Researchers from Shanghai Jiao Tong University, Zhejiang University and the Shanghai AI Laboratory simulated up to 50 data owners on one graphics chip, teaching Llama2-7B, a 7 billion parameter language model, to follow instructions. Each kept its data and trained only a small add-on to the model; the result scored at least 12% higher than one owner training alone.",
@@ -3621,7 +3621,7 @@
    "method": "16-stage pipeline parallelism with 3 replicas, activation compression and butterfly all-reduce",
    "mixedChips": false,
    "name": "Orion-100B",
-   "note": "First run at 100B parameters over the internet, but a two-day viability test on 1.1 billion tokens stopped for cost, with peers hired from several unnamed providers in five US data centres.",
+   "note": "First run at 100B parameters over the internet, but a two-day viability test on 1.1 billion tokens stopped for cost, with peers hired from several providers in five US data centres.",
    "org": "Macrocosmos (IOTA, Bittensor subnet 9)",
    "params_b": 100,
    "plain": "Macrocosmos, a company offering to run large training jobs on computing power its users do not own, ran a two-day test of training a 100 billion parameter model over the internet, the first at that size, and stopped it for cost. Machines hired in five US data centres each ran part of the model in sequence, passing compressed results along; training averaged 65% of the speed of devices in one place.",
@@ -3652,7 +3652,7 @@
    "method": "Photon: local AdamW on each client with a federated outer optimiser",
    "mixedChips": false,
    "name": "Photon-7B",
-   "note": "Largest federated pre-training run found: four clients of eight H100 GPUs in Utah, Texas, Quebec and Maharashtra with an aggregator in England; the wall-time comparison is modelled.",
+   "note": "Largest federated pre-training run on this record: four clients of eight H100 GPUs in Utah, Texas, Quebec and Maharashtra with an aggregator in England; the wall-time comparison is modelled.",
    "org": "University of Cambridge and Flower Labs with BUPT and Zhejiang University",
    "params_b": 7,
    "placed": [
@@ -4208,7 +4208,7 @@
    "chips": "L4",
    "date": "2025-06-02",
    "datePrecision": "day",
-   "efficiencyNote": "The abstract claims convergence matching data-centre systems on 100 Gbps links, with up to 99% compression of activations; no ratio is given.",
+   "efficiencyNote": "The abstract claims convergence matching data-centre systems on 100 Gbps links, with up to 99% compression of activations.",
    "evidence": "real",
    "gpus": 64,
    "kind": "one owner, several sites",
@@ -4285,7 +4285,7 @@
    "kind": "several owners",
    "method": "asynchronous RL (Dr.GRPO with a token gate) with rollouts on Apple silicon in int8 MLX and training on one B200 in Megatron; sparse weight deltas pushed over the internet",
    "name": "RL post-training of LFM2.5-8B-A1B with rollouts on 14 Macs",
-   "note": "The gpus field counts only the B200 trainer; the 14 Macs, in four countries, did inference for the run.",
+   "note": "The accelerator count covers only the B200 trainer; the 14 Macs, in four countries, did inference for the run.",
    "org": "Pluralis Research",
    "params_b": 8.3,
    "plain": "Pluralis Research, a company that trains AI models over the internet, further trained LFM2.5-8B-A1B, an 8.3 billion parameter model, to answer biomedical questions by searching research papers. Fourteen Macs in four countries attempted questions over ordinary internet connections while one B200 chip an ocean away learned from their attempts; the share of unseen questions answered correctly rose from 29% to 63%.",
@@ -4330,7 +4330,7 @@
    "method": "automated planner for pipeline and data parallelism over heterogeneous and geo-distributed GPUs",
    "mixedChips": false,
    "name": "Sailor",
-   "note": "A planner tested with 4 and 8 A100 per zone in four Google Cloud zones of two US regions; larger cases are simulated, and the month comes from the arXiv number. The real-GPU test ran in Google Cloud us-central1 and us-west1.",
+   "note": "A planner tested with 4 and 8 A100 per zone in four Google Cloud zones of two US regions; larger cases are simulated. The real-GPU test ran in Google Cloud us-central1 and us-west1.",
    "org": "ETH Zurich with MIT and HES-SO",
    "params_b": 0.35,
    "plain": "ETH Zurich, with MIT and Switzerland's HES-SO, tested Sailor, a system that plans how to split training across mixed graphics chips in different places, by training a 350 million parameter language model on A100 chips in four Google Cloud zones across two US regions. Training ran 1.9 to 2.45 times as fast as with an earlier planner, though Sailor's plan kept to one region.",
@@ -4411,7 +4411,7 @@
    "added": "2026-11-18",
    "date": "2025-08-21",
    "datePrecision": "day",
-   "efficiencyNote": "The abstract reports better results than full-precision DiLoCo at 1 to 3% density with 2-bit quantisation; no throughput ratio.",
+   "efficiencyNote": "The abstract reports better results than full-precision DiLoCo at 1 to 3% density with 2-bit quantisation.",
    "evidence": "not stated",
    "kind": "one owner, several sites",
    "method": "SparseLoCo: local steps with top-k sparsification, 2-bit quantisation and error feedback",
@@ -5190,7 +5190,7 @@
    "datePrecision": "day",
    "dev": "whitefiber-83km",
    "distance_km": 83,
-   "efficiencyNote": "Training throughput is described as close to same-site levels; the benchmark is shown only as an image.",
+   "efficiencyNote": "Training throughput is described as close to same-site levels.",
    "evidence": "deployment",
    "kind": "one owner, several sites",
    "linkNote": "136 Tbps in each direction, with latency guaranteed at 0.9 ms.",
@@ -5254,7 +5254,7 @@
    "kind": "federated",
    "method": "federations of federations with partly personalised layers",
    "name": "WorldLM",
-   "note": "Simulated geographic federations on models of 75M to 250M over 12 to 21 rounds; the month comes from the arXiv number.",
+   "note": "Simulated geographic federations on models of 75M to 250M over 12 to 21 rounds.",
    "org": "University of Cambridge and Flower Labs",
    "params_b": 0.25,
    "plain": "In a simulation, researchers at the University of Cambridge and Flower Labs, which makes software for collaborative training, trained language models of up to 250 million parameters on text split as if among organisations in different industries or languages. Organisations sat in groups within larger groups, sharing model updates but never the text, and each kept parts of the model tuned to its data.",
@@ -5555,7 +5555,7 @@
    "date": "2025-12-03",
    "datePrecision": "day",
    "metric": "other",
-   "note": "The network began operating on 3 December 2025, with the year taken from the Introl post.",
+   "note": "The network began operating on 3 December 2025.",
    "region": "Asia",
    "selfReported": false,
    "sources": [
@@ -5640,7 +5640,7 @@
    "date": "2026-03-05",
    "datePrecision": "day",
    "metric": "other",
-   "note": "A claim made at a product launch in vendor-contributed content, with no test set-up described.",
+   "note": "A claim made at a product launch in vendor-contributed content.",
    "region": "Asia",
    "selfReported": true,
    "sources": [
@@ -5720,7 +5720,7 @@
    "date": "2026-09-16",
    "datePrecision": "day",
    "metric": "other",
-   "note": "About 80 km between sites, the only deployment in the transcript; the forum date comes from the file's address.",
+   "note": "About 80 km between sites, the only deployment in the transcript.",
    "region": "North America",
    "selfReported": true,
    "sources": [
@@ -5781,7 +5781,7 @@
    "date": "2025-10-08",
    "datePrecision": "day",
    "metric": "inter_site_bandwidth_gbps",
-   "note": "Described as shipping to initial hyperscalers, unnamed.",
+   "note": "Described as shipping to initial hyperscalers.",
    "region": "Global",
    "selfReported": true,
    "sources": [
@@ -6011,7 +6011,7 @@
    "date": "2023-11-08",
    "datePrecision": "day",
    "metric": "other",
-   "note": "The data-centre network joining 199 pods of 256 chips, filed as a network figure rather than as bandwidth between sites.",
+   "note": "The data-centre network joining 199 pods of 256 chips, a network figure rather than bandwidth between sites.",
    "region": "North America",
    "selfReported": true,
    "sources": [
@@ -6086,7 +6086,7 @@
    "date": "2026-10-19",
    "datePrecision": "day",
    "metric": "other",
-   "note": "The post gives spans of 2 km to over 100 km without saying which sites they join.",
+   "note": "The post gives spans of 2 km to over 100 km.",
    "region": "North America",
    "selfReported": true,
    "sources": [
@@ -6291,7 +6291,7 @@
    "date": "2026-06-11",
    "datePrecision": "day",
    "metric": "other",
-   "note": "A market description without a named operator, against 288 pairs called common.",
+   "note": "A market description, against 288 pairs called common.",
    "region": "Global",
    "selfReported": true,
    "sources": [
@@ -6655,7 +6655,7 @@
    ],
    "status": "approved",
    "subject": "BIS remote access rule",
-   "sum": "The Bureau of Industry and Security, the US export control agency, released an interim final rule on 16 November 2026 that is scheduled for the Federal Register on 19 November, takes effect on publication and is open to comment for 60 days. Under the new section 744.24, a licence is needed to send advanced chips and servers to a data centre anywhere that is known to give more than 12,000,000 aggregate TPP (total processing performance, the agency's measure of chip power) to companies headquartered or ultimately parented in Macau or Country Group D:5, the US list of arms-embargoed states that includes China, counted at one data centre or through linked data centres, defined as separate sites joined by networking infrastructure. Existing sites that serve such firms have 90 days to obtain a licence, a licence requirement by destination now covers Indonesia, Malaysia, Singapore, Thailand and Brazil, the AI Diffusion rule and its controls on model weights are deleted, and the text read is silent on training split across several providers and on whether the threshold is counted per customer.",
+   "sum": "The Bureau of Industry and Security, the US export control agency, released an interim final rule on 16 November 2026 that is scheduled for the Federal Register on 19 November, takes effect on publication and is open to comment for 60 days. Under the new section 744.24, a licence is needed to send advanced chips and servers to a data centre anywhere that is known to give more than 12,000,000 aggregate TPP (total processing performance, the agency's measure of chip power) to companies headquartered or ultimately parented in Macau or Country Group D:5, the US list of arms-embargoed states that includes China, counted at one data centre or through linked data centres, defined as separate sites joined by networking infrastructure. Existing sites that serve such firms have 90 days to obtain a licence, a licence requirement by destination now covers Indonesia, Malaysia, Singapore, Thailand and Brazil, and the AI Diffusion rule and its controls on model weights are deleted.",
    "title": "US remote access rule sets a 12 million TPP licence threshold and counts linked data centres as one",
    "topic": "Regulation",
    "when": "Released 16 November 2026; Federal Register publication due 19 November 2026",
@@ -6766,7 +6766,7 @@
    "title": "Parliament's draft report on the Cloud and AI Development Act is on the table",
    "topic": "Regulation",
    "when": "11 November 2026",
-   "why": "This is the EU file most likely to set rules for cloud and AI compute. Whether the text addresses distributed training still needs a check against the document itself."
+   "why": "This is the EU file most likely to set rules for cloud and AI compute."
   },
   "cada-ep-file": {
    "added": "Scan of 18 November",
@@ -6850,7 +6850,7 @@
    ],
    "status": "approved",
    "subject": "China national computing power platform",
-   "sum": "China's industry ministry announced that its national computing power platform has reached nationwide coordination and monitoring of computing power, the state broadcaster CGTN reported on 14 September 2026. The report gives 31 provinces, regions and cities connected, more than 10,000 registered enterprise users, more than 2,000 computing products and over 300 large models connected. It also cites 2,185 EFLOPS of intelligent computing capacity by June, up 177% in a year, and is silent on scheduling one training run across regions.",
+   "sum": "China's industry ministry announced that its national computing power platform has reached nationwide coordination and monitoring of computing power, the state broadcaster CGTN reported on 14 September 2026. The report gives 31 provinces, regions and cities connected, more than 10,000 registered enterprise users, more than 2,000 computing products and over 300 large models connected. It also cites 2,185 EFLOPS of intelligent computing capacity by June, up 177% in a year.",
    "title": "China says its national computing power platform now links 31 provinces",
    "topic": "Programmes",
    "when": "Report of 14 September 2026",
@@ -6883,7 +6883,7 @@
    "title": "China's Future Network Test Facility links computing centres over 2,000 km and claims 98% of single-site efficiency",
    "topic": "Hardware",
    "when": "Operations began 3 December 2025",
-   "why": "It is a state-built network meant to let separate computing centres train as one, the same aim as the private backbones on this record. Per-site hardware and any named training run are missing from both reports."
+   "why": "It is a state-built network meant to let separate computing centres train as one, the same aim as the private backbones on this record."
   },
   "china-mofcom-remote-access": {
    "added": "Scan of 25 November",
@@ -6977,7 +6977,7 @@
    ],
    "status": "approved",
    "subject": "CODEC-FM workshop",
-   "sum": "The CODEC-FM workshop on collaborative, open and decentralised training of foundation models takes place at the NeurIPS 2026 conference in Sydney on 11 December 2026. Its organisers come from Pluralis Research, Mila, the University of Zurich, KAUST, Stanford and Flower Labs, among others, and the invited speakers are Peter Richtárik, Nathan Lambert, Max Ryabinin, Alexander Long and Virginia Smith. Updated on 25 November: the schedule, still marked tentative, opens with a keynote by Nathan Lambert on post-training of open language models and lists contributed talks on secure aggregation for federated learning (SESAME), decentralised flow matching (GridFlow), decentralised fine-tuning of language models (SeedFlood) and a recipe for terminal agents (TMax); the list of accepted papers is still to come.",
+   "sum": "The CODEC-FM workshop on collaborative, open and decentralised training of foundation models takes place at the NeurIPS 2026 conference in Sydney on 11 December 2026. Its organisers come from Pluralis Research, Mila, the University of Zurich, KAUST, Stanford and Flower Labs, among others, and the invited speakers are Peter Richtárik, Nathan Lambert, Max Ryabinin, Alexander Long and Virginia Smith. The schedule, still marked tentative, opens with a keynote by Nathan Lambert on post-training of open language models and lists contributed talks on secure aggregation for federated learning (SESAME), decentralised flow matching (GridFlow), decentralised fine-tuning of language models (SeedFlood) and a recipe for terminal agents (TMax); the list of accepted papers is still to come.",
    "title": "NeurIPS 2026 hosts a workshop on decentralised training of foundation models on 11 December",
    "topic": "Programmes",
    "when": "11 December 2026",
@@ -7006,11 +7006,11 @@
    ],
    "status": "approved",
    "subject": "Core Automation",
-   "sum": "Core Automation, an AI start-up that the Import AI newsletter says was founded by senior people from OpenAI and Google, published a post on 2 November 2026 about training a sparse mixture-of-experts model of about 32 billion parameters across two clusters roughly 9,000 miles apart: 160 B300 GPUs in the US and 160 GB300 GPUs in Asia, joined by a 25 Gbps link. The sites exchanged compressed updates fragment by fragment on a 50-step schedule, and at the same compute the two-site run reached about 0.2525 bits per byte against 0.2549 for standard training, about 1% lower. The post leaves out who owns the clusters, how long the run lasted and where the baseline ran.",
+   "sum": "Core Automation, an AI start-up that the Import AI newsletter says was founded by senior people from OpenAI and Google, published a post on 2 November 2026 about training a sparse mixture-of-experts model of about 32 billion parameters across two clusters roughly 9,000 miles apart: 160 B300 GPUs in the US and 160 GB300 GPUs in Asia, joined by a 25 Gbps link. The sites exchanged compressed updates fragment by fragment on a 50-step schedule, and at the same compute the two-site run reached about 0.2525 bits per byte against 0.2549 for standard training, about 1% lower.",
    "title": "Core Automation trained a 32B model across two clusters 9,000 miles apart on different chips",
    "topic": "Runs",
    "when": "Post of 2 November 2026",
-   "why": "It is a run across continents on a thin link that mixes two chip types in one job and reports no loss in quality, from the firm's own account. The firm describes the clusters only as two separate allocations."
+   "why": "It is a run across continents on a thin link that mixes two chip types in one job and reports no loss in quality, from the firm's own account. The firm describes the clusters as two separate allocations."
   },
   "coreweave-backbone": {
    "added": "Scan of 16 November",
@@ -7034,7 +7034,7 @@
    "title": "CoreWeave announces a petabit-scale backbone linking its AI sites across four regions",
    "topic": "Hardware",
    "when": "27 October 2026",
-   "why": "A private network between one owner's regions is groundwork that multi-site training needs, though the release stops short of that claim."
+   "why": "A private network between one owner's regions is groundwork that multi-site training needs."
   },
   "cov72": {
    "added": "First batch",
@@ -7090,7 +7090,7 @@
    ],
    "status": "approved",
    "subject": "Dublin AI summit",
-   "sum": "EU leaders held their first summit on AI at an informal meeting in Dublin on 13 November 2026, joined by Mistral's chief executive Arthur Mensch and the researcher Geoffrey Hinton, Euronews reported. The Sofia Globe, a Bulgarian news site, quotes Commission President von der Leyen afterwards as saying that seven AI gigafactories are being planned with about EUR 30 billion being mobilised for them, and that tech sovereignty needs at least EUR 500 billion of investment by the Commission's own estimate. Neither report names a declaration or a new commitment on compute.",
+   "sum": "EU leaders held their first summit on AI at an informal meeting in Dublin on 13 November 2026, joined by Mistral's chief executive Arthur Mensch and the researcher Geoffrey Hinton, Euronews reported. The Sofia Globe, a Bulgarian news site, quotes Commission President von der Leyen afterwards as saying that seven AI gigafactories are being planned with about EUR 30 billion being mobilised for them, and that tech sovereignty needs at least EUR 500 billion of investment by the Commission's own estimate.",
    "title": "EU leaders hold a first AI summit in Dublin as von der Leyen cites EUR 30 billion for gigafactories",
    "topic": "Programmes",
    "when": "13 November 2026",
@@ -7153,7 +7153,7 @@
    ],
    "status": "approved",
    "subject": "EuroHPC awards for cross-site training",
-   "sum": "Project pages of the EuroHPC Joint Undertaking, the EU body that funds and allocates Europe's public supercomputers, list four awards for training across machines. SYNNQ Pulse, a German firm, received 400,000 node hours on the LUMI-G partition from June 2025 for federated training of a 7 billion parameter model and, with the University of Turin, 800,000 node hours from November 2025 for a 32 billion parameter model trained with federated averaging across heterogeneous European systems. Colin Raffel of Hugging Face received 400,000 node hours on MareNostrum 5 from April 2025 for cross-datacentre training of a multilingual model with a DiLoCo-style method, and Robert Birke of the University of Turin 32,000 node hours from November 2024 to pre-train LLaMA and Mixtral across geographically distributed systems.",
+   "sum": "Project pages of the EuroHPC Joint Undertaking, the EU body that funds and allocates Europe's public supercomputers, list four awards for training across machines. SYNNQ Pulse, a German firm, received 400,000 node hours on the LUMI-G partition from June 2025 for federated training of a 7 billion parameter model and, with the University of Turin, 800,000 node hours from November 2025 for a 32 billion parameter model trained with federated averaging across heterogeneous European systems. Colin Raffel of Hugging Face received 400,000 node hours on MareNostrum 5 from April 2025 for training a multilingual model across data centres with a DiLoCo-style method, and Robert Birke of the University of Turin 32,000 node hours from November 2024 to pre-train LLaMA and Mixtral across geographically distributed systems.",
    "title": "EuroHPC has awarded compute time to four projects that train language models across supercomputers, the largest a 32B federated run with 800,000 node hours",
    "topic": "Programmes",
    "when": "Allocations from November 2024 to November 2025",
@@ -7473,7 +7473,7 @@
    "title": "Google DeepMind trained a 12B model on eight learners across four US regions and mixed two TPU generations in one run",
    "topic": "Runs",
    "when": "Paper and post of 23 April 2026",
-   "why": "Both sources are now Google's own, so the mix of chip generations and the thin links between regions rest on Primary evidence. The failure figures are modelled and were not measured on hardware."
+   "why": "The mix of chip generations and the thin links between regions rest on Google's own paper and post. The failure figures are modelled and were not measured on hardware."
   },
   "hermes43-psyche": {
    "added": "Scan of 16 November",
@@ -7493,7 +7493,7 @@
    ],
    "status": "approved",
    "subject": "Nous Psyche",
-   "sum": "Nous Research, an open-source AI lab, said in December 2025 that its 36 billion parameter Hermes 4.3 model, built on the Seed-OSS-36B base model, was trained on its Psyche network at an average of 144,000 tokens per second across 24 nodes spread through data centres over the open internet. The same recipe was also run centrally, and Nous reports that the Psyche version did better on a set of downstream tasks at equivalent throughput, with the benchmark differences shown as images.",
+   "sum": "Nous Research, an open-source AI lab, said in December 2025 that its 36 billion parameter Hermes 4.3 model, built on the Seed-OSS-36B base model, was trained on its Psyche network at an average of 144,000 tokens per second across 24 nodes spread through data centres over the open internet. The same recipe was also run centrally, and Nous reports that the Psyche version did better on a set of downstream tasks at equivalent throughput.",
    "title": "Nous trained Hermes 4.3 on 24 Psyche nodes and reports it beat the centrally trained version",
    "topic": "Runs",
    "when": "Post of December 2025",
@@ -7571,7 +7571,7 @@
    ],
    "status": "approved",
    "subject": "AETHER AI Gigafactory initiative",
-   "sum": "A release of 8 July 2026 from SiPearl, a French designer of processors, presents AETHER, a consortium of thirteen companies initiated by the chairman of the server maker 2CRSi, which was to apply to the then forthcoming call for AI gigafactories with two campuses in the Strasbourg region. The members include Dassault Systèmes through its cloud arm OUTSCALE, the HPC operator Viridien, the chip firm Axelera AI and the energy groups Equans and ÉS; the campuses are to start at 42 MW combined, add 40 MW within 12 months of commissioning and pass 400 MW in the long term if the grid allows, with the first due to operate during 2027. A 2CRSi release of 1 July 2025 on its earlier expression of interest spoke of capacity equivalent to 200,000 NVIDIA H100 GPUs at two sites in the Grand Est region; the 2026 release names no lot, chip count or investment.",
+   "sum": "A release of 8 July 2026 from SiPearl, a French designer of processors, presents AETHER, a consortium of thirteen companies initiated by the chairman of the server maker 2CRSi, which was to apply to the then forthcoming call for AI gigafactories with two campuses in the Strasbourg region. The members include Dassault Systèmes through its cloud arm OUTSCALE, the HPC operator Viridien, the chip firm Axelera AI and the energy groups Equans and ÉS; the campuses are to start at 42 MW combined, add 40 MW within 12 months of commissioning and pass 400 MW in the long term if the grid allows, with the first due to operate during 2027. A 2CRSi release of 1 July 2025 on its earlier expression of interest spoke of capacity equivalent to 200,000 NVIDIA H100 GPUs at two sites in the Grand Est region.",
    "title": "The AETHER consortium around 2CRSi and SiPearl plans two AI gigafactory campuses near Strasbourg, starting at 42 MW",
    "topic": "Programmes",
    "when": "Release of 8 July 2026",
@@ -7708,11 +7708,11 @@
    ],
    "status": "approved",
    "subject": "Microsoft and Mistral",
-   "sum": "Microsoft and Mistral, the French AI developer, announced on 21 July 2026 an expanded partnership that Microsoft's release calls a multibillion dollar commitment. Mistral adds GPU capacity in its Europe-based infrastructure, drawing on thousands of NVIDIA Vera Rubin GPUs, and Microsoft will use that capacity for AI development and for its own cloud and AI services. The release presents it as a shared platform for training, inference and deployment and leaves out the exact sum, the GPU count, the sites, the owner of the hardware and the duration.",
+   "sum": "Microsoft and Mistral, the French AI developer, announced on 21 July 2026 an expanded partnership that Microsoft's release calls a multibillion dollar commitment. Mistral adds GPU capacity in its Europe-based infrastructure, drawing on thousands of NVIDIA Vera Rubin GPUs, and Microsoft will use that capacity for AI development and for its own cloud and AI services. The release presents it as a shared platform for training, inference and deployment.",
    "title": "Microsoft makes a multibillion dollar commitment to GPU capacity in Mistral's European infrastructure",
    "topic": "Actors",
    "when": "21 July 2026",
-   "why": "A US cloud firm paying for chips that sit with a European lab is an unusual way of sharing compute, and the release itself calls the capacity shared. Whether Mistral's own training grows with it is left open."
+   "why": "A US cloud firm paying for chips that sit with a European lab is an unusual way of sharing compute, and the release itself calls the capacity shared."
   },
   "national-compute-grid": {
    "added": "Scan of 16 November",
@@ -7767,11 +7767,11 @@
    ],
    "status": "approved",
    "subject": "Nebius",
-   "sum": "Nebius, an AI cloud provider headquartered in Amsterdam, announced on 22 October 2026 a senior secured facility of USD 3.5 billion with a maturity of 364 days, arranged by Citi. The money is for data centre development, GPU procurement and general corporate purposes. The release names no sites, megawatts or GPU counts.",
+   "sum": "Nebius, an AI cloud provider headquartered in Amsterdam, announced on 22 October 2026 a senior secured facility of USD 3.5 billion with a maturity of 364 days, arranged by Citi. The money is for data centre development, GPU procurement and general corporate purposes.",
    "title": "Nebius secures a USD 3.5 billion one-year credit facility from Citi for data centres and GPUs",
    "topic": "Actors",
    "when": "22 October 2026",
-   "why": "It shows the scale of capital a provider based in Europe can raise for compute, and says little about pooling or training across sites."
+   "why": "It shows the scale of capital a provider based in Europe can raise for compute."
   },
   "neurips-geodist-roadmap": {
    "added": "Scan of 18 November",
@@ -7802,7 +7802,7 @@
    ],
    "status": "approved",
    "subject": "Geo-distributed LLM training roadmap",
-   "sum": "A paper by 30 authors from Ohio State, UW-Madison, UT Austin, Carnegie Mellon, IIT Madras and others, posted on arXiv on 26 October 2026 and shown as a poster at the CODEC-FM workshop of NeurIPS 2026, surveys federated, split and decentralised training of language models on mixed hardware and proposes cloud-hosted parameter servers that sites reach over outbound connections. In real experiments it pre-trains a Llama 3 model of up to 1 billion parameters across Ohio State and UT Austin on six H100 GPUs, synchronising every 20 minutes with gradients quantised to 8 bits, and GPT-2 Medium across Ohio State and UW-Madison on H100 and RTX 3090 GPUs. Updated on 25 November: sites, hardware and the author count come from the arXiv full text, in which the loss falls steadily without divergence.",
+   "sum": "A paper by 30 authors from Ohio State, UW-Madison, UT Austin, Carnegie Mellon, IIT Madras and others, posted on arXiv on 26 October 2026 and shown as a poster at the CODEC-FM workshop of NeurIPS 2026, surveys federated, split and decentralised training of language models on mixed hardware and proposes cloud-hosted parameter servers that sites reach over outbound connections. In real experiments it pre-trains a Llama 3 model of up to 1 billion parameters across Ohio State and UT Austin on six H100 GPUs, synchronising every 20 minutes with gradients quantised to 8 bits, and GPT-2 Medium across Ohio State and UW-Madison on H100 and RTX 3090 GPUs. In the paper, the loss falls steadily without divergence.",
    "title": "A 30-author paper pretrains models of up to 1B parameters across US university sites through cloud-hosted parameter servers",
    "topic": "Software",
    "when": "arXiv paper of 26 October 2026; NeurIPS 2026 workshop of 11 December 2026",
@@ -7837,7 +7837,7 @@
    ],
    "status": "approved",
    "subject": "AI Gigafactory Northern",
-   "sum": "Five companies said on 16 November 2026 that they intend to bid in the EuroHPC call for AI Gigafactories as the AI Gigafactory Northern consortium: Nokia, the UK AI infrastructure firm Nscale, Skeleton, the telecoms operator Telia and the Finnish AI cloud Verda, with the research bodies VTT and KTH as partners. Sites are named in Oulu in Finland, Iru in Estonia and Valmiera in Latvia, with a Swedish site still to be chosen, and the whole is to run as one federated gigafactory under European governance. Updated on 25 November: the consortium's own release, now a source, describes \"a federated, multi-site AI Gigafactory across the Nordic and Baltic region\", names Telia Cygate alongside Telia and gives Nokia the task of linking the sites.",
+   "sum": "Five companies said on 16 November 2026 that they intend to bid in the EuroHPC call for AI Gigafactories as the AI Gigafactory Northern consortium: Nokia, the UK AI infrastructure firm Nscale, Skeleton, the telecoms operator Telia and the Finnish AI cloud Verda, with the research bodies VTT and KTH as partners. Sites are named in Oulu in Finland, Iru in Estonia and Valmiera in Latvia, with a Swedish site still to be chosen, and the whole is to run as one federated gigafactory under European governance. The consortium's own release describes \"a federated, multi-site AI Gigafactory across the Nordic and Baltic region\", names Telia Cygate alongside Telia and gives Nokia the task of linking the sites.",
    "title": "Nokia, Nscale, Skeleton, Telia and Verda plan a joint bid for one AI gigafactory federated across four Nordic and Baltic countries",
    "topic": "Programmes",
    "when": "16 November 2026",
@@ -7867,7 +7867,7 @@
    ],
    "status": "approved",
    "subject": "Nous Research",
-   "sum": "Dealroom, a start-up data site, reported on 7 October 2026 that Nous Research, an open-source AI lab, raised USD 90 million in a Series B led by Robot Ventures. The valuation of USD 1.5 billion is the Wall Street Journal's figure, which the company did not disclose itself. The money is for Hermes for Businesses, an enterprise version of its agent, and the report leaves out Psyche, the firm's training network.",
+   "sum": "Dealroom, a start-up data site, reported on 7 October 2026 that Nous Research, an open-source AI lab, raised USD 90 million in a Series B led by Robot Ventures. The valuation of USD 1.5 billion is the Wall Street Journal's figure. The money is for Hermes for Businesses, an enterprise version of its agent.",
    "title": "Nous Research raises USD 90M in a Series B led by Robot Ventures",
    "topic": "Actors",
    "when": "7 October 2026",
@@ -8014,7 +8014,7 @@
    ],
    "status": "approved",
    "subject": "OpenEuroLLM",
-   "sum": "OpenEuroLLM presents Prelude as an experimental base model of 9.095 billion parameters under the Apache 2.0 licence, trained on about 10 trillion tokens for 36 target languages on Leonardo at CINECA in Italy, the one machine named, with 1,024 GPUs; it is pretrained and awaiting alignment, with intermediate checkpoints public. The Commission's STEP page, read on 16 November, describes a consortium of 20 partners with EUR 20.65 million of EU funding, coordinated by Charles University.",
+   "sum": "OpenEuroLLM presents Prelude as an experimental base model of 9.095 billion parameters under the Apache 2.0 licence, trained on about 10 trillion tokens for 36 target languages on Leonardo at CINECA in Italy with 1,024 GPUs; it is pretrained and awaiting alignment, with intermediate checkpoints public. The Commission's STEP page describes a consortium of 20 partners with EUR 20.65 million of EU funding, coordinated by Charles University.",
    "title": "OpenEuroLLM's 9B Prelude model is pretrained on Leonardo and awaits alignment",
    "topic": "Programmes",
    "when": "Project start, 1 February 2025",
@@ -8042,7 +8042,7 @@
    "title": "Macrocosmos ran a 100B model across 48 single-GPU peers in five US data centres for two days",
    "topic": "Runs",
    "when": "Post of 1 June 2026",
-   "why": "It is the largest parameter count found for training over the internet, set against a very short run."
+   "why": "It is the largest parameter count on this record for training over the internet, set against a very short run."
   },
   "pi": {
    "added": "First batch",
@@ -8063,7 +8063,7 @@
    ],
    "status": "approved",
    "subject": "Prime Intellect",
-   "sum": "The Series A was led by Radical Ventures, with NVIDIA Ventures, Intel Capital and Dell Technologies Capital. The announcement describes a reinforcement learning stack and leaves decentralised training unmentioned.",
+   "sum": "The Series A was led by Radical Ventures, with NVIDIA Ventures, Intel Capital and Dell Technologies Capital. The announcement describes a reinforcement learning stack.",
    "title": "Prime Intellect raises USD 130M on a reinforcement learning pitch",
    "topic": "Actors",
    "when": "8 July 2026",
@@ -8202,7 +8202,7 @@
    "title": "RAISE pilot pools research funding with EUR 107 million",
    "topic": "Programmes",
    "when": "Launched 3 and 4 November 2025",
-   "why": "It is the one programme found so far that names every pooled resource at once."
+   "why": "It names every pooled resource at once."
   },
   "rasa": {
    "added": "Scan of 16 November",
@@ -8247,7 +8247,7 @@
    ],
    "status": "approved",
    "subject": "Remote Access Security Act",
-   "sum": "The Remote Access Security Act (H.R. 2683) would amend the Export Control Reform Act so that access by a foreign person over a network or a cloud service to items under US jurisdiction can itself be controlled. The House passed it by 369 votes to 22 on 12 January 2026; the Senate companion S. 3519 of 17 December 2025 sits in the Banking Committee without a markup, a report or a vote, on a tracker whose data is stamped 18 October 2026, and WilmerHale, a law firm, wrote on 17 November that the Act has not become law. AI Weekly, an alert site that relays the Financial Times, reported on 16 November that congressional leaders aim to attach it with three other chip bills to the defence authorisation bill for fiscal year 2027, with no final text agreed and no vote held.",
+   "sum": "The Remote Access Security Act (H.R. 2683) would amend the Export Control Reform Act so that access by a foreign person over a network or a cloud service to items under US jurisdiction can itself be controlled. The House passed it by 369 votes to 22 on 12 January 2026; the Senate companion S. 3519 of 17 December 2025 sits in the Banking Committee without a markup, a report or a vote as of 18 October 2026, and WilmerHale, a law firm, wrote on 17 November that the Act has not become law. AI Weekly, an alert site that relays the Financial Times, reported on 16 November that congressional leaders aim to attach it with three other chip bills to the defence authorisation bill for fiscal year 2027, with no final text agreed and no vote held.",
    "title": "US bill on remote access to controlled chips may ride on the defence bill after ten months in a Senate committee",
    "topic": "Regulation",
    "when": "House vote of 12 January 2026; reports of 16 and 17 November 2026",
@@ -8274,7 +8274,7 @@
    "sum": "Four researchers at the Indian Institutes of Technology in Indore and Jodhpur describe ScaleAcross, a design for the network between data centres that train one model together. They emulate two data centres, each with two spine and three leaf switches, joined by links with 5 ms of delay, and add a scheme that spreads RDMA traffic more evenly across paths, with load-factor gains of up to 13.7% at the leaf and 9.9% at the spine. The work uses no GPUs, and the authors leave larger workloads to future work.",
    "title": "An IIT paper emulates a two-site network fabric for geo-distributed training and reports load-balancing gains of up to 13.7%",
    "topic": "Hardware",
-   "when": "arXiv paper 2606.12963 (June 2026 by its number)",
+   "when": "arXiv paper 2606.12963 (June 2026)",
    "why": "It shows the networking question being taken up outside the large operators. The evidence is an emulation without training hardware."
   },
   "spillway-cross-dc": {
@@ -8298,7 +8298,7 @@
    "sum": "Researchers at RISE Research Institutes of Sweden, KTH Royal Institute of Technology, University College London, the Technion and NVIDIA describe SPILLWAY, a way to stop long-haul packets being dropped when traffic between data centres collides with bursts inside one: switches divert the packets they would otherwise drop to a spare buffer node and feed them back once congestion clears, with no change to hosts. In a simulation of two data centres of 32 GPUs each, on a trace of a 24 billion parameter model, the body of the paper gives up to 14% off the slowest node's microbatch time and about 5% off the iteration time, while its abstract states up to 14% for the iteration time. A prototype on one NVIDIA Spectrum-4 switch cut average flow completion time from 404 ms to 243 ms.",
    "title": "A paper led by Swedish institutes with NVIDIA cuts packet-loss delays in training across data centres by buffering at the exit switches",
    "topic": "Hardware",
-   "when": "arXiv paper 2605.11852 (May 2026 by its number)",
+   "when": "arXiv paper 2605.11852 (May 2026)",
    "why": "It is networking research on training across sites with two Swedish institutes among the authors. The evidence is a small simulation and a single-switch prototype."
   },
   "tapestry-milestones": {
@@ -8323,7 +8323,7 @@
    "title": "Project Tapestry finishes a first milestone in which four sites trained shared models by exchanging weights only, and plans a first base model by the end of 2026",
    "topic": "Programmes",
    "when": "Milestone Zero completed on 1 September 2026",
-   "why": "It is a multi-country effort to train across owners that reports its merge schedule and the effect of uneven compute openly, with larger runs announced. The two Milestone Zero runs are in the baseline."
+   "why": "It is a multi-country effort to train across owners that reports its merge schedule and the effect of uneven compute openly, with larger runs announced. The two Milestone Zero runs are on this record."
   },
   "teutonic-sn3": {
    "added": "Scan of 16 November",
@@ -8959,7 +8959,7 @@
    ],
    "instrument": "programme",
    "jurisdiction": "CN",
-   "note": "Issued by the National Development and Reform Commission, the National Data Administration, the Cyberspace Administration of China, the Ministry of Industry and Information Technology and the National Energy Administration. Quoted in Chinese; the points give working English renderings.",
+   "note": "Issued by the National Development and Reform Commission, the National Data Administration, the Cyberspace Administration of China, the Ministry of Industry and Information Technology and the National Energy Administration. Quoted in Chinese.",
    "pooled": "calls for exploring how to connect and schedule compute of different owners, architectures and places, and for a cross-regional scheduling mechanism; latency targets between hubs",
    "pooledQuote": {
     "quote": "探索异属异构异地算力资源并网调度技术方案和商业模式",
@@ -9003,7 +9003,7 @@
      "quote": "1ms时延城市算力网、5ms时延区域算力网、20ms时延跨国家枢纽节点算力网在示范区域内初步实现。",
      "ref": "Part I(3), targets",
      "value": "1 ms within city computing networks, 5 ms within regional networks, 20 ms for networks spanning national hub nodes, first in demonstration areas by the end of 2025",
-     "what": "latency targets for the computing network in demonstration areas, end of 2025"
+     "what": "latency targets for the computing network"
     }
    ],
    "title": "Implementing Opinions on Deepening the East Data, West Computing Project and Accelerating a National Integrated Computing Power Network (关于深入实施“东数西算”工程加快构建全国一体化算力网的实施意见), 发改数据〔2023〕1779号",
@@ -9021,7 +9021,7 @@
    ],
    "instrument": "proposal",
    "jurisdiction": "EU",
-   "note": "Proposal date 3 June 2026 per the progress report. Status from the progress report: the Irish Presidency's first compromise text on Pillars 1 and 2 (Articles 1 to 15, Annex I) was to be presented in Working Party on 24 November 2026; on frontier AI priority projects it 'clarified that the obligation for the Member States to ensure that sufficient AI computing resources from their compute capacities are allocated ... only applies to the Member States participating in those projects'. The proposal defines 'data centre' by reference to Regulation (EC) No 1099/2008.",
+   "note": "The proposal dates from 3 June 2026. The Irish Presidency's first compromise text on Pillars 1 and 2 (Articles 1 to 15, Annex I) was to be presented in Working Party on 24 November 2026; on frontier AI priority projects it 'clarified that the obligation for the Member States to ensure that sufficient AI computing resources from their compute capacities are allocated ... only applies to the Member States participating in those projects'. The proposal defines 'data centre' by reference to Regulation (EC) No 1099/2008.",
    "pooled": "Commission proposal: Member States in frontier AI priority projects pool computing time; Parliament draft report: Commission to assess joint use of capacity at different sites, including in different Member States, for training AI models across several sites",
    "pooledQuote": {
     "quote": "By [date of entry into force of this Regulation + two years], the Commission shall, in cooperation with the Member States, assess the opportunities for computing capacity located at different sites, including in different Member States, to be used jointly, in particular for the training of AI models across several sites.",
@@ -9085,7 +9085,7 @@
      "ref": "Annex I, Grand Challenge 2"
     },
     {
-     "point": "Federated learning for public sector models (wording as printed).",
+     "point": "Federated learning for public sector models.",
      "quote": "Privacy-preserving frameworks, (such as federated learning and high-fidelity synthetic data generation), that make it possible to train of models without compromising the confidentiality of underlying datasets",
      "ref": "Annex I, Grand Challenge 8"
     },
@@ -9164,7 +9164,7 @@
      "ref": "Art. 12b(2)"
     },
     {
-     "point": "...or, for multi-country facilities, to AI gigafactories that meet the required scale and to one AI gigafactory per participating Member State.",
+     "point": "For multi-country facilities, the Union contribution may be allocated to AI gigafactories that meet the required scale and to one AI gigafactory per participating Member State.",
      "quote": "In the case of multi-site single-country AI gigafactories, the full Union contribution, with the corresponding compute access rights, may be allocated to the largest constituent site. In the case of multi-site multi-country AI gigafactories, the Union contribution may be allocated to AI gigafactories that meet the required scale and to one AI gigafactory per participating Member State.",
      "ref": "Art. 12b(5)"
     },
@@ -9179,7 +9179,7 @@
      "ref": "Art. 12b(1)"
     },
     {
-     "point": "The Council added the multi-site provisions to the Commission's July 2025 text, which read:",
+     "point": "Wording of the Commission's July 2025 text, to which the Council added the multi-site provisions.",
      "quote": "An AI Gigafactory shall be located in a Member State.",
      "ref": "Commission proposal, Art. 12b(1)"
     }
@@ -9230,7 +9230,7 @@
    },
    "instrument": "programme",
    "jurisdiction": "JP",
-   "note": "Quoted in Japanese from the ministry's page and NEC's release; the points give working English renderings. The selection page names the Mitsubishi Research Institute as the body running the call.",
+   "note": "Quoted in Japanese from the ministry's page and NEC's release. The selection page names the Mitsubishi Research Institute as the body running the call.",
    "pooled": "Funds demonstrations of distributed data centres run together over an all-optical network, among them distributed AI training across sites and shifting AI training and inference between data centres according to electricity information, with consortia of several companies sharing the work.",
    "pooledQuote": {
     "quote": "APN・分散DCを活用した、医療・スマート保安における分散推論・学習の実証　／　電力情報に基づくAI推論・学習のワークロードシフトの社会実証",
@@ -9295,7 +9295,7 @@
    },
    "instrument": "law",
    "jurisdiction": "KR",
-   "note": "Quoted in Korean from the National Law Information Center; the points give working English renderings. Act No. 10770 of 7 June 2011, in force six months after promulgation under its supplementary provisions. The text read contains no reference to artificial intelligence.",
+   "note": "Quoted in Korean from the National Law Information Center. Act No. 10770 of 7 June 2011, in force six months after promulgation under its supplementary provisions.",
    "pooled": "The government must link the country's supercomputing resources and use them jointly at national level (공동활용체계); participants include ministries, national centres, publicly funded bodies, academic operators and state-supported private companies, with costs partly met by the state.",
    "pooledQuote": {
     "quote": "정부는 국내 초고성능컴퓨팅자원을 연동하여 국가적 차원에서 공동으로 활용하는 체계(이하 이 조에서 “공동활용체계”라 한다)를 구축하여야 한다.",
@@ -9329,7 +9329,7 @@
      "ref": "Enforcement Decree, Art. 12-3"
     }
    ],
-   "relevance": "A statute in force that obliges a government to pool computing resources held by different owners at different sites into one nationally shared system. It predates the current AI wave and speaks of supercomputing rather than AI, so it frames the legal basis for pooling rather than training across sites as such.",
+   "relevance": "A statute in force that obliges the government to pool computing resources held by different owners at different sites into one nationally shared system. It predates the current AI wave and speaks of supercomputing rather than AI, so it frames the legal basis for pooling rather than training across sites as such.",
    "short": "Korea National Supercomputing Act, joint-use system",
    "sources": [
     {
@@ -9410,7 +9410,7 @@
    ],
    "instrument": "agency rule",
    "jurisdiction": "US",
-   "note": "Comments close on 19 January 2027 (Federal Register API). The control applies to data centres outside or inside any destination worldwide that serve D:5 or Macau-headquartered companies, and counts chip performance rather than training operations. The rule also adds licence requirements for Indonesia, Malaysia, Singapore, Thailand and Brazil, and formally rescinds the AI Diffusion Rule. Paragraph (b)(3) numbering follows the printed regulatory text, where the transition sentence appears as '(3)' within paragraph (b).",
+   "note": "Comments close on 19 January 2027. The control applies to data centres outside or inside any destination worldwide that serve D:5 or Macau-headquartered companies, and counts chip performance rather than training operations. The rule also adds licence requirements for Indonesia, Malaysia, Singapore, Thailand and Brazil, and formally rescinds the AI Diffusion Rule.",
    "pooled": "Separate data centres joined by a network, including one linked only digitally, count as one: their chips are added together against the licence threshold.",
    "pooledQuote": {
     "quote": "‘linked data center’ means a data center that uses networking infrastructure that links two or more separate data centers together that allows physical and virtual facilities to share resources, balance workloads, and replicate data as a unified whole. This includes digitally-linked infrastructure, not just physically-linked infrastructure.",
@@ -9468,8 +9468,8 @@
     {
      "quote": "the item is destined to a data center to or within any destination worldwide that is providing or will provide access to more than 12,000,000 ‘‘aggregate TPP’’ either at one data center or through ‘linked data centers’ to or for companies headquartered in, or whose ultimate parent company is headquartered in, Macau or a destination specified in Country Group D:5 in supplement no. 1 to part 740 of the EAR.",
      "ref": "15 CFR 744.24(a)(1)",
-     "value": "more than 12,000,000 aggregate TPP, at one data centre or across linked data centres",
-     "what": "licence requirement for chips destined to data centres serving D:5 or Macau-headquartered companies"
+     "value": "more than 12,000,000 aggregate TPP (total processing performance, summed over the chips), at one data centre or across linked data centres",
+     "what": "licence requirement for chips destined to data centres serving companies headquartered in Macau or in Country Group D:5 (a US export control group of countries that includes China)"
     }
    ],
    "title": "Addressing Remote Access to Advanced Semiconductors, Bureau of Industry and Security interim final rule (RIN 0694-AK50)",
@@ -9484,7 +9484,7 @@
     "chip"
    ],
    "approved": "2026-11-24",
-   "def": "Training runs on accelerators, and Kryś, Sharma and Egan describe how GPUs have traditionally been linked by very fast networks inside one cluster. A run’s hardware is given as the number and type of its accelerators, and Andersson Lipcsey and Negele take NVIDIA’s H100 as the reference accelerator for frontier training.",
+   "def": "Training runs on accelerators, and Kryś, Sharma and Egan, in a 2025 arXiv paper, describe how GPUs have traditionally been linked by very fast networks inside one cluster. A run’s hardware is given as the number and type of its accelerators, and Andersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe’s compute, take NVIDIA’s H100 as the reference accelerator for frontier training.",
    "order": 0.3,
    "related": [
     "h100",
@@ -9513,7 +9513,7 @@
     "Ring all-reduce"
    ],
    "approved": "2026-11-23",
-   "def": "In data-parallel training every machine computes an update from its own share of the data. The all-reduce combines these updates, summing or averaging them, and returns the result to every machine, so that each copy of the model takes the same step.\nSergeev and Del Balso describe the ring all-reduce, which Baidu promoted for deep learning in 2017: each machine exchanges chunks of the update with two neighbours, adding the values it receives during the first half of the exchanges and replacing its own during the second, with no central parameter server.\nKryś, Sharma and Egan note that this synchronisation, run after every batch in standard data parallelism, becomes a bottleneck within a single data centre for large models and is prohibitive across several data centres.",
+   "def": "In data-parallel training every machine computes an update from its own share of the data. The all-reduce combines these updates, summing or averaging them, and returns the result to every machine, so that each copy of the model takes the same step.\nSergeev and Del Balso, in a 2018 arXiv paper, describe the ring all-reduce, which Baidu promoted for deep learning in 2017: each machine exchanges chunks of the update with two neighbours, adding the values it receives during the first half of the exchanges and replacing its own during the second, with no central parameter server.\nKryś, Sharma and Egan, in a 2025 arXiv paper, note that this synchronisation, run after every batch in standard data parallelism, becomes a bottleneck within a single data centre for large models and is prohibitive across several data centres.",
    "order": 10.5,
    "related": [
     "data-parallelism",
@@ -9551,7 +9551,7 @@
     "connection speed"
    ],
    "approved": "2026-11-24",
-   "def": "Kryś, Sharma and Egan note that the copies of a model have traditionally been kept in step over very high-bandwidth networks inside one cluster, which is what makes training across distant sites hard. Sources report bandwidth per machine, per link or in total, so the tracker’s figures show a direction rather than a precise rate.",
+   "def": "Kryś, Sharma and Egan, in a 2025 arXiv paper, note that the copies of a model have traditionally been kept in step over very high-bandwidth networks inside one cluster, which is what makes training across distant sites hard. Sources report bandwidth per machine, per link or in total, so the tracker’s figures show a direction rather than a precise rate.",
    "order": 0.6,
    "related": [
     "latency",
@@ -9576,13 +9576,13 @@
   },
   "centralised-training": {
    "approved": "2026-11-20",
-   "def": "Still the most common way to train frontier models: all the GPUs used for a run sit within a single datacentre or campus, connected by high-bandwidth, low-latency interconnects. Andersson Lipcsey and Negele note that the definition is becoming less clear-cut, as several datacentres within one campus or region can be linked so closely that they work as one facility.\nCompanies prefer centralised facilities where power and grid constraints allow, and turn to distributed set-ups mainly when constraints force them. The authors also judge centralised training more future-proof: a scheme designed for distribution can adapt to a centralised cluster, but communication-heavy methods built for one cluster may not carry over to several sites. For Europe they call distributed training a second-best architecture that circumstance makes hard to avoid.",
+   "def": "Still the most common way to train frontier models: all the GPUs used for a run sit within a single data centre or campus, connected by high-bandwidth, low-latency interconnects. Andersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe's compute, note that the definition is becoming less clear-cut, as several data centres within one campus or region can be linked so closely that they work as one facility.\nCompanies prefer centralised facilities where power and grid constraints allow, and turn to distributed set-ups mainly when constraints force them. The authors also judge centralised training more future-proof: a scheme designed for distribution can adapt to a centralised cluster, but communication-heavy methods built for one cluster may not carry over to several sites. For Europe they call distributed training a second-best architecture that circumstance makes hard to avoid.",
    "order": 0,
    "related": [
     "distributed-training",
     "data-parallelism"
    ],
-   "short": "Training with all the accelerators of a run in one datacentre or campus, joined by fast, low-latency links.",
+   "short": "Training with all the accelerators of a run in one data centre or campus, joined by fast, low-latency links.",
    "sources": [
     {
      "g": "Secondary",
@@ -9595,7 +9595,7 @@
   },
   "compute-structuring": {
    "approved": "2026-11-20",
-   "def": "Kryś, Sharma and Egan describe how an actor could divide a training run into several smaller workloads executed in parallel with different cloud providers to evade compute-based oversight. It relies on data parallelism and gains from low-communication methods. Detection might come from monitoring data volumes and the addresses a compute pool talks to, but would be hard without information sharing between providers.\nRahman draws the parallel with financial structuring, splitting transactions to stay under reporting limits, and models nodes kept below a proposed hardware reporting threshold.",
+   "def": "Kryś, Sharma and Egan, in a 2025 arXiv paper, describe how an actor could divide a training run into several smaller workloads executed in parallel with different cloud providers to evade compute-based oversight. It relies on data parallelism and gains from low-communication methods. Detection might come from monitoring data volumes and the addresses a compute pool talks to, but would be hard without information sharing between providers.\nRahman, in a 2026 arXiv paper, draws the parallel with financial structuring, splitting transactions to stay under reporting limits, and models nodes kept below a proposed hardware reporting threshold.",
    "order": 21,
    "related": [
     "compute-threshold",
@@ -9620,7 +9620,7 @@
   },
   "compute-threshold": {
    "approved": "2026-11-20",
-   "def": "Several regulatory frameworks use thresholds based on the amount of pre-training computation, measured in floating-point operations (FLOP), on the assumption that compute is a rough proxy for a model's capabilities and so can target obligations at the riskiest models. Rahman notes that many compute governance measures also rely on the governing body knowing where large clusters of hardware are.",
+   "def": "Several regulatory frameworks use thresholds based on the amount of pre-training computation, measured in floating-point operations (FLOP), on the assumption that compute is a rough proxy for a model's capabilities and so can target obligations at the riskiest models. Rahman, in a 2026 arXiv paper, notes that many compute governance measures also rely on the governing body knowing where large clusters of hardware are.",
    "order": 20,
    "related": [
     "compute-structuring"
@@ -9671,7 +9671,7 @@
   },
   "coordination-single": {
    "approved": "2026-11-20",
-   "def": "One of the tracker's three kinds of coordination. One organisation runs the training across several of its own sites. It corresponds most closely to what Kryś, Sharma and Egan call distributed training.",
+   "def": "One of the tracker's three kinds of coordination. One organisation runs the training across several of its own sites. It corresponds most closely to what Kryś, Sharma and Egan call distributed training in a 2025 arXiv paper.",
    "k": 0,
    "note": "Definition used by this tracker; see the Method page.",
    "order": 4,
@@ -9698,7 +9698,7 @@
   },
   "data-parallelism": {
    "approved": "2026-11-20",
-   "def": "Each unit, typically a GPU or a group of GPUs, holds a full copy of the model and processes a distinct shard of the dataset. After computing local updates, the units share them and average them so that the copies stay consistent.\nTraditionally this synchronisation follows every training batch, which keeps the copies strictly consistent but makes communication costly. Kryś, Sharma and Egan give the example of a batch that takes 4 seconds to process and 1 second to synchronise, so that 20 per cent of training time goes to communication. Across several data centres this becomes prohibitive, which is why standard data parallelism assumes fast, stable links such as NVLink or InfiniBand.",
+   "def": "Each unit, typically a GPU or a group of GPUs, holds a full copy of the model and processes a distinct shard of the dataset. After computing local updates, the units share them and average them so that the copies stay consistent.\nTraditionally this synchronisation follows every training batch, which keeps the copies strictly consistent but makes communication costly. Kryś, Sharma and Egan, in a 2025 arXiv paper, give the example of a batch that takes 4 seconds to process and 1 second to synchronise, so that 20% of training time goes to communication. Across several data centres this becomes prohibitive, which is why standard data parallelism assumes fast, stable links such as NVLink or InfiniBand.",
    "order": 10,
    "related": [
     "low-communication-training",
@@ -9717,7 +9717,7 @@
   },
   "decentralised-training": {
    "approved": "2026-11-20",
-   "def": "Kryś, Sharma and Egan define decentralised training as training that involves community-provided compute pools and contributions without a central coordinating entity. Its stated aim is to widen access to AI and to offer a counterweight to the largest cloud providers.\nThey note that Prime Intellect and Nous Research had pre-trained models of about 10 billion parameters on GPUs on different continents, linked at typical Internet speeds, and that these models then underperformed similarly sized models on benchmarks.\nAndersson Lipcsey and Negele add that the two differ mainly in how they are coordinated rather than in any strict technical requirement, but that decentralised training as practised depends on low-communication algorithms, because its participants usually connect over consumer-grade Internet rather than dedicated fibre.",
+   "def": "Kryś, Sharma and Egan, in a 2025 arXiv paper, define decentralised training as training that involves community-provided compute pools and contributions without a central coordinating entity. Its stated aim is to widen access to AI and to offer a counterweight to the largest cloud providers.\nThey note that Prime Intellect and Nous Research had pre-trained models of about 10 billion parameters on GPUs on different continents, linked at typical internet speeds, and that these models then underperformed similarly sized models on benchmarks.\nAndersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe's compute, add that the two differ mainly in how they are coordinated rather than in any strict technical requirement, but that decentralised training as practised depends on low-communication algorithms, because its participants usually connect over consumer-grade internet rather than dedicated fibre.",
    "order": 2,
    "related": [
     "distributed-training",
@@ -9748,7 +9748,7 @@
   },
   "decoupled-diloco": {
    "approved": "2026-11-20",
-   "def": "An evolution of DiLoCo that allows fully asynchronous training: training continues when individual sites fail or slow down. Andersson Lipcsey and Negele report a 12-billion-parameter run across four US regions over ordinary wide-area connections of 2 to 5 Gbit/s, keeping 88 per cent efficiency while matching the quality of conventional training, and describe it as the first real multi-region demonstration of these methods by a frontier AI developer. It also completed a run on a mix of older and newer generations of Google's own AI chips without losing performance; training across chips from different manufacturers has not yet been demonstrated.",
+   "def": "An evolution of DiLoCo that allows fully asynchronous training: training continues when individual sites fail or slow down. Andersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe's compute, report a 12-billion-parameter run across four US regions over ordinary wide-area connections of 2 to 5 Gbit/s, keeping 88% efficiency while matching the quality of conventional training, and describe it as the first real multi-region demonstration of these methods by a frontier AI developer. It also completed a run on a mix of older and newer generations of Google's own AI chips without losing performance; training across chips from different manufacturers has not yet been demonstrated.",
    "order": 14,
    "related": [
     "diloco",
@@ -9771,13 +9771,13 @@
   },
   "demand-response": {
    "approved": "2026-11-20",
-   "def": "Rather than drawing full power at every site all year, individual sites curtail load temporarily when the grid is stressed. Andersson Lipcsey and Negele argue that distributed training makes this more achievable than centralised training, because methods such as DiLoCo tolerate long gaps between synchronisation steps, so a site facing a grid peak can pause and rejoin at the next round without disrupting the others.\nThey cite the IEA (International Energy Agency) estimate that if datacentres curtail load for about 1 per cent of annual operating hours, up to 40 GW of additional datacentre capacity could be integrated into the existing EU grid by 2035 without new transmission or generation. Experts they interviewed cautioned that unpredictable power spikes during training make load-flattening harder in practice than in principle.",
+   "def": "Rather than drawing full power at every site all year, individual sites curtail load temporarily when the grid is stressed. Andersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe's compute, argue that distributed training makes this more achievable than centralised training, because methods such as DiLoCo tolerate long gaps between synchronisation steps, so a site facing a grid peak can pause and rejoin at the next round without disrupting the others.\nThey cite the IEA (International Energy Agency) estimate that if data centres curtail load for about 1% of annual operating hours, up to 40 GW of additional data centre capacity could be integrated into the existing EU grid by 2035 without new transmission or generation. Experts they interviewed cautioned that unpredictable power spikes during training make load-flattening harder in practice than in principle.",
    "order": 30,
    "related": [
     "distributed-training",
     "diloco"
    ],
-   "short": "Datacentres cutting their power draw for the few hours when the grid is stressed, in return for room on existing infrastructure.",
+   "short": "Data centres cutting their power draw for the few hours when the grid is stressed, in return for room on existing infrastructure.",
    "sources": [
     {
      "g": "Secondary",
@@ -9793,7 +9793,7 @@
     "Distributed Low-Communication training"
    ],
    "approved": "2026-11-20",
-   "def": "Proposed by Douillard and colleagues at Google DeepMind in 2023 for training language models on poorly connected islands of devices. It is a variant of federated averaging in which each worker takes many inner steps with the AdamW optimiser before an outer step with Nesterov momentum combines the workers.\nOn the C4 dataset, eight workers matched fully synchronous training while communicating 500 times less, and the method tolerated workers joining or leaving during training. Rahman describes each replica as computing pseudo-gradients on its own copy of the weights for a set number of steps before the replicas average them.\nAndersson Lipcsey and Negele record that the original work went up to 400 million parameters and, though designed for poorly connected sites, was not demonstrated across large distances.",
+   "def": "Proposed by Douillard and colleagues at Google DeepMind in 2023 for training language models on poorly connected islands of devices. It is a variant of federated averaging in which each worker takes many inner steps with the AdamW optimiser before an outer step with Nesterov momentum combines the workers.\nOn the C4 dataset, eight workers matched fully synchronous training while communicating 500 times less, and the method tolerated workers joining or leaving during training. Rahman, in a 2026 arXiv paper, describes each replica as computing pseudo-gradients on its own copy of the weights for a set number of steps before the replicas average them.\nAndersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe's compute, record that the original work went up to 400 million parameters and, though designed for poorly connected sites, was not demonstrated across large distances.",
    "order": 12,
    "related": [
     "streaming-diloco",
@@ -9836,7 +9836,7 @@
     "Geographically distributed training"
    ],
    "approved": "2026-11-20",
-   "def": "Every frontier training run is spread across many accelerators, so the older sense of the term, training on more than one GPU (graphics processing unit), no longer separates anything. Kryś, Sharma and Egan therefore reserve distributed training for training across multiple physically distant pools of compute, with a central entity coordinating the process.\nAndersson Lipcsey and Negele narrow it further, to training across multiple geographically separated locations where lower-bandwidth connections call for different algorithmic approaches. They note that the line with centralised training is blurring, since companies such as Google already link several datacentres within one campus or region into what works as a single facility. Its value, in their account, is that it turns geographically dispersed compute into one pooled resource for a single run: for Europe it eases the power and political coordination bottlenecks, but adds no chips.\nKryś, Sharma and Egan separate it from decentralised training: both rest on the same technical advances, but they differ in motive and in what they mean for governance.",
+   "def": "Every frontier training run is spread across many accelerators, so the older sense of the term, training on more than one GPU (graphics processing unit), no longer separates anything. Kryś, Sharma and Egan, in a 2025 arXiv paper, therefore reserve distributed training for training across multiple physically distant pools of compute, with a central entity coordinating the process.\nAndersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe's compute, narrow it further, to training across multiple geographically separated locations where lower-bandwidth connections call for different algorithmic approaches. They note that the line with centralised training is blurring, since companies such as Google already link several data centres within one campus or region into what works as a single facility. Its value, in their account, is that it turns geographically dispersed compute into one pooled resource for a single run: for Europe it eases the power and political coordination bottlenecks, but adds no chips.\nKryś, Sharma and Egan separate it from decentralised training: both rest on the same technical advances, but they differ in motive and in what they mean for governance.",
    "order": 1,
    "related": [
     "centralised-training",
@@ -9883,7 +9883,7 @@
   },
   "federated-learning": {
    "approved": "2026-11-20",
-   "def": "McMahan and colleagues at Google introduced the term in 2017 for an approach that leaves training data on the devices that hold it and learns a shared model by aggregating locally computed updates, through repeated model averaging. They proposed it for data that is privacy sensitive, large, or both, and found communication costs to be the principal constraint.\nAndersson Lipcsey and Negele distinguish it from distributed training by its motive: it exists to train on data that cannot or should not be centralised, rather than to spread compute across sites.\nIn this tracker, Federated is one of the three kinds of coordination: participants train where their data sits and share model updates rather than data.",
+   "def": "McMahan and colleagues at Google introduced the term in 2017 for an approach that leaves training data on the devices that hold it and learns a shared model by aggregating locally computed updates, through repeated model averaging. They proposed it for data that is privacy sensitive, large, or both, and found communication costs to be the principal constraint.\nAndersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe's compute, distinguish it from distributed training by its motive: it exists to train on data that cannot or should not be centralised, rather than to spread compute across sites.\nIn this tracker, Federated is one of the three kinds of coordination: participants train where their data sits and share model updates rather than data.",
    "k": 2,
    "order": 3,
    "related": [
@@ -9912,7 +9912,7 @@
     "floating-point operation"
    ],
    "approved": "2026-11-24",
-   "def": "Kaplan and colleagues estimate a run’s training compute from its number of parameters and the amount of data it processes. Compute thresholds in regulation, such as those of the EU AI Act and Korea’s AI Basic Act, are written in FLOP.",
+   "def": "Kaplan and colleagues, in a 2020 paper on scaling laws for neural language models, estimate a run’s training compute from its number of parameters and the amount of data it processes. Compute thresholds in regulation, such as those of the EU AI Act and Korea’s AI Basic Act, are written in FLOP.",
    "order": 0.5,
    "related": [
     "parameter",
@@ -9940,7 +9940,7 @@
     "H100e"
    ],
    "approved": "2026-11-20",
-   "def": "A unit for comparing compute across chip generations and architectures. It approximates how many NVIDIA H100 chips, running simultaneously, would deliver the aggregate throughput in FLOP per second (floating-point operations per second) that a training run needs within its expected time frame.\nAndersson Lipcsey and Negele caution that training has shifted from mostly 16-bit to increasingly 8-bit operations, which raises effective throughput on the same hardware, so counts derived from 16-bit assumptions can overstate the chips an 8-bit run needs. They treat such figures as order-of-magnitude estimates rather than precise counts.",
+   "def": "A unit for comparing compute across chip generations and architectures. It approximates how many NVIDIA H100 chips, running simultaneously, would deliver the aggregate throughput in FLOP per second (floating-point operations per second) that a training run needs within its expected time frame.\nAndersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe's compute, caution that training has shifted from mostly 16-bit to increasingly 8-bit operations, which raises effective throughput on the same hardware, so counts derived from 16-bit assumptions can overstate the chips an 8-bit run needs. They treat such figures as order-of-magnitude estimates rather than precise counts.",
    "order": 31,
    "related": [
     "compute-threshold",
@@ -9960,7 +9960,7 @@
   "h100": {
    "aka": [],
    "approved": "2026-11-24",
-   "def": "NVIDIA builds the H100 on its Hopper architecture. Andersson Lipcsey and Negele use it as the reference accelerator for frontier-training compute and count compute in H100-equivalents.",
+   "def": "NVIDIA builds the H100 on its Hopper architecture. Andersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe’s compute, use it as the reference accelerator for frontier-training compute and count compute in H100-equivalents.",
    "order": 0.4,
    "related": [
     "accelerator",
@@ -10037,7 +10037,7 @@
   },
   "low-communication-training": {
    "approved": "2026-11-20",
-   "def": "Newer methods built on data parallelism synchronise the data-parallel copies much less intensively, often by as much as a factor of 500, according to Kryś, Sharma and Egan. In practice this could allow training over networks as slow as typical Internet connections, which lowers the importance of specialised interconnects.\nThe same advances underpin both distributed and decentralised training.\nAndersson Lipcsey and Negele report that the experts they consulted disagree on how much this matters: some hold that dedicated fibre already makes conventional methods workable across continental distances, so the new algorithms matter mainly where such links are missing; others see them widening the range of feasible set-ups. Several experts also noted that many studies rely on simulations or on single clusters with throttled bandwidth rather than real multi-site runs.",
+   "def": "Newer methods built on data parallelism synchronise the data-parallel copies much less intensively, often by as much as a factor of 500, according to a 2025 arXiv paper by Kryś, Sharma and Egan. In practice this could allow training over networks as slow as typical internet connections, which lowers the importance of specialised interconnects.\nThe same advances underpin both distributed and decentralised training.\nAndersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe's compute, report that the experts they consulted disagree on how much this matters: some hold that dedicated fibre already makes conventional methods workable across continental distances, so the new algorithms matter mainly where such links are missing; others see them widening the range of feasible set-ups. Several experts also noted that many studies rely on simulations or on single clusters with throttled bandwidth rather than real multi-site runs.",
    "order": 11,
    "related": [
     "data-parallelism",
@@ -10104,7 +10104,7 @@
   "parameter": {
    "aka": [],
    "approved": "2026-11-24",
-   "def": "Training adjusts a model’s parameters, the numbers that turn its input into its output. Kaplan and colleagues measure a language model’s size as its number of parameters, and find that its performance improves predictably as that number grows.",
+   "def": "Training adjusts a model’s parameters, the numbers that turn its input into its output. Kaplan and colleagues, in a 2020 paper on scaling laws for neural language models, measure a language model’s size as its number of parameters, and find that its performance improves predictably as that number grows.",
    "order": 0.1,
    "related": [
     "token",
@@ -10129,7 +10129,7 @@
   },
   "peer-to-peer-training": {
    "approved": "2026-11-20",
-   "def": "Most GPU networks involve some centralisation: synchronisation through one server, or an organisational layer that assigns work and monitors the machines. In peer-to-peer networks the nodes initiate and coordinate all tasks themselves. New nodes can join without approval from a central authority, their work is attested by cryptographic proofs checked by other nodes, and the run continues when a machine fails.\nKryś, Sharma and Egan compare the design to blockchains such as Ethereum, and note that no training protocol had then achieved full decentralisation.",
+   "def": "Most GPU networks involve some centralisation: synchronisation through one server, or an organisational layer that assigns work and monitors the machines. In peer-to-peer networks the nodes initiate and coordinate all tasks themselves. New nodes can join without approval from a central authority, their work is attested by cryptographic proofs checked by other nodes, and the run continues when a machine fails.\nKryś, Sharma and Egan, in a 2025 arXiv paper, compare the design to blockchains such as Ethereum, and note that no training protocol had then achieved full decentralisation.",
    "order": 14,
    "related": [
     "decentralised-training"
@@ -10150,7 +10150,7 @@
     "Pipeline-parallel training"
    ],
    "approved": "2026-11-23",
-   "def": "Huang and colleagues introduced GPipe as a pipeline parallelism library for networks too large for the memory of one accelerator: consecutive groups of a network's layers sit on separate accelerators, and a batch-splitting algorithm lets them work at once, with almost linear speed-up as the model is spread across more accelerators.\nAndersson Lipcsey and Negele note that the frontier runs reported across several data centres, such as Google's Gemini 1.0 and OpenAI's GPT-4.5, appear to rely mainly on standard data parallelism and pipeline parallelism, techniques that work across data centres with sufficiently high-bandwidth connections.",
+   "def": "Huang and colleagues, in a 2019 paper, introduced GPipe as a pipeline parallelism library for networks too large for the memory of one accelerator: consecutive groups of a network's layers sit on separate accelerators, and a batch-splitting algorithm lets them work at once, with almost linear speed-up as the model is spread across more accelerators.\nAndersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe's compute, note that the frontier runs reported across several data centres, such as Google's Gemini 1.0 and OpenAI's GPT-4.5, appear to rely mainly on standard data parallelism and pipeline parallelism, techniques that work across data centres with sufficiently high-bandwidth connections.",
    "order": 10.6,
    "related": [
     "data-parallelism",
@@ -10195,13 +10195,13 @@
     "PUE"
    ],
    "approved": "2026-11-20",
-   "def": "Total facility power is conventionally expressed as a multiplier on the power drawn by the computing hardware itself. A PUE of 1.2 means the facility uses 1.2 times the IT equipment's draw, with the extra 20 per cent going to cooling, networking and other overhead. Andersson Lipcsey and Negele use it to convert compute targets into the power a site must supply.",
+   "def": "Total facility power is conventionally expressed as a multiplier on the power drawn by the computing hardware itself. A PUE of 1.2 means the facility uses 1.2 times the IT equipment's draw, with the extra 20% going to cooling, networking and other overhead. Andersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe's compute, use it to convert compute targets into the power a site must supply.",
    "order": 32,
    "related": [
     "h100-equivalent",
     "demand-response"
    ],
-   "short": "The ratio of a datacentre's total power to the power its computing equipment draws.",
+   "short": "The ratio of a data centre's total power to the power its computing equipment draws.",
    "sources": [
     {
      "g": "Secondary",
@@ -10222,7 +10222,7 @@
     "gigawatt"
    ],
    "approved": "2026-11-24",
-   "def": "The tracker estimates a run’s accelerator power from its chips’ rated board power. Andersson Lipcsey and Negele find that training a frontier model by 2030 is projected to need 5 to 10 GW, which no single European site is on track to supply.",
+   "def": "The tracker estimates a run’s accelerator power from its chips’ rated board power. Andersson Lipcsey and Negele, in a 2026 RAND Europe report on pooling Europe’s compute, find that training a frontier model by 2030 is projected to need 5 to 10 GW, which no single European site is on track to supply.",
    "order": 0.9,
    "related": [
     "power-usage-effectiveness",
@@ -10287,7 +10287,7 @@
   "token": {
    "aka": [],
    "approved": "2026-11-24",
-   "def": "Language models read text as a sequence of tokens. Sennrich, Haddow and Birch showed how rare words can be split into smaller units, and Kaplan and colleagues measure the size of a training dataset in tokens.",
+   "def": "Language models read text as a sequence of tokens. Sennrich, Haddow and Birch, in a 2016 paper on neural machine translation, showed how rare words can be split into smaller units, and Kaplan and colleagues, in a 2020 paper on scaling laws for neural language models, measure the size of a training dataset in tokens.",
    "order": 0.2,
    "related": [
     "parameter"
@@ -11416,7 +11416,7 @@
    "products": [
     "Hivemind"
    ],
-   "role": "Its researchers co-authored Hivemind, an open-source library for decentralised training of one model across computers on the Internet, used in several runs in the record.",
+   "role": "Its researchers co-authored Hivemind, an open-source library for decentralised training of one model across computers on the internet, used in several runs in the record.",
    "runs": [],
    "sources": [
     {

@@ -98,10 +98,10 @@ function subscribe(){
     unsubs.push(db.collection("runs").onSnapshot(function(snap){ S.runs=fromSnap(snap,normRun); normRun.all=true; S.pend={}; fromSnap(snap,normRun).forEach(function(r){ if(r.pend) S.pend[r.id]=r; }); normRun.all=false; if(S.view==="inbox") renderDetail(true); S.trLoaded=true; saveCache(); if(S.view==="trends") renderTrends(); if(S.view==="database") renderDatabase(); renderMap(); },function(){ S.trLoaded=true; if(S.view==="trends") renderTrends(); renderMap(); }));
     unsubs.push(db.collection("rules").onSnapshot(function(snap){ S.rules=fromSnap(snap,normRule); saveCache(); if(S.view==="database") renderDatabase(); renderMap(); },function(){}));
     unsubs.push(db.collection("concepts").onSnapshot(function(snap){ S.concepts=fromSnap(snap,normConcept); saveCache(); if(S.view==="database") renderDatabase(); },function(){}));
-    unsubs.push(db.collection("companies").onSnapshot(function(snap){ S.companies=fromSnap(snap,normCompany); saveCache(); if(S.view==="map") renderPanel(true); },function(){}));
+    unsubs.push(db.collection("companies").onSnapshot(function(snap){ S.companies=fromSnap(snap,normCompany); saveCache(); if(S.view==="map") renderPanel(true); if(S.view==="database") renderDatabase(); },function(){}));
     unsubs.push(db.collection("frontier").onSnapshot(function(snap){ S.frontier=fromSnap(snap,normFront); saveCache(); if(S.view==="trends") renderTrends(); },function(){}));
     unsubs.push(db.collection("figures").onSnapshot(function(snap){ S.figs=fromSnap(snap,normFig); saveCache(); if(S.view==="trends") renderTrends(); renderMap(); },function(){}));
-    unsubs.push(db.collection("sites").onSnapshot(function(snap){ setSites(fromSnap(snap,normSite)); saveCache(); renderMap(); },function(){}));
+    unsubs.push(db.collection("sites").onSnapshot(function(snap){ setSites(fromSnap(snap,normSite)); saveCache(); renderMap(); if(S.view==="database") renderDatabase(); },function(){})); /* run entries show their sites, and Compare, once the sites are in */
     unsubs.push(db.doc("state/scan").onSnapshot(function(snap){ var x=snap.exists&&snap.data&&snap.data(); S.scan=x?{last:str(x.last),next:str(x.next)}:null; saveCache(); renderHead(); },function(){}));
   }catch(e){ clearTimeout(loadT); S.dead=true; renderAll(); }
 }
@@ -257,17 +257,23 @@ function wfItem(it){ return /^(Run|Rule|Rule update):\s/i.test(String(it&&it.tit
 /* The quotes behind a run's figures, folded under "Read in the sources" with their count; a quote that backs several figures shows once, with all their labels.
    Opened once, it stays open for the rest of the visit, across runs and redraws; in the Inbox it is open. */
 var QOPEN=false;
+/* Text copied from web pages can carry spaces left by the page's markup ("Run 003 , Crucible", "( v1 )"): they are
+   closed up for reading; the words themselves stay as the source has them. */
+/* Where a quotation ends with our note on where it was read ("byline of the post", "page metadata", "Figure 1 labels"),
+   the note stands after the closing mark, so the quotation holds only the source's words. */
+function qRem(t){ var m=String(t).match(/^([\s\S]*?)\s*\(((?:page dated|page metadata|byline of the post|[A-Z][A-Za-z ]* byline|Figure \d+ labels?)[^)]*)\)\s*$/); return m?[m[1],m[2]]:[t,""]; }
+function qTidy(t){ return String(t).replace(/\s+([,.;:!?)\]])/g,"$1").replace(/([(\[])\s+/g,"$1"); }
 function quotesHtml(r,open){ var q=r.quotes||[]; if(!q.length) return "";
   var host=function(u){ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return u; } };
   var m=[], by={};
   q.forEach(function(x){ var k=x.q+"\u0000"+x.u, L=Array.isArray(x.l)?x.l:qLabel(x.f||"");
     if(by[k]){ L.forEach(function(l){ if(by[k].l.indexOf(l)<0) by[k].l.push(l); }); return; }
     by[k]={l:L.slice(),q:x.q,u:x.u,n:x.n}; m.push(by[k]); });
-  return '<details class="rqd"'+(open||QOPEN?' open':'')+'><summary class="mlab" data-mquotes="">Read in the sources<span class="n">'+m.length+'</span>'+CHEV+'</summary><ul class="rquotes">'+m.map(function(x){ return '<li>'+(x.l.length?'<span class="rq-f">'+x.l.map(function(l){ return termLabel(l); }).join(" · ")+'</span>':"")+'<q>'+esc(x.q)+'</q><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.n||host(x.u))+'</a></li>'; }).join("")+'</ul></details>'; }
+  return '<details class="rqd"'+(open||QOPEN?' open':'')+'><summary class="mlab" data-mquotes="">Read in the sources<span class="n">'+m.length+'</span>'+CHEV+'</summary><ul class="rquotes">'+m.map(function(x){ return '<li>'+(x.l.length?'<span class="rq-f">'+x.l.map(function(l){ return termLabel(l); }).join(" · ")+'</span>':"")+'<q>'+esc(qTidy(qRem(x.q)[0]))+'</q>'+(qRem(x.q)[1]?'<span class="rq-w">'+esc(qRem(x.q)[1])+'</span>':'')+'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.n||host(x.u))+'</a></li>'; }).join("")+'</ul></details>'; }
 document.addEventListener("toggle",function(e){ var d=e.target; if(d&&d.classList&&d.classList.contains("rqd")&&!d.closest("#v-inbox")) QOPEN=d.open; },true);
 function normRun(d){
   if(!d||!str(d.id)||!str(d.name)||d.scope==="out"||(d.scope==="pending"&&!normRun.all)) return null;
-  return {id:d.id,pend:d.scope==="pending",quotes:normQuotes(d.quotes),name:d.name,added:str(d.added),org:str(d.org),date:/^\d{4}-\d{2}-\d{2}$/.test(str(d.date))?d.date:"",prec:str(d.datePrecision),k:KINDS.indexOf(d.kind),region:str(d.region),params:num(d.params_b),tokens:num(d.tokens_b),gpus:num(d.gpus),chips:str(d.chips),mixed:d.mixedChips===true,sites:num(d.sites),nodes:num(d.nodes),owners:num(d.owners),dist:num(d.distance_km),distNote:str(d.distanceNote),link:num(d.link_gbps),linkNote:str(d.linkNote),eff:num(d.efficiency_pct),effFloor:d.efficiencyFloor===true,effNote:str(d.efficiencyNote),days:num(d.duration_days),method:str(d.method),plain:str(d.plain),self:d.selfReported===true,ev:EVID[d.evidence]?d.evidence:"not stated",note:str(d.note),dev:str(d.dev),sources:cleanSources(d.sources),software:str(d.software),mesh:/^(pair|star|mesh|none)$/.test(d.mesh)?d.mesh:"",lat:num(d.latency_ms),latNote:str(d.latencyNote),placed:(Array.isArray(d.placed)?d.placed:[]).filter(function(p){return p&&str(p.site);}).map(function(p){return {site:p.site,at:str(p.at)};})};
+  return {id:d.id,pend:d.scope==="pending",quotes:normQuotes(d.quotes),name:str(d.name).replace(/(\d) (km|Gbps|Mbps|ms|MW|GW|B|T)\b/g,"$1\u00a0$2"),added:str(d.added),org:str(d.org),date:/^\d{4}-\d{2}-\d{2}$/.test(str(d.date))?d.date:"",prec:str(d.datePrecision),k:KINDS.indexOf(d.kind),region:str(d.region),params:num(d.params_b),tokens:num(d.tokens_b),gpus:num(d.gpus),chips:str(d.chips),mixed:d.mixedChips===true,sites:num(d.sites),nodes:num(d.nodes),owners:num(d.owners),dist:num(d.distance_km),distNote:str(d.distanceNote),link:num(d.link_gbps),linkNote:str(d.linkNote),eff:num(d.efficiency_pct),effFloor:d.efficiencyFloor===true,effNote:str(d.efficiencyNote),days:num(d.duration_days),method:str(d.method),plain:str(d.plain),self:d.selfReported===true,ev:EVID[d.evidence]?d.evidence:"not stated",note:str(d.note),dev:str(d.dev),sources:cleanSources(d.sources),software:str(d.software),mesh:/^(pair|star|mesh|none)$/.test(d.mesh)?d.mesh:"",lat:num(d.latency_ms),latNote:str(d.latencyNote),placed:(Array.isArray(d.placed)?d.placed:[]).filter(function(p){return p&&str(p.site);}).map(function(p){return {site:p.site,at:str(p.at)};})};
 }
 /* Frontier models from Epoch AI's database, for comparison in Trends only: sizes the developers state. */
 function normFront(d){ if(!d||!str(d.id)||!str(d.name)||num(d.params_b)===null||!/^\d{4}-\d{2}-\d{2}$/.test(str(d.date))) return null; return {id:d.id,name:d.name,org:str(d.org),date:d.date,prec:"day",params:d.params_b,sources:cleanSources(d.sources)}; }
@@ -301,7 +307,7 @@ function termLabel(l,id){ id=id||TERMLBL[l]; var c=id&&(S.concepts||[]).filter(f
 /* A count with its unit as a term, for the short fact lines under a run's name: "303 owners", the word opening its definition. */
 /* An efficiency as the source states it: "over 96%" where the source gives a minimum. */
 function effVal(r){ return (r.effFloor?"over ":"")+sig4(r.eff)+"%"; }
-function factTerm(n,one,many,id){ return esc(String(n))+' '+termLabel(n===1?one:many,id); }
+function factTerm(n,one,many,id){ var v=parseFloat(String(n).replace(/,/g,"")); return '<span class="nw">'+esc(String(n))+' '+termLabel(v===1?one:many,id)+'</span>'; }
 function glossIndex(){
   var cs=S.concepts||[], sig=cs.map(function(c){ return c.id+":"+c.term+":"+(c.aka||[]).join("|"); }).join(",");
   if(GLX.sig===sig) return GLX;
@@ -363,6 +369,8 @@ document.addEventListener("keydown",function(e){ if(e.key!=="Tab") return; var m
 function glClose(){ Array.prototype.forEach.call(document.querySelectorAll(".gdef"),function(g){ g.parentNode.removeChild(g); }); Array.prototype.forEach.call(document.querySelectorAll("a.gl[aria-expanded=true]"),function(x){ x.setAttribute("aria-expanded","false"); }); }
 /* In the public build "Full method" in the footers opens its Method tab. */
 if(document.documentElement.classList.contains("public")) Array.prototype.forEach.call(document.querySelectorAll('.sig a[href="#knowledge/methods"]'),function(a){ a.setAttribute("href","#method"); });
+/* On the Method tab itself, Full method goes back to the top of the method. */
+document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('.sig a[href="#method"]'); if(!a||S.view!=="method") return; e.preventDefault(); var v=$("v-method"), rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches; try{ v.scrollTo({top:0,behavior:rm?"auto":"smooth"}); }catch(x){ v.scrollTop=0; } });
 /* Escape closes an open definition first, before it closes the run or entry it sits in. */
 window.addEventListener("keydown",function(e){ if(e.key!=="Escape"||openSheet()||!document.querySelector(".gdef")) return; e.preventDefault(); e.stopImmediatePropagation(); glClose(); },true);
 /* A tap anywhere else closes an open definition. */
@@ -371,7 +379,9 @@ function fmtN(v){
   if(v>=1e15){ var e=Math.floor(Math.log(v)/Math.LN10+1e-9), mnt=sig4(v/Math.pow(10,e)); return (mnt===1?"":mnt+" × ")+"10"+String(e).replace(/\d/g,function(c){return "⁰¹²³⁴⁵⁶⁷⁸⁹".charAt(+c);}); }
   return (v>=1000?Math.round(v):sig4(v)).toLocaleString("en-GB",{maximumFractionDigits:4});
 }
-function fmtParams(b){ return b>=1000?sig4(b/1000)+"T":b>=1?sig4(b)+"B":sig4(b*1000)+"M"; }
+function fmtParams(b){ return b>=1000?sig4(b/1000)+"T":b>=1?sig4(b)+"B":b>=.001?sig4(b*1000)+"M":sig4(b*1e6)+"K"; }
+/* A derived figure (parameters per Gbps) to three significant figures, as it is a ratio and not a stated value. */
+function fmtParams3(b){ var t=function(x){ return +x.toPrecision(3); }; return b>=1000?t(b/1000)+"T":b>=1?t(b)+"B":b>=.001?t(b*1000)+"M":t(b*1e6)+"K"; }
 function fmtTokens(b){ return b>=1000?sig4(b/1000)+" trillion":b>=1?sig4(b)+" billion":sig4(b*1000)+" million"; }
 function fmtLink(g){ return g>=1000?sig4(g/1000)+" Tbps":g>=1?sig4(g)+" Gbps":sig4(g*1000)+" Mbps"; }
 function fmtDate(x){ if(!x.date) return "Undated"; var p=x.date.split("-"); return x.prec==="year"?p[0]:x.prec==="month"?MONTHS[+p[1]-1]+" "+p[0]:(+p[2])+" "+MONTHS[+p[1]-1]+" "+p[0]; }
@@ -384,7 +394,7 @@ function runFacts(r){
   var f=[];
   if(r.params) f.push(["Model size",fmtParams(r.params)+" parameters"]);
   if(r.tokens) f.push(["Tokens",fmtTokens(r.tokens)]);
-  if(r.gpus||r.chips) f.push(["Chips",(r.gpus?fmtN(r.gpus):"")+(r.gpus&&r.chips?", ":"")+r.chips]);
+  if(r.gpus||r.chips) f.push(["Chips",(r.gpus?fmtN(r.gpus):"")+(r.gpus&&r.chips?" \u00d7 ":"")+r.chips]); /* "3,072 × NVIDIA GPUs": a count and a kind, not a list */
   if(r.sites) f.push(["Sites",fmtN(r.sites)]);
   if(r.nodes) f.push(["Nodes",fmtN(r.nodes)]);
   if(r.owners) f.push(["Owners",fmtN(r.owners)]);
@@ -397,8 +407,7 @@ function runFacts(r){
   return f.length?'<dl class="facts">'+f.map(function(x){return '<dt>'+termLabel(x[0])+'</dt><dd>'+(x[2]?x[1]:esc(x[1]))+'</dd>';}).join("")+'</dl>':"";
 }
 function runBody(r){
-  var d=BY[r.dev];
-  return runChips(r)+(r.plain?'<p class="plain">'+gloss(r.plain)+'</p>':"")+runFacts(r)+(r.note?'<p>'+gloss(r.note)+'</p>':"")+quotesHtml(r)+sourcesHtml(r)+(d&&d.status==="approved"&&!wfItem(d)?'<button type="button" class="btn quiet" data-rundb="'+esc(d.id)+'">Open the news entry</button>':"");
+  return runChips(r)+(r.plain?'<p class="plain">'+gloss(r.plain)+'</p>':"")+runFacts(r)+(r.note?'<p>'+gloss(r.note)+'</p>':"")+quotesHtml(r)+sourcesHtml(r);
 }
 function headline(r){
   var a=[];
@@ -429,12 +438,12 @@ function ruleBody(r){
   if(r.short&&r.title!==r.short) f.push(["Title",r.title]);
   if(r.inst) f.push(["Instrument",r.inst.charAt(0).toUpperCase()+r.inst.slice(1)]);
   Object.keys(L).forEach(function(k){ if(str(d[k])) f.push([L[k],isoDay(d[k])]); });
-  if(r.pooled) f.push(["Pooled compute",r.pooled+(r.pq?" (\u201C"+r.pq.q+"\u201D"+(r.pq.ref?", "+r.pq.ref:"")+")":"")]);
+  if(r.pq) f.push(["Pooled compute","\u201C"+r.pq.q+"\u201D"+(r.pq.ref?" ("+r.pq.ref+")":"")]); /* the sentence itself stands under the title, so the row gives the text it rests on */
   r.thresholds.forEach(function(t){ f.push(["Threshold",t.what+(t.value?": "+t.value:"")+(t.ref?" ("+t.ref+")":"")]); });
   var cap=function(x){ x=String(x); return x.charAt(0).toUpperCase()+x.slice(1); }; /* every fact begins with a capital, whatever case the record holds */
   var h=(r.relevance?'<p>'+escPow(cap(r.relevance))+'</p>':"")+'<dl class="facts">'+f.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+escPow(cap(x[1]))+'</dd>';}).join("")+'</dl>';
-  if(r.provisions.length) h+='<p class="pol-h">Provisions</p>'+r.provisions.map(function(p){ return '<blockquote class="pol-q">'+(p.ref?'<b>'+esc(p.ref)+'</b>':"")+'“'+escPow(p.quote)+'”'+(p.point?'<span>'+escPow(p.point)+'</span>':"")+'</blockquote>'; }).join("");
-  var tl=r.devs.map(function(id){ return BY[id]; }).filter(function(x){ return x&&st(x)==="approved"&&!wfItem(x); }).sort(function(a,b){ return (a.found||"")<(b.found||"")?1:-1; });
+  if(r.provisions.length) h+='<p class="pol-h">Provisions</p>'+r.provisions.map(function(p){ return '<blockquote class="pol-q">'+(p.ref?'<b>'+esc(p.ref)+'</b>':"")+(/[“"]/.test(p.quote)?'‘'+escPow(p.quote)+'’':'“'+escPow(p.quote)+'”')+(p.point?'<span>'+escPow(p.point)+'</span>':"")+'</blockquote>'; }).join("");
+  var tl=r.devs.map(function(id){ return BY[id]; }).filter(function(x){ return x&&st(x)==="approved"&&!wfItem(x); }).sort(function(a,b){ return newsKey(a)<newsKey(b)?1:-1; }); /* newest event first, as in News */
   if(tl.length) h+='<p class="pol-h">News</p><ul class="pol-tl">'+tl.map(function(x){ return '<li><time>'+esc(x.when||x.found||"")+'</time><button type="button" class="link" data-rundb="'+esc(x.id)+'">'+esc(x.title)+'</button></li>'; }).join("")+'</ul>';
   return h+(r.note?'<p class="quiet">'+esc(r.note)+'</p>':"")+sourcesHtml(r);
 }
@@ -561,7 +570,9 @@ function renderArchive(){
   $("arch").innerHTML=S.reports.length?S.reports.slice(0,20).map(function(a){return '<button type="button" data-arch="'+esc(a.id)+'">'+esc(a.title)+'<small>Saved '+esc(longDate(new Date(a.date)))+'</small></button>';}).join(""):'<p class="arch-empty">A saved draft is kept here. The next one then covers only what is new since.</p>';
 }
 function copy(text,msg){
-  var fail=function(){ toast("Copying was blocked. Select the text and copy it by hand."); };
+  /* Where the clipboard is refused, an older route is tried; failing that, the toast says where the link can be found. */
+  var old=function(){ var ok=false; try{ var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.cssText="position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select(); ok=document.execCommand("copy"); ta.remove(); }catch(e){} return ok; };
+  var fail=function(){ if(old()) toast(msg); else toast(/^https?:|^file:/.test(text)?"Copying was blocked. The address bar holds the link.":"Copying was blocked. Select the text and copy it by hand."); };
   try{ navigator.clipboard.writeText(text).then(function(){toast(msg);},fail); }catch(e){ fail(); }
 }
 function saveReport(){
@@ -640,7 +651,7 @@ function asofText(){ var d=asofIso(); return d?(+d.slice(8,10))+" "+MONTHS[+d.sl
 function sigDate(){ var t=asofText();
   Array.prototype.forEach.call(document.querySelectorAll("[data-sasof]"),function(el){ el.textContent=t; var w=el.closest(".sasof"); if(w) w.hidden=!t; }); }
 /* Cite: the footers' Cite and a run's quotation mark open one sheet with the citation as text or BibTeX. */
-var CITE_URL="https://accelerate-europe.github.io/pooling-tracker-preview/"; /* the address colleagues and readers open; citations link to it (and a run to #map/<id>) */
+var CITE_URL="https://distributed-training.accelerate-europe.org/"; /* the address colleagues and readers open; citations link to it (and a run to #map/<id>) */
 var CITE={run:"",fmt:"text",from:null,t:0};
 function citeParts(){
   var d=asofIso(), date=asofText(), yr=d?d.slice(0,4):"n.d.", r=CITE.run?(S.runs||[]).filter(function(x){return x.id===CITE.run;})[0]:null;
@@ -683,16 +694,21 @@ function renderAll(){
 var VIEWS=["map","trends","database","method","inbox","reports"], ALIAS={intake:"inbox",ledger:"database",updates:"reports",outputs:"reports",policy:"database",regulation:"database",knowledge:"database"};
 /* A malformed address (a stray % in a pasted link) is read as written instead of stopping the page. */
 function udec(x){ try{ return decodeURIComponent(x); }catch(e){ return x; } }
+/* Back to Trends returns to where the reader was on the page (30 November 2026). */
+var POPPED=false, VSCROLL={}; window.addEventListener("popstate",function(){ POPPED=true; });
 function route(){
   var h=(location.hash||"").slice(1).split("/"), v=ALIAS[h[0]]||h[0]; if(h[0]==="policy"||h[0]==="regulation") S.dbTab="reg"; if(v==="database"&&h[1]){ var sk=Object.keys(KHASH).filter(function(k){ return KHASH[k]===h[1]; })[0]; if(sk) S.dbTab=sk; } if(VIEWS.indexOf(v)<0||(SNAP&&(v==="inbox"||v==="reports"))||(v==="method"&&!document.documentElement.classList.contains("public"))) v="map";
   if(v==="map"&&!h[1]&&S.view==="map"&&MP.run&&S.booted){ MP.cmp=null; deselect(); }
-  if(v==="map"&&h[1]==="c"){ MP.layer="co"; MP.coSel=h[2]?udec(h[2]):""; MP.run=null; $("v-map").classList.add("co"); $("v-map").classList.remove("reg"); }
+  if(v==="map"&&!h[1]&&S.view==="map"&&S.booted&&MP.layer!=="runs") setLayer("runs"); /* Back to plain #map leaves Companies or Regulation */
+  if(v==="map"&&h[1]==="r"){ var rj=h[2]?udec(h[2]):""; if(MP.layer!=="reg"&&S.booted&&S.view==="map") setLayer("reg",true); else if(MP.layer!=="reg"){ MP.layer="reg"; MP.run=null; $("v-map").classList.add("reg"); $("v-map").classList.remove("co"); }
+    if(S.booted&&S.view==="map") pickJur(rj,true); else MP.jur=rj; } /* #map/r is the Regulation layer, #map/r/<id> one jurisdiction */
+  else if(v==="map"&&h[1]==="c"){ MP.layer="co"; MP.coSel=h[2]?udec(h[2]):""; MP.run=null; $("v-map").classList.add("co"); $("v-map").classList.remove("reg"); }
   else if(v==="map"&&h[1]){ if(MP.layer!=="runs"){ /* a run's address always shows the runs layer, whichever layer was left open */ MP.layer="runs"; MP.jur=""; MP.coSel=""; MP.coCl=null; MP.coAll=""; $("v-map").classList.remove("co","reg"); $("mPanel").setAttribute("aria-label","Training runs"); if(MP.built){ regPaint(); coPaint(); } } var hp=h[1].split("+"), id=udec(hp[hp.length-1]); if(hp.length>1) MP.cmp=udec(hp[0]); if(id!==MP.run){ MP.run=id; MP.focus="link"; MP.reg=""; MP.t0=0; MP.arrive=S.view!=="map"&&S.view!==undefined&&!!S.booted; } var rr=mrun(id); if(rr) revealRun(rr); /* on a phone a run reached by its address opens with the map in view, not under a full sheet */ setTimeout(function(){ if(S.view==="map"&&MP.run&&MP.detent==="full"&&!side()) setDetent("half"); },80); }
   if(v==="database"&&h[1]==="methods"&&h[2]){ var mid=udec(h[2]); setTimeout(function(){ openMethod(mid); },60); }
   if(v==="database"&&h[2]&&/^(concepts|regulation|runs)$/.test(h[1])){ var eid=udec(h[2]), opener=h[1]==="concepts"?openConcept:h[1]==="regulation"?openRule:openRun, pool=function(){ return h[1]==="concepts"?S.concepts:h[1]==="regulation"?S.rules:S.runs; };
     /* On a first visit the record may still be loading: the entry opens once it has arrived, or after five seconds whatever has. */
     var tries=0, wait=function(){ if((pool()||[]).some(function(x){ return x.id===eid; })||++tries>50) opener(eid); else setTimeout(wait,100); }; setTimeout(wait,60); }
-  var changed=v!==S.view; S.view=v;
+  var changed=v!==S.view; if(changed&&S.view&&$("v-"+S.view)) VSCROLL[S.view]=$("v-"+S.view).scrollTop; S.view=v;
   $("app").removeAttribute("data-open");
   if(changed) hideToast();
   VIEWS.forEach(function(n){ $("v-"+n).hidden=n!==v; });
@@ -707,7 +723,10 @@ function route(){
   if(v==="method"){ Array.prototype.forEach.call(document.querySelectorAll("[data-asof]"),function(e){ e.textContent=SNAP&&SNAP.asof?fmtDate({date:SNAP.asof,prec:"day"}):""; });
     /* Method gives the same reference as the Cite sheet for the whole tracker. */
     var keep=CITE.run; CITE.run=""; var ct=citeText(); CITE.run=keep; Array.prototype.forEach.call(document.querySelectorAll("[data-citeall]"),function(e){ e.textContent=ct; }); }
-  if(changed&&v!=="inbox") $("v-"+v).scrollTop=0;
+  if(changed&&v!=="inbox"){ var vs=$("v-"+v), back=POPPED&&v==="trends"&&VSCROLL.trends>0;
+    if(!back) vs.scrollTop=0;
+    else { var y=VSCROLL.trends; [0,80,250].forEach(function(t){ setTimeout(function(){ if(S.view==="trends") vs.scrollTop=y; },t); }); } } /* Trends draws over three frames, so the place is set again as it fills */
+  POPPED=false;
 }
 
 /*MAP*/

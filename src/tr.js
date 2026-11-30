@@ -36,13 +36,17 @@ function trTiles(){
   var T=[{v:list.length,f:function(v){return fmtN(Math.round(v));},l:trFiltered()?"Runs in this selection":"Runs on record",go:"knowledge/runs"}];
   if(big) T.push({v:big.params,f:fmtParams,l:"Largest model pooled across sites",run:big});
   if(far) T.push({v:far.dist,f:function(v){return fmtN(Math.round(v))+" km";},l:"Longest link between sites",run:far});
-  if(own) T.push({v:own.owners,f:function(v){return fmtN(Math.round(v));},l:"Most owners in one run",run:own});
+  if(own&&own.owners>1) T.push({v:own.owners,f:function(v){return fmtN(Math.round(v));},l:"Most owners in one run",run:own});
   var eg=(S.figs||[]).filter(function(f){return f.id==="epoch-decentralised-growth";})[0], efr=(S.figs||[]).filter(function(f){return f.id==="epoch-frontier-growth";})[0];
   if(eg) T.push({v:eg.value,f:function(v){return Math.round(v)+"×";},l:"Yearly growth of decentralised training compute"+(efr?", frontier "+efr.value+"×":""),fig:eg});
   var el=$("trTiles"), pk=$("trTilePick"), pid=pk&&pk.getAttribute("data-id");
-  if(pid&&!T.some(function(t){return (t.run&&t.run.id===pid)||(t.fig&&t.fig.id===pid);})) tilePeek(null); /* the record's card closes when the filters change its counts */
+  if(pid&&pid!=="record"&&!T.some(function(t){return (t.run&&t.run.id===pid)||(t.fig&&t.fig.id===pid);})) tilePeek(null); /* a run's card closes when the filters drop its run */
+  var nf=T.filter(function(t){ return !t.fig; }).length; el.style.setProperty("--tn",nf); el.classList.toggle("odd",nf%2===1); /* no empty cell when a filter drops a tile */
   el.innerHTML=T.map(function(t,i){ return '<button type="button" class="tile"'+(t.run?' data-trun="'+esc(t.run.id)+'" aria-expanded="'+(t.run.id===pid)+'"':t.fig?' data-trfig="'+esc(t.fig.id)+'" aria-expanded="'+(t.fig.id===pid)+'"':t.go?' data-trgo="'+t.go+'"':' disabled')+(t.fig?' style="grid-column:1/-1"':'')+'><b class="n" data-i="'+i+'">'+t.f(t.v)+'</b><span>'+t.l+'</span>'+(t.run&&!demo(t.run)?'<small>Indicative</small>':'')+'</button>'; }).join("");
+  if(nf%2){ var nfs=el.querySelectorAll(".tile:not([data-trfig])"); if(nfs.length) nfs[nfs.length-1].classList.add("span2"); }
   /* Arriving from the map's growth figure opens the same figure's card here. */
+  if(TR.openRec){ TR.openRec=false; pid="record"; } /* arriving from the map's count of demonstrated runs */
+  if(pid==="record"){ var gt=el.querySelector("[data-trgo]"); pk.removeAttribute("data-id"); if(gt) goPeek(gt); } /* the record's card stays open, with its counts brought up to date */
   if(TR.openFig){ var of=TR.openFig; TR.openFig=null; if(T.some(function(t){ return t.fig&&t.fig.id===of; })&&pk.getAttribute("data-id")!==of) figPeek(of); }
   if(TR.seen) return; TR.seen=true;
   var t0=performance.now(), bs=el.querySelectorAll("b[data-i]");
@@ -52,7 +56,8 @@ function trTiles(){
 
 /* One scatter: points join with transitions, a fitted line draws itself, the nearest point answers the pointer. */
 function scatterChart(el,o){
-  var W=Math.max(260,el.clientWidth), H=W<520?260:W<900?330:370, m={l:o.left||46,r:16,t:o.ytitle?30:16,b:o.xtitle?48:30};
+  var sw0=el.parentNode&&el.parentNode.querySelector(".tctl"); if(sw0) sw0.hidden=false; /* hidden while the chart has too few runs */
+  var W=Math.max(260,el.clientWidth), H=W<520?260:W<900?330:370, m={l:o.left||46,r:o.right||16,t:o.ytitle?30:16,b:o.xtitle?48:30};
   var c=el._c, D=o.instant?0:750;
   if(!c||c.W!==W){
     el.innerHTML=""; c=el._c={W:W,H:H};
@@ -70,10 +75,14 @@ function scatterChart(el,o){
     c.fit.attr("clip-path","url(#"+c.cid+")"); c.fitHalo.attr("clip-path","url(#"+c.cid+")");
     if(o.zoom){
       /* Pinch on a touch screen, pinch on a trackpad or Ctrl and the wheel elsewhere zooms the time axis; a plain wheel always scrolls the page, zoomed or not. Once zoomed, a drag pans and a double tap resets. */
+      /* A wheel notch (Ctrl held) zooms about 1.4 times; a trackpad pinch, which sends small steps, keeps d3's own pace. */
       c.zm=d3.zoom().scaleExtent([1,24]).extent([[m.l,0],[W-m.r,H]]).translateExtent([[m.l,0],[W-m.r,H]])
+        .wheelDelta(function(e){ var d=-e.deltaY*(e.deltaMode===1?0.05:e.deltaMode?1:0.002); return e.ctrlKey&&Math.abs(e.deltaY)<50?d*10:d*2.5; })
         .filter(function(e){ if(e.type==="wheel") return e.ctrlKey; if(e.type==="dblclick") return false; if(e.touches) return e.touches.length>=2; if(e.type==="mousedown") return !!TR.zx&&e.button===0; return false; })
         .on("zoom",function(e){ if(!c.bx) return; var d=e.transform.k<=1.001?null:e.transform.rescaleX(c.bx).domain(); TR.zx=d; el.classList.toggle("zoomed",!!d); fitTip(c,null); hover(c,null,c.o); if(c.o&&c.o.onZoom) c.o.onZoom(); });
       c.svg.call(c.zm).on("dblclick.zoom",null).on("dblclick",function(){ if(TR.zx) trZoomReset(); });
+      /* At the zoom's limits d3 lets the wheel through, which would zoom the whole page: Ctrl and the wheel over a chart stay with the chart. */
+      c.svg.node().addEventListener("wheel",function(e){ if(e.ctrlKey) e.preventDefault(); },{passive:false});
       /* Zoomed in on a touch screen, one finger moving sideways pans the time axis and one moving up or down scrolls the page,
          as the browser keeps vertical panning (touch-action: pan-y); two fingers pinch. */
       var TP=null, sv=c.svg.node();
@@ -89,7 +98,7 @@ function scatterChart(el,o){
     /* A run under the pointer wins; otherwise, close to the fitted line, the line explains itself. */
     c.svg.on("pointermove",function(e){ if(e.pointerType!=="mouse") return; c.q=d3.pointer(e); if(!c.raf) c.raf=requestAnimationFrame(function(){ c.raf=0; if(!c.q) return; var p=nearest(c,c.q); hover(c,p,c.o); if(!p&&!c.fpin) fitTip(c,fitNear(c,c.q,10)?c.q:null); else if(p&&!c.fpin) fitTip(c,null); }); })
          .on("pointerleave",function(){ c.q=null; hover(c,null,c.o); if(!c.fpin) fitTip(c,null); })
-         .on("click",function(e){ var q=d3.pointer(e), h=nearest(c,q), dl=fitDist(c,q), tol=e.pointerType==="mouse"?10:18, dp=h?Math.hypot(c.x(h.x)-q[0],c.y(h.y)-q[1]):1/0;
+         .on("click",function(e){ var q=d3.pointer(e), h=nearest(c,q), dl=fitDist(c,q), tol=e.pointerType==="mouse"?10:18, dp=h?Math.hypot(c.px(h)-q[0],c.y(h.y)-q[1]):1/0;
            /* A tap right on a run picks the run; a tap on the line, or nearer the line than any run, explains the line. */
            if(h&&h.fr&&(dp<=12||dl>tol||dp<dl)){ fitTip(c,null); c.hovId=null; hover(c,h,c.o); return; }
            if(h&&(dp<=12||dl>tol||dp<dl)){ fitTip(c,null); TR.sel=TR.sel===h.id?null:h.id; trSelect(); return; }
@@ -102,7 +111,7 @@ function scatterChart(el,o){
   c.y=(o.ylog?d3.scaleLog():d3.scaleLinear()).domain(o.ydom||d3.extent(ys)).range([H-m.b,m.t]); if(!o.ydom) c.y.nice();
   c.clip.attr("x",m.l-8).attr("y",m.t-8).attr("width",W-m.l-m.r+16).attr("height",H-m.t-m.b+16);
   if(o.zoom){ c.bx=d3.scaleLinear().domain(o.xfull).range([m.l,W-m.r]); if(!TR.zx&&c.zm&&d3.zoomTransform(c.svg.node()).k!==1) c.svg.call(c.zm.transform,d3.zoomIdentity);
-    var zd=TR.zx; c.zx.hidden=!zd; if(zd){ var a=Math.floor(zd[0]), b=Math.floor(zd[1]-.0001); c.zx.textContent=(a===b?String(a):a+" to "+b)+" · Reset"; } el.classList.toggle("zoomed",!!zd); }
+    var zd=TR.zx; c.zx.hidden=!zd; if(zd) c.zx.textContent=zoomSpan(zd)+" · Reset"; el.classList.toggle("zoomed",!!zd); }
   var axx=d3.axisBottom(c.x).ticks(W<520&&(o.xticks||6)>6?Math.ceil((o.xticks||6)/2):(o.xticks||6),o.xfmt?undefined:"~s").tickFormat(o.xfmt||null).tickSize(0).tickPadding(10); if(o.xlog) axx.tickValues(d3.range(Math.round(Math.log10(c.x.domain()[0])),Math.round(Math.log10(c.x.domain()[1]))+1).map(function(e){return Math.pow(10,e);}));
   /* Zoomed in to three years or less, ticks fall on the first of a month (dates are decimal years, a month being a twelfth), as many as fit at about 64 px apart. */
   if(o.xmonths){ var d0=c.x.domain()[0], d1=c.x.domain()[1], fit=Math.max(3,Math.floor((W-m.l-m.r)/64)), st=[1,2,3,6,12].filter(function(s){ return (d1-d0)*12/s<=fit; })[0]||12, tv=[];
@@ -116,26 +125,29 @@ function scatterChart(el,o){
   c.ay.transition().duration(D).ease(d3.easeCubicOut).call(ayx);
   c.grid.transition().duration(D).ease(d3.easeCubicOut).call(gx).attr("transform","translate("+m.l+",0)");
   c.ax.select(".domain").remove(); c.ay.select(".domain").remove(); c.grid.select(".domain").remove();
-  /* points */
+  /* points; runs that fall on the same spot are set a few pixels apart, so each can be hovered and opened */
+  c.px=function(p){ return c.x(p.x)+(p.dx||0); };
+  var dg={}; pts.forEach(function(p){ p.dx=0; var k=Math.round(c.x(p.x))+","+Math.round(c.y(p.y)); (dg[k]=dg[k]||[]).push(p); });
+  Object.keys(dg).forEach(function(k){ var g=dg[k]; if(g.length>1) g.forEach(function(p,i){ p.dx=(i-(g.length-1)/2)*8; }); });
   var first=!c.drawn; c.drawn=true;
   var j=c.pts.selectAll("circle").data(pts,function(p){return p.id;});
   j.exit().transition().duration(D).ease(d3.easeCubicOut).attr("r",0).style("opacity",0).remove();
-  var en=j.enter().append("circle").attr("cx",function(p){return c.x(p.x);}).attr("cy",H-m.b).attr("r",0).style("opacity",0);
+  var en=j.enter().append("circle").attr("cx",function(p){return c.px(p);}).attr("cy",H-m.b).attr("r",0).style("opacity",0);
   en.merge(j).attr("class",function(p){ return "tpt"+(p.solid?"":" hollow")+(p.id===TR.sel?" sel":"")+(TR.yr!==null&&Math.floor(p.x)!==TR.yr&&o.byYear?" dim":"")+(TR.yr!==null&&Math.floor(p.x)===TR.yr&&o.byYear?" hl":""); })
     .style("--c",function(p){return kcol(p.k);})
-    .transition().duration(D).ease(d3.easeCubicOut).delay(function(p,i){ return first?120+(c.x(p.x)-m.l)/(W-m.l)*700:0; })
-    .attr("cx",function(p){return c.x(p.x);}).attr("cy",function(p){return c.y(p.y);}).attr("r",function(p){return p.id===TR.sel?7.5:5;}).style("opacity",1);
+    .transition().duration(D).ease(d3.easeCubicOut).delay(function(p,i){ return first?120+(c.px(p)-m.l)/(W-m.l)*700:0; })
+    .attr("cx",function(p){return c.px(p);}).attr("cy",function(p){return c.y(p.y);}).attr("r",function(p){return p.id===TR.sel?7.5:5;}).style("opacity",1);
   var fx=(o.extra&&o.extra.points)||[];
   var fj=c.fpts.selectAll("path").data(fx,function(p){return p.id;});
   fj.exit().remove();
   fj.enter().append("path").attr("class","tfr").attr("d",d3.symbol(d3.symbolDiamond,64)()).style("opacity",0)
-    .merge(fj).attr("transform",function(p){ return "translate("+c.x(p.x)+","+c.y(p.y)+")"; }).transition().duration(D).style("opacity",1);
+    .merge(fj).attr("transform",function(p){ return "translate("+c.px(p)+","+c.y(p.y)+")"; }).transition().duration(D).style("opacity",1);
   var ff=o.extra&&o.extra.fit;
   if(ff){ var X0=c.x.domain()[0], X1=c.x.domain()[1], sg=d3.range(0,1.0001,.05).map(function(t){ var x=X0+(X1-X0)*t; return [x,ff.at(x)]; }).filter(function(d){ return d[1]>=c.y.domain()[0]&&d[1]<=c.y.domain()[1]; });
     c.ffit.attr("d",d3.line().x(function(d){return c.x(d[0]);}).y(function(d){return c.y(d[1]);})(sg)).style("opacity",1); } else c.ffit.style("opacity",0);
   c.data=pts.concat(fx);
   c.byId={}; c.hovId=null; c.hovEl=null; c.pts.selectAll("circle").filter(function(p){ return pts.indexOf(p)>=0; }).each(function(p){ c.byId[p.id]=this; }); c.fpts.selectAll("path").each(function(p){ c.byId[p.id]=this; });
-  c.del=d3.Delaunay.from(pts,function(p){return c.x(p.x);},function(p){return c.y(p.y);});
+  c.del=d3.Delaunay.from(pts,function(p){return c.px(p);},function(p){return c.y(p.y);});
   /* fitted line */
   var f=o.fit?o.fit(pts):null;
   if(f){
@@ -144,8 +156,8 @@ function scatterChart(el,o){
     if(!c.fitD){ c.fit.attr("d",d); c.fitHalo.attr("d",d); var L=c.fit.node().getTotalLength(); c.fit.attr("stroke-dasharray",L+" "+L).attr("stroke-dashoffset",L).transition().delay(first?900:0).duration(1100).ease(d3.easeCubicInOut).attr("stroke-dashoffset",0).on("end",function(){ c.fit.attr("stroke-dasharray",null); }); c.fitHalo.style("opacity",0).transition().delay(first?1300:0).duration(700).style("opacity",1); }
     else { c.fit.attr("stroke-dasharray",null).transition().duration(D).ease(d3.easeCubicOut).attr("d",d); c.fitHalo.transition().duration(D).ease(d3.easeCubicOut).attr("d",d); }
     c.fitD=d; c.fit.style("opacity",1); c.fitPx=seg.map(function(s){ return [c.x(s[0]),c.y(s[1])]; }); c.fitInfo=f.tip||""; if(c.fpin) fitTip(c,null);
-    if(c.note){ c.note.innerHTML='<i></i><span>'+esc(f.label)+'</span>'; c.note.classList.add("on"); c.note.setAttribute("role","button"); c.note.setAttribute("tabindex","0"); c.note.setAttribute("aria-label",f.label+". Show the equation"); c.note._c=c; }
-  } else { c.fit.style("opacity",0); c.fitHalo.style("opacity",0); c.fitPx=null; fitTip(c,null); if(c.note){ c.note.classList.remove("on"); c.note.removeAttribute("role"); c.note.removeAttribute("tabindex"); } }
+    if(c.note){ c.note.hidden=false; c.note.innerHTML='<i></i><span>'+esc(f.label)+'</span>'; c.note.classList.add("on"); c.note.setAttribute("role","button"); c.note.setAttribute("tabindex","0"); c.note.setAttribute("aria-label",f.label+". Show the equation"); c.note._c=c; }
+  } else { c.fit.style("opacity",0); c.fitHalo.style("opacity",0); c.fitPx=null; fitTip(c,null); if(c.note){ c.note.classList.remove("on"); c.note.removeAttribute("role"); c.note.removeAttribute("tabindex"); c.note.innerHTML=""; c.note.hidden=true; } }
   c.o=o;
 }
 /* Distance from a point to the fitted line as drawn, in pixels. */
@@ -160,13 +172,13 @@ function fitTip(c,q,pin){
   if(x+w>c.W-2) x=q[0]-w-14; if(x<2) x=2; if(y<2) y=q[1]+14; if(y+h>c.H-2) y=c.H-h-2;
   t.style.transform="translate("+Math.round(x)+"px,"+Math.round(y)+"px)"; t.classList.add("on");
 }
-function nearest(c,q){ if(!c.del||!c.data.length) return null; var i=c.del.find(q[0],q[1]), p=c.data[i]; if(!p) return null; var px=c.x(p.x), py=c.y(p.y), xr=c.x.range(), yr=c.y.range(); /* a point zoomed out of the plot cannot be picked */ if(px<Math.min(xr[0],xr[1])-2||px>Math.max(xr[0],xr[1])+2||py<Math.min(yr[0],yr[1])-2||py>Math.max(yr[0],yr[1])+2) return null; return Math.hypot(px-q[0],py-q[1])<30?p:null; }
+function nearest(c,q){ if(!c.del||!c.data.length) return null; var i=c.del.find(q[0],q[1]), p=c.data[i]; if(!p) return null; var px=c.px(p), py=c.y(p.y), xr=c.x.range(), yr=c.y.range(); /* a point zoomed out of the plot cannot be picked */ if(px<Math.min(xr[0],xr[1])-2||px>Math.max(xr[0],xr[1])+2||py<Math.min(yr[0],yr[1])-2||py>Math.max(yr[0],yr[1])+2) return null; return Math.hypot(px-q[0],py-q[1])<30?p:null; }
 function hover(c,p,o){
   var id=p?p.id:null; if(c.hovId===id) return; c.hovId=id;
   if(c.hovEl) c.hovEl.classList.remove("hov"); c.hovEl=null;
   if(!p){ c.tip.classList.remove("on"); c.cross.style("opacity",0); return; }
   var el=c.byId&&c.byId[id]; if(el){ el.classList.add("hov"); el.parentNode.appendChild(el); c.hovEl=el; }
-  var px=c.x(p.x), py=c.y(p.y), tip=c.tip, was=tip.classList.contains("on");
+  var px=c.px(p), py=c.y(p.y), tip=c.tip, was=tip.classList.contains("on");
   c.cross.attr("x1",px).attr("x2",px).style("opacity",1);
   tip.innerHTML='<b>'+esc(p.name)+'</b><span>'+esc(o.tipVal(p))+'</span>';
   /* The label takes the nearby corner that stays inside the chart and covers the fewest other runs. */
@@ -174,7 +186,7 @@ function hover(c,p,o){
   [[px+g,py-h-g],[px-w-g,py-h-g],[px+g,py+g],[px-w-g,py+g],[px-w/2,py-h-g-6],[px-w/2,py+g+6]].forEach(function(q,i){
     var x0=q[0], y0=q[1], s=i*.4;
     s+=Math.max(0,-x0)*40+Math.max(0,x0+w-c.W)*40+Math.max(0,-y0)*40+Math.max(0,y0+h-c.H)*40;
-    c.data.forEach(function(d){ if(d.id===id) return; var dx=c.x(d.x), dy=c.y(d.y); if(dx>x0-7&&dx<x0+w+7&&dy>y0-7&&dy<y0+h+7) s+=10; });
+    c.data.forEach(function(d){ if(d.id===id) return; var dx=c.px(d), dy=c.y(d.y); if(dx>x0-7&&dx<x0+w+7&&dy>y0-7&&dy<y0+h+7) s+=10; });
     if(s<bs){ bs=s; best=q; } });
   var bx=Math.max(2,Math.min(best[0],c.W-w-2)), by=Math.max(2,Math.min(best[1],c.H-h-2));
   if(!was){ tip.style.transition="opacity .12s ease"; tip.style.transform="translate("+bx+"px,"+by+"px)"; tip.getBoundingClientRect(); tip.style.transition=""; }
@@ -183,6 +195,11 @@ function hover(c,p,o){
 }
 /* Year ticks, or months once zoomed in close. */
 var MSHORT=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+/* What the zoomed axis shows, as the axis does: years for a long span, months within three years. */
+function zoomSpan(d){ var a=d[0], b=d[1]-1e-4;
+  if(b-a>=3){ var ya=Math.round(a), yb=Math.round(b); return ya===yb?String(ya):ya+" to "+yb; }
+  var mo=function(v){ var y=Math.floor(v); return {m:MSHORT[Math.min(11,Math.floor((v-y)*12+1e-6))],y:y}; }, x=mo(a), z=mo(b);
+  return x.y===z.y?(x.m===z.m?x.m+" "+x.y:x.m+" to "+z.m+" "+z.y):x.m+" "+x.y+" to "+z.m+" "+z.y; }
 function yearFmt(span){ return function(v){ var y=Math.floor(v+1e-6), f=v-y; if(Math.abs(f)<1e-3||Math.abs(f-1)<1e-3) return String(Math.round(v)); return span<=3?MSHORT[Math.min(11,Math.round(f*12))]+(span<=1.5?" "+y:""):""; }; }
 function fitLog(ps){ var f=ols(ps.map(function(p){return [p.x,Math.log10(p.y)];})); if(!f) return null; f.at=function(x){ return Math.pow(10,f.a+f.b*x); }; f.months=f.b>0?12*Math.log10(2)/f.b:0; return f; }
 function dbl(f){ return f.months<18?Math.round(f.months)+" months":(f.months/12).toFixed(1)+" years"; }
@@ -228,15 +245,15 @@ function trEffChart(list){
   if(pts.length<2){ $("tEff").innerHTML='<p class="empty">Too few runs state both a distance and an efficiency.</p>'; $("tEff")._c=null; trNoFit("tEff"); if(say){ say.hidden=true; say.textContent=""; } return; }
   var log=TR.scale.eff==="log", lo=Math.pow(10,Math.floor(Math.log10(d3.min(pts,function(p){return p.x;})))), hi=Math.pow(10,Math.ceil(Math.log10(d3.max(pts,function(p){return p.x;}))));
   var ymin=Math.max(0,Math.floor((d3.min(pts,function(p){return p.y;})-2)/5)*5);
-  scatterChart($("tEff"),{label:"Efficiency each source states, by link distance",ytitle:"Efficiency against the same run at one site",xtitle:"Link distance as each source gives it, km"+(log?", log scale":""),points:pts,xlog:log,xdom:log?[lo,hi]:[0,d3.max(pts,function(p){return p.x;})*1.08],xticks:5,
+  scatterChart($("tEff"),{label:"Efficiency each source states, by link distance",ytitle:"Efficiency against the same run at one site",xtitle:($("tEff").clientWidth<440?"Link distance, km":"Link distance as each source gives it, km")+(log?", log scale":""),points:pts,xlog:log,right:34,xdom:log?[lo,hi]:[0,d3.max(pts,function(p){return p.x;})*1.08],xticks:5,
     xfmt:log?function(v){ var l=Math.log10(v); return Math.abs(l-Math.round(l))<1e-6?fmtN(v)+(v===hi?" km":""):""; }:function(v){ return fmtN(v); },ydom:[ymin,100],yfmt:function(v){return v+"%";},left:44,
     tipVal:function(p){ return fmtN(Math.round(p.x))+" km · "+(p.floor?"over ":"")+sig4(p.y)+"%"; }});
   var c=$("tEff")._c;
   if(c){ if(!c.flr) c.flr=c.svg.append("g").attr("class","tflr");
     var fj=c.flr.selectAll("path").data(pts.filter(function(p){return p.floor;}),function(p){return p.id;});
     fj.exit().remove();
-    fj.enter().append("path").attr("d","M-4,-8.5L0,-12.5L4,-8.5").style("opacity",0).attr("transform",function(p){ return "translate("+c.x(p.x)+","+c.y(p.y)+")"; }).transition("in").delay(900).duration(300).style("opacity",1);
-    c.flr.selectAll("path").style("--c",function(p){return kcol(p.k);}).transition("mv").duration(750).ease(d3.easeCubicOut).attr("transform",function(p){ return "translate("+c.x(p.x)+","+c.y(p.y)+")"; }); }
+    fj.enter().append("path").attr("d","M-4,-8.5L0,-12.5L4,-8.5").style("opacity",0).attr("transform",function(p){ return "translate("+c.px(p)+","+c.y(p.y)+")"; }).transition("in").delay(900).duration(300).style("opacity",1);
+    c.flr.selectAll("path").style("--c",function(p){return kcol(p.k);}).transition("mv").duration(750).ease(d3.easeCubicOut).attr("transform",function(p){ return "translate("+c.px(p)+","+c.y(p.y)+")"; }); }
   if(say){ var yl=d3.min(pts,function(p){return p.y;}), yh=d3.max(pts,function(p){return p.y;}), top=pts.filter(function(p){return p.y===yh;}).some(function(p){return p.floor;}), ns=pts.filter(function(p){return p.self;}).length;
     say.textContent=pts.length+" runs between "+fmtN(Math.round(d3.min(pts,function(p){return p.x;})))+" and "+fmtN(Math.round(d3.max(pts,function(p){return p.x;})))+" km state "+(yh-yl<=3?"an efficiency of at least "+sig4(yl)+"%":"efficiencies from "+sig4(yl)+"% to "+(top?"over ":"")+sig4(yh)+"%")+" against one site"+(ns===pts.length?", all self-reported.":ns?", "+ns+" of them self-reported.":".");
     say.hidden=false; }
@@ -251,7 +268,7 @@ function trBwChart(list){
   var ydom=log?[Math.pow(10,Math.floor(Math.log10(d3.min(pts,function(p){return p.y;})))),Math.pow(10,Math.ceil(Math.log10(d3.max(pts,function(p){return p.y;}))))]:[0,d3.max(pts,function(p){return p.y;})*1.08];
   scatterChart($("tBw"),{label:"Model size per Gbps of link, by date",ytitle:"Parameters per Gbps of link"+(log?", log scale":""),points:pts,xdom:[x0,x1],xticks:Math.min(10,x1-x0),xfmt:yearFmt(x1-x0),ylog:log,ydom:ydom,
     yfmt:log?function(v){ var l=Math.log10(v); return Math.abs(l-Math.round(l))<1e-6?fmtParams(v):""; }:function(v){ return v?fmtParams(v):"0"; },left:48,
-    tipVal:function(p){ return fmtParams(p.p)+" over "+fmtLink(p.l)+" · "+fmtParams(p.y)+" per Gbps"; },
+    tipVal:function(p){ return fmtParams(p.p)+" over "+fmtLink(p.l)+" · "+fmtParams3(p.y)+" per Gbps"; },
     fit:function(ps){ var f=fitLog(ps.filter(function(p){return p.solid;})); if(!f) return null;
       var t0=Math.floor(d3.max(ps,function(p){return p.solid?p.x:-1/0;})), A=Math.pow(10,f.a+f.b*t0), g=Math.pow(10,f.b);
       return {at:f.at,label:(f.b>0?"Model size per Gbps doubles every "+dbl(f):"No rise in model size per Gbps")+(f.r2<.3?", a weak fit":""),
@@ -307,11 +324,12 @@ function trBoards(){
   el.innerHTML=h||'<p class="empty">These filters leave no records.</p>'; if(keep) el.scrollLeft=sl;
   if(!keep){ el.classList.remove("grown"); requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add("grown"); }); }); }
   bWatch();
+  if(TR.bopen){ var bo=TR.bopen, sec=[].filter.call(el.querySelectorAll(".board"),function(b){ return b.querySelector("h3").textContent===bo.t; })[0], rb=sec&&sec.querySelector('.brow[data-trun="'+bo.id+'"]'); if(rb) boardPeek(rb); else TR.bopen=null; }
 }
 /* Under each board: Show more adds five rows, Top 5 folds it back. */
 function bFoot(key,n,len){ return (len>n||n>5)?'<div class="bfoot">'+(len>n?'<button type="button" class="btop" data-bmore="'+key+'" aria-label="Show more" title="Show more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>':'')+(n>5?'<button type="button" class="btop" data-btop="'+key+'" aria-label="Show the top 5 only" title="Show the top 5 only"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg></button>':'')+'</div>':''; }
 /* A chart left without points also drops its trend statement, so the card never states a trend it no longer draws. */
-function trNoFit(id){ var n=$(id+"Fit"); if(n){ n.classList.remove("on"); n.innerHTML=""; n._c=null; } var t=$(id+"Tip")||null; if(t) t.classList.remove("on"); }
+function trNoFit(id){ var n=$(id+"Fit"); if(n){ n.classList.remove("on"); n.innerHTML=""; n._c=null; n.hidden=true; } var sw=n&&n.parentNode.querySelector(".tctl"); if(sw) sw.hidden=true; var t=$(id+"Tip")||null; if(t) t.classList.remove("on"); }
 function bRow(d,r,i,max){ return '<li><button type="button" class="brow" data-trun="'+esc(r.id)+'" style="--c:'+kcol(r.k)+';--w:'+Math.max(.015,r[d.f]/max).toFixed(3)+'"><span class="brk n">'+(i+1)+'</span><span class="bname"><b>'+esc(r.name)+'</b><small><span>'+esc(d.sub?d.sub(r):r.org)+'</span>'+(demo(r)?"":'<em>Indicative</em>')+'</small></span><span class="bval n">'+d.v(r[d.f])+(d.s?'<small>'+d.s+'</small>':'')+'</span><i></i></button></li>'; }
 /* Five more rows go on the end of the board, leaving the rows already there in place. */
 function bGrow(key,btn){
@@ -321,13 +339,18 @@ function bGrow(key,btn){
   var f=sec.querySelector(".bfoot"); f.outerHTML=bFoot(key,m,B.all.length);
 }
 function bWatch(){}
+/* After a control redraws itself, keyboard focus goes to its successor rather than to the page. */
+function trRefocus(a,b){ var el=document.querySelector("#v-trends "+a)||(b&&document.querySelector(b.charAt(0)==="#"?b:"#v-trends "+b)); if(el) el.focus({preventScroll:true}); }
+/* A board folded back to its top five stays in view: its header comes back under the pinned bar if it went above it. */
+function trKeepInView(sec){ var sc=$("v-trends"), w=$("trSwW"); if(!sec||!sc) return; var pin=w?w.getBoundingClientRect().bottom:sc.getBoundingClientRect().top, top=sec.getBoundingClientRect().top; if(top<pin+8) sc.scrollTop-=pin+8-top; }
 function trZoomReset(){ TR.zx=null; var c=$("tSize")._c; if(c&&c.zm) c.svg.call(c.zm.transform,d3.zoomIdentity); trSizeChart(trList()); }
 /* The pinned run: a card under each chart that holds it, with the way to the map and to the full record. */
-function trCard(r){
-  var f=[]; if(r.params) f.push(factTerm(fmtParams(r.params),"parameters","parameters","parameter")); if(r.dist) f.push(esc(fmtN(Math.round(r.dist))+" km")); if(r.eff) f.push(factTerm(effVal(r),"efficiency","efficiency","efficiency")); if(r.owners) f.push(factTerm(fmtN(r.owners),"owner","owners","owner"));
-  var placed=Array.isArray(r.placed)&&r.placed.length;
-  return '<div class="tcard" style="--c:'+kcol(r.k)+'"><div class="tcard-h"><i class="kd" style="--c:'+kcol(r.k)+'"></i><span>'+(r.k>=0?KLAB[r.k]:"")+'</span><button type="button" class="tx" data-trclose aria-label="Close">'+'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div><b class="tcard-t">'+esc(r.name)+'</b><span class="tcard-m">'+esc(r.org)+' · '+fmtDate(r)+'</span>'+(f.length?'<span class="tcard-f n">'+f.join(" · ")+'</span>':'')+'<div class="tcard-a">'+(placed?'<button type="button" class="btn primary" data-trmap="'+esc(r.id)+'">Show on the map</button>':'')+'<button type="button" class="btn quiet" data-run="'+esc(r.id)+'">Full record</button></div></div>';
+/* One card for a run wherever Trends opens it (a tile, a chart point): kind, title, who and when with its evidence,
+   the facts, and the ways on (30 November 2026, so the three cards no longer differ). */
+function runCard(r,close){
+  return '<div class="tcard" style="--c:'+kcol(r.k)+'"><div class="tcard-h"><i class="kd" style="--c:'+kcol(r.k)+'"></i><span>'+(r.k>=0?KLAB[r.k]:"")+'</span><button type="button" class="tx" '+close+' aria-label="Close">'+'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>'+'</button></div><b class="tcard-t">'+esc(r.name)+'</b><span class="tcard-m">'+esc(r.org)+' · '+fmtDate(r)+' · '+esc(evLabel(r))+'</span>'+(peekFacts(r).length?'<span class="tcard-f n">'+peekFacts(r).join(" · ")+'</span>':'')+peekActs(r)+'</div>';
 }
+function trCard(r){ return runCard(r,"data-trclose"); }
 function trSelect(){
   ["tSize","tEff","tBw"].forEach(function(id){ var c=$(id)._c, pk=$(id+"Pick"); if(c){ c.pts.selectAll("circle").classed("sel",function(p){return p.id===TR.sel;}).transition("sel").duration(250).attr("r",function(p){return p.id===TR.sel?7.5:5;}); }
     var inChart=c&&c.data.some(function(p){return p.id===TR.sel;}), r=TR.sel&&inChart?trRun(TR.sel):null;
@@ -335,15 +358,16 @@ function trSelect(){
 }
 /* What a run is, in one glance, with the way to the map and to the full record. */
 /* The facts as HTML: each unit that has a definition opens it. */
-function peekFacts(r){ var f=[]; if(r.params) f.push(factTerm(fmtParams(r.params),"parameters","parameters","parameter")); if(r.gpus) f.push(factTerm(fmtN(r.gpus),"accelerator","accelerators","accelerator")); if(r.dist) f.push(esc(fmtN(Math.round(r.dist))+" km")); if(r.eff) f.push(factTerm(effVal(r),"efficiency","efficiency","efficiency")); if(r.owners) f.push(factTerm(fmtN(r.owners),"owner","owners","owner")); if(r.nodes) f.push(factTerm(fmtN(r.nodes),"node","nodes","node")); if(powerW(r)) f.push(esc(fmtPower(powerW(r))+" est.")); return f; }
+function peekFacts(r){ var f=[]; if(r.params) f.push(factTerm(fmtParams(r.params),"parameters","parameters","parameter")); if(r.gpus) f.push(factTerm(fmtN(r.gpus),"accelerator","accelerators","accelerator")); if(r.dist) f.push('<span class="nw">'+esc(fmtN(Math.round(r.dist))+" km")+'</span>'); if(r.eff) f.push(factTerm(effVal(r),"efficiency","efficiency","efficiency")); if(r.owners) f.push(factTerm(fmtN(r.owners),"owner","owners","owner")); if(r.nodes) f.push(factTerm(fmtN(r.nodes),"node","nodes","node")); if(powerW(r)) f.push('<span class="nw">'+esc(fmtPower(powerW(r)))+' '+estLink("power")+'</span>'); return f; }
 function peekActs(r){ return '<div class="tcard-a">'+(r.placed&&r.placed.length?'<button type="button" class="btn primary" data-trmap="'+esc(r.id)+'">Show on the map</button>':'')+'<button type="button" class="btn quiet" data-run="'+esc(r.id)+'">Show in Knowledge</button></div>'; } /* named for where it goes, as Show on the map is; Full record is the map's fold in place */
 /* A leaderboard row opens in place; a second tap, or another row, closes it. */
 function boardPeek(btn){
   var li=btn.closest("li"), open=li.querySelector(".bpeek"), r=trRun(btn.getAttribute("data-trun"));
   Array.prototype.forEach.call(btn.closest(".board").querySelectorAll(".bpeek"),function(p){ p.previousElementSibling&&p.previousElementSibling.setAttribute("aria-expanded","false"); p.remove(); });
-  if(open||!r) return;
+  if(open||!r){ TR.bopen=null; return; }
+  TR.bopen={id:r.id,t:btn.closest(".board").querySelector("h3").textContent}; /* reopened after the boards redraw, as after Back */
   btn.setAttribute("aria-expanded","true");
-  btn.insertAdjacentHTML("afterend",'<div class="bpeek"><span class="tcard-m">'+esc(fmtDate(r))+' · '+esc(evLabel(r))+'</span>'+(peekFacts(r).length?'<span class="tcard-f n">'+peekFacts(r).join(" · ")+'</span>':'')+peekActs(r)+'</div>');
+  btn.insertAdjacentHTML("afterend",'<div class="bpeek"><span class="tcard-m">'+esc(r.org)+' · '+esc(fmtDate(r))+' · '+esc(evLabel(r))+'</span>'+(peekFacts(r).length?'<span class="tcard-f n">'+peekFacts(r).join(" · ")+'</span>':'')+peekActs(r)+'</div>');
 }
 /* A headline tile opens its run just under the tiles. */
 function tilePeek(id){
@@ -351,7 +375,7 @@ function tilePeek(id){
   Array.prototype.forEach.call(document.querySelectorAll("#trTiles .tile"),function(t){ t.setAttribute("aria-expanded",String(!!r&&!same&&t.getAttribute("data-trun")===id)); });
   if(!r||same){ el.innerHTML=""; el.classList.remove("on"); el.removeAttribute("data-id"); return; }
   el.setAttribute("data-id",id);
-  el.innerHTML='<div class="tcard" style="--c:'+kcol(r.k)+'"><div class="tcard-h"><i class="kd" style="--c:'+kcol(r.k)+'"></i><span>'+(r.k>=0?KLAB[r.k]:"")+'</span><button type="button" class="tx" data-trtclose aria-label="Close">'+'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div><b class="tcard-t">'+esc(r.name)+'</b><span class="tcard-m">'+esc(r.org)+' · '+fmtDate(r)+' · '+esc(evLabel(r))+'</span>'+(peekFacts(r).length?'<span class="tcard-f n">'+peekFacts(r).join(" · ")+'</span>':'')+peekActs(r)+'</div>';
+  el.innerHTML=runCard(r,"data-trtclose");
   el.classList.add("on");
 }
 /* The Epoch tile opens the figure, its note and its source, under the tiles. */
@@ -384,7 +408,7 @@ function renderTrends(){
   if(tk!==null&&tk!==undefined){ var tkb=document.querySelector('[data-trk="'+tk+'"]'); if(tkb) tkb.focus({preventScroll:true}); } /* a chip pressed from the keyboard keeps focus */
   /* The page is drawn over three frames, the top first, so opening the tab never holds a frame for long; every animation still plays. */
   /* A year picked in Runs per Year is let go when the filters change, as the year may no longer be in the chart. */
-  var fsig=S.trReal+"|"+TR.kind; if(TR.fsig!==undefined&&TR.fsig!==fsig){ TR.yr=null; TR.yrStick=false; } TR.fsig=fsig;
+  var fsig=S.trReal+"|"+TR.kind; if(TR.fsig!==undefined&&TR.fsig!==fsig){ TR.yr=null; TR.yrStick=false; var yc=$("tYears")&&$("tYears")._c; if(yc&&yc.tip) yc.tip.classed("on",false); } TR.fsig=fsig; /* the year's tooltip goes with its highlight */
   var tok=TR.tok=(TR.tok||0)+1;
   trTiles();
   requestAnimationFrame(function(){ if(TR.tok!==tok) return; renderCharts();
@@ -399,37 +423,41 @@ function renderTrends(){
     if(cx){ if(cx.hasAttribute("data-trscale")){ var sp=cx.getAttribute("data-trscale").split(":"); TR.scale[sp[0]]=sp[1]; Array.prototype.forEach.call(document.querySelectorAll('[data-trscale^="'+sp[0]+':"]'),function(b){ b.setAttribute("aria-pressed",String(b===cx)); }); if(sp[0]==="size") trSizeChart(trList()); else if(sp[0]==="eff") trEffChart(trList()); else trBwChart(trList()); }
       else if(cx.hasAttribute("data-trfront")){ TR.front=!TR.front; TR.zx=null; trSizeChart(trList()); }
       else if(cx.hasAttribute("data-trzoomx")) trZoomReset();
-      else if(cx.hasAttribute("data-trh100")){ TR.h100=cx.getAttribute("data-trh100")==="1"; TR.bkeep=true; trBoards(); }
-      else if(cx.hasAttribute("data-bmore")) bGrow(cx.getAttribute("data-bmore"),cx);
-      else if(cx.hasAttribute("data-btop")){ TR.bn[cx.getAttribute("data-btop")]=5; TR.bkeep=true; trBoards(); }
+      else if(cx.hasAttribute("data-trh100")){ var hv=cx.getAttribute("data-trh100"); TR.h100=hv==="1"; TR.bkeep=true; trBoards(); trRefocus('[data-trh100="'+hv+'"]'); }
+      else if(cx.hasAttribute("data-bmore")){ var bk=cx.getAttribute("data-bmore"); bGrow(bk,cx); trRefocus('[data-bmore="'+bk+'"]','[data-btop="'+bk+'"]'); }
+      else if(cx.hasAttribute("data-btop")){ var tk=cx.getAttribute("data-btop"); TR.bn[tk]=5; TR.bkeep=true; trBoards(); var nb=document.querySelector('#recs [data-bmore="'+tk+'"]'); if(nb) trKeepInView(nb.closest(".board")); trRefocus('[data-bmore="'+tk+'"]'); }
       return; }
     var f=e.target.closest("[data-trfopen],[data-trfdone],[data-trfclear],[data-trpx],#trFilt");
     if(f&&f.id==="trFilt"){ if(e.target===f){ trFClose(); return; } f=null; }
-    if(f){ if(f.hasAttribute("data-trfopen")) trFOpen(); else if(f.hasAttribute("data-trfdone")) trFClose(); else if(f.hasAttribute("data-trfclear")){ S.trReal=false; TR.kind=-1; renderTrends(); } else { if(f.getAttribute("data-trpx")==="ev") S.trReal=false; else TR.kind=-1; renderTrends(); } return; }
+    if(f){ if(f.hasAttribute("data-trfopen")) trFOpen(); else if(f.hasAttribute("data-trfdone")) trFClose(); else if(f.hasAttribute("data-trfclear")){ S.trReal=false; TR.kind=-1; renderTrends(); } else { if(f.getAttribute("data-trpx")==="ev") S.trReal=false; else TR.kind=-1; renderTrends(); trRefocus("#trPills [data-trpx]","#trF"); } return; }
     var t=e.target.closest("[data-trun],[data-trfig],[data-trgo],[data-trkb],[data-trk],[data-trmap],[data-trclose],[data-trtclose]"); if(!t) return;
     if(t.hasAttribute("data-trun")&&t.closest(".board")) boardPeek(t);
     else if(t.hasAttribute("data-trun")) tilePeek(t.getAttribute("data-trun"));
     else if(t.hasAttribute("data-trfig")) figPeek(t.getAttribute("data-trfig"));
     else if(t.hasAttribute("data-trgo")) goPeek(t);
     else if(t.hasAttribute("data-trkb")){ /* Show in Knowledge opens the runs in the Knowledge base, with the same coordination and evidence chosen */ S.dbTab="runs"; KB.q=""; var kq=$("kbQ"); if(kq) kq.value=""; kClear("runs"); if(TR.kind>=0) KB.k=TR.kind; if(S.trReal) KB.ev="real"; location.hash=t.getAttribute("data-trkb"); }
-    else if(t.hasAttribute("data-trtclose")) tilePeek(null);
+    else if(t.hasAttribute("data-trtclose")){ var ot=document.querySelector('#trTiles .tile[aria-expanded="true"]'); tilePeek(null); if(ot) ot.focus({preventScroll:true}); }
     else if(t.hasAttribute("data-trk")){ var k=+t.getAttribute("data-trk"); TR.kind=TR.kind===k?-1:k; renderTrends(); }
     else if(t.hasAttribute("data-trmap")){ location.hash="map/"+encodeURIComponent(t.getAttribute("data-trmap")); }
     else if(t.hasAttribute("data-trclose")){ TR.sel=null; trSelect(); }
   });
   $("v-trends").addEventListener("keydown",function(e){ var nt=e.target.closest&&e.target.closest(".tfit-note.on"); if(nt&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); nt.click(); } else if(e.key==="Escape"){ ["tSize","tEff","tBw"].forEach(function(id){ var c=$(id)._c; if(c) fitTip(c,null); }); } });
   var rz; window.addEventListener("resize",function(){ clearTimeout(rz); rz=setTimeout(renderCharts,150); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&S.view==="trends"&&$("trFilt")&&!$("trFilt").hidden) trFClose(); });
+  document.addEventListener("keydown",function(e){ if(e.key!=="Escape"||S.view!=="trends") return;
+    if($("trFilt")&&!$("trFilt").hidden){ trFClose(); return; }
+    /* Escape closes an open card as × does, the tile's card first, and gives focus back to what opened it */
+    if($("trTilePick").classList.contains("on")){ var ot=document.querySelector('#trTiles .tile[aria-expanded="true"]'); tilePeek(null); if(ot) ot.focus({preventScroll:true}); return; }
+    if(TR.sel){ TR.sel=null; trSelect(); } });
 })();
 
 /* Carousels: a swipe or the arrows move one card; the dots show where you are. */
 /* Charts or Records. dir: 0 no animation, 1 the new view comes in from the right, -1 from the left. */
 /* The filters that Charts and Records share, behind one Filter button with a count; what is active shows as removable pills beside it. */
 function trFChrome(){ var n=(S.trReal?1:0)+(TR.kind>=0?1:0), b=$("trF"), p=$("trPills"); if(!b||!p) return;
-  $("trFn").textContent=n||""; b.classList.toggle("on",n>0);
+  $("trFn").textContent=n||""; b.classList.toggle("on",n>0); var tc=document.querySelector("#trFilt [data-trfclear]"); if(tc) tc.disabled=!n;
   var h=(S.trReal?'<button type="button" class="kpill" data-trpx="ev" aria-label="Remove Demonstrated only">Demonstrated only'+XICON+'</button>':'')+(TR.kind>=0?'<button type="button" class="kpill" data-trpx="k" aria-label="Remove '+KLAB[TR.kind]+'">'+KLAB[TR.kind]+XICON+'</button>':'')+(n>1?'<button type="button" class="link" data-trfclear>Clear all</button>':'');
   p.innerHTML=h; p.hidden=!n; }
-function trFOpen(){ var m=$("trFilt"); m.hidden=false; requestAnimationFrame(function(){ m.classList.add("on"); }); var d=m.querySelector(".mfdone"); if(d) d.focus({preventScroll:true}); }
+function trFOpen(){ var m=$("trFilt"); m.hidden=false; requestAnimationFrame(function(){ m.classList.add("on"); }); var d=m.querySelector(".mfg button:not([disabled]),.mfg input,.mfg select")||m.querySelector(".mfdone"); if(d) d.focus({preventScroll:true}); /* focus starts on the first choice */ }
 function trFClose(){ var m=$("trFilt"); if(m.hidden) return; m.classList.remove("on"); setTimeout(function(){ if(!m.classList.contains("on")) m.hidden=true; },220); var b=$("trF"); if(b) b.focus({preventScroll:true}); }
 function trApplyView(dir){
   var b=$("trBody"), sw=$("trSw"); if(!b||!sw) return; var rec=TR.view==="records";
@@ -476,8 +504,8 @@ function carSync(car){
   Array.prototype.forEach.call(dots.children,function(b,j){ b.setAttribute("aria-current",String(j===i2)); });
   var arr=car.querySelectorAll(".tcar-arr"); arr[0].disabled=i2<=0; arr[1].disabled=i2>=pages-1; car.querySelector(".tcar-nav").hidden=pages<2;
   car._step=step; car._pages=pages; car._i=i2;
-  /* The track holds the height of its tallest card, so moving between cards never shifts the page below. */
-  var hmax=0; for(var j=0;j<n;j++) hmax=Math.max(hmax,tr.children[j].offsetHeight); if(hmax) tr.style.height=(hmax+4)+"px";
+  /* The track takes the height of the cards in view, easing between them, so a short card leaves no blank below it (30 November 2026). */
+  var hmax=0; for(var j=i2;j<Math.min(n,i2+per);j++) hmax=Math.max(hmax,tr.children[j].offsetHeight); if(hmax) tr.style.height=(hmax+4)+"px";
 }
 function carGo(car,i){ var tr=car.querySelector(".tcar-track"); i=Math.max(0,Math.min(car._pages-1,i)); tr.scrollTo({left:i*car._step,behavior:"smooth"}); }
 (function(){

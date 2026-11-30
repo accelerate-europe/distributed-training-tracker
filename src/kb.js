@@ -3,18 +3,18 @@ var KB={q:"",k:-1,ev:"all",y:"",area:"",site:"",sort:"new",theme:"",topic:"",reg
 var KSEC=[["runs","Runs"],["con","Concepts"],["devs","News"],["reg","Regulation"],["met","Methods"]], KHASH={runs:"runs",con:"concepts",devs:"news",reg:"regulation",met:"methods"};
 /* How the tracker's own calculations are made. Every figure marked est. links to its entry here. */
 var METHODS=[
- {id:"why",t:"Why distributed training matters",p:[
+ {id:"why",t:"Why it matters",p:[ /* named as on the map and the Method tab */
   "The United States received 72% of the 27.4 million H100-equivalents of AI compute that arrived worldwide from 2022 to June 2026, by Epoch AI\u2019s estimate from customs records; China received about 10% and the European Union 5%; India and Japan each received about 1.6%, shares calculated from Epoch\u2019s published country data. Measured as installed capacity, estimates for Europe range from about 0.7 gigawatts, the power drawn by the AI chips the EU received from 2022 to March 2026 (calculated from Epoch\u2019s country data), to about 2 gigawatts, the AI data centre capacity that the Europe 2031 compute forecast projects for Europe by the end of 2026; on either measure about 5% of the world\u2019s.",
   "Distributed training lets data centres in different places work on the same training run. It adds no chips, but a 2026 RAND Europe report, Pooling Europe\u2019s compute, finds that it decides whether the chips Europe has can be pooled into one resource for frontier training instead of staying spread over clusters each too small for it. Smaller sites can also reach the grid sooner, through national connection queues in parallel, and training can pause at one site during grid peaks without stopping the run.",
   "Research since 2023 has cut the bandwidth these methods need between sites. Most frontier developers already train across several data centres to some extent, and experts consulted for the report say standard methods work across regions where dedicated fibre links the sites. In April 2026 Google DeepMind reported training a 12 billion parameter model across four US regions over ordinary wide-area links of 2 to 5 Gbit/s.",
   "Regulation is starting to incorporate the pooling of compute. The EU\u2019s proposed Cloud and AI Development Act would recognise frontier AI projects in which at least three member states pool computing time, with the Union at least matching their contribution where capacity allows, and its Annex I names federated and distributed training. China\u2019s 2023 plan for a national computing network calls for cross-regional scheduling of compute, high-speed links between computing hubs and compute pooling.",
   "The approach has limits. The same report finds that frontier developers prefer a single site where power allows, that public evidence of distributed training at frontier scale remains thin, and that a failed link between sites can halt a run even when every data centre is running."],
   src:[{n:"Epoch AI, Introducing the AI Chip Imports explorer, 27 October 2026",u:"https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer",g:"Secondary"},{n:"Epoch AI, AI Chip Imports data, cumulative compute by country to 2026 Q2 (India and Japan shares calculated from it)",u:"https://epoch.ai/data/ai-chip-imports",g:"Secondary"},{n:"Juijn et al. (2026), Europe 2031, Compute Forecast, and its database of European AI data centres",u:"https://europe2031.ai/compute-forecast",g:"Secondary"},{n:"Andersson Lipcsey and Negele (2026), Pooling Europe\u2019s compute, RAND Europe RR-A5013-1, summary and sections 3.3 and 4.2",u:"https://www.rand.org/t/RRA5013-1",g:"Secondary"},{n:"Proposal for a Cloud and AI Development Act, COM(2026) 502, Council doc. 10104/26, Articles 8 and 9",u:"https://data.consilium.europa.eu/doc/document/ST-10104-2026-INIT/en/pdf",g:"Primary"},{n:"Annexes to COM(2026) 502, Council doc. 10104/26 ADD 1, Annex I",u:"https://data.consilium.europa.eu/doc/document/ST-10104-2026-ADD-1/en/pdf",g:"Primary"},{n:"State Council policy library, \u53d1\u6539\u6570\u636e\u30142023\u30151779\u53f7, 25 December 2023",u:"https://www.gov.cn/zhengce/zhengceku/202401/content_6924596.htm",g:"Primary"}]},
- {id:"find",t:"How runs are found and checked",p:["A training run is recorded only when an original source that was opened and read gives at least one of its size, its hardware or the links between its sites. Each figure is kept with the sentence it was read from and the page it came from, shown under Read in the sources in every run.","Runs are found in five ways: web searches in English, Chinese, Japanese and Korean for training across sites or owners; papers that build on the field\u2019s core methods, such as DiLoCo, SWARM and Hivemind, followed through the work that cites them; the pages, code repositories and dashboards of the decentralised training networks; announcements by telecom operators, cloud providers, supercomputing centres and consortia; and lists compiled by others, among them [Epoch AI\u2019s annotated database of decentralised training papers](https://docs.google.com/spreadsheets/d/1CCiS6vKQjv2MQQVl-DmYRVWv9AklGyoEPF_fDYRT5-s/edit?gid=2104304951#gid=2104304951). A list compiled by others only points to a run: its figures are taken from the run\u2019s own paper or post.","A scan runs every week, and the runs it finds wait for the curator\u2019s approval before they appear. Once a month the record is compared with Epoch AI\u2019s database for runs not yet checked, and once a quarter a sample of runs is reopened against their sources. A figure an organisation gives about its own run is marked self-reported; where sources disagree, the record follows the original and the note says so."]},
+ {id:"find",t:"How runs are found and checked",p:["A training run is recorded only when an original source that was opened and read gives at least one of its size, its hardware or the links between its sites. Each figure is kept with the page it came from and, where the page\u2019s text could be saved, the sentence it was read from, shown under Read in the sources.","Runs are found in five ways: web searches in English, Chinese, Japanese and Korean for training across sites or owners; papers that build on the field\u2019s core methods, such as DiLoCo, SWARM and Hivemind, followed through the work that cites them; the pages, code repositories and dashboards of the decentralised training networks; announcements by telecom operators, cloud providers, supercomputing centres and consortia; and lists compiled by others, among them [Epoch AI\u2019s annotated database of decentralised training papers](https://docs.google.com/spreadsheets/d/1CCiS6vKQjv2MQQVl-DmYRVWv9AklGyoEPF_fDYRT5-s/edit?gid=2104304951#gid=2104304951). A list compiled by others only points to a run: its figures are taken from the run\u2019s own paper or post.","A scan runs every week, and the runs it finds wait for the curator\u2019s approval before they appear. Once a month the record is compared with Epoch AI\u2019s database for runs not yet checked, and once a quarter a sample of runs is reopened against their sources. A figure an organisation gives about its own run is marked self-reported; where sources disagree, the record follows the original and the note says so."]},
  {id:"estimates",t:"Estimated figures",p:["A few figures in the tracker are calculated rather than taken from a source. Each is marked est. and links here.","They are calculated only for runs whose source gives both the number of accelerators and one named chip type with a datasheet on file. Runs on mixed, unnamed or other chips are left out, and where a source states the figure itself, the source\u2019s figure is used."]},
  {id:"h100",t:"H100-equivalents",p:["The number of chips times the chip\u2019s peak dense BF16 or FP16 tensor throughput, divided by the H100\u2019s 989.5 TFLOPS.","Peak figures come from NVIDIA\u2019s product pages. Where a page gives only the figure with sparsity, the dense figure is half of it, as NVIDIA\u2019s footnotes state; where a chip comes in several forms, the SXM form is used. Peak throughput compares the hardware, not what a run achieved."],chips:"tf"},
  {id:"power",t:"Accelerator power",p:["The number of chips times the chip\u2019s maximum board power, its thermal design power on NVIDIA\u2019s product pages, in the SXM form where a part comes in several.","It counts the accelerators only, at full rated power. Servers, networking and cooling are left out, so a site draws more; a run that does not hold its chips at full power draws less."],chips:"w"},
- {id:"trends",t:"Trend lines",p:["A trend line is an ordinary least-squares fit drawn from the record each time the page opens, never stored. For model size and for size per Gbps it is fitted to the logarithm of the value against the date, using demonstrated runs; for efficiency, to efficiency against the logarithm of distance, from five runs upward.","The equation and R\u00b2 appear on the line, by hover or tap. A doubling time follows from the slope."]},
+ {id:"trends",t:"Trend lines",p:["A trend line is an ordinary least-squares fit drawn from the record each time the page opens, never stored. For model size and for size per Gbps it is fitted to the logarithm of the value against the date, using demonstrated runs. Efficiency across distance has no line: its figures are self-reported, mostly stated as minimums and measure different things.","The equation and R\u00b2 appear on the line, by hover or tap. A doubling time follows from the slope."]},
  {id:"per-gbps",t:"Model size per Gbps",p:["Parameters divided by the link bandwidth the source gives, for runs that state both.","Sources report bandwidth per node, per link or in total, so the chart shows a direction rather than a precise rate."]},
  {id:"epoch",t:"Growth of decentralised compute",p:["The growth rates in the Trends tile are Epoch AI\u2019s estimates, not the tracker\u2019s: about 20 times a year for compute used in decentralised training runs, against about 5 times a year at the frontier, from Epoch\u2019s analysis of 29 December 2025."],fig:["epoch-decentralised-growth","epoch-frontier-growth"]}];
 /* A method paragraph may carry [text](https://...) links. */
@@ -56,7 +56,7 @@ function runConcepts(r){ return S.concepts.filter(function(c){ return c.runs.ind
 function conRuns(c){ return S.runs.filter(function(r){ return c.runs.indexOf(r.id)>=0||(c.k>=0&&c.k===r.k); }).sort(function(a,b){ return a.date<b.date?1:a.date>b.date?-1:0; }); }
 
 function kWords(){ return KB.q.toLowerCase().split(/\s+/).filter(Boolean); }
-function kHit(parts,w){ if(!w.length) return true; var hay=parts.join(" ").toLowerCase(); return w.every(function(x){ return hay.indexOf(x)>=0; }); }
+function kHit(parts,w){ if(!w.length) return true; var hay=parts.join(" ").replace(/\u00a0/g," ").toLowerCase(); return w.every(function(x){ return hay.indexOf(x)>=0; }); }
 function kRuns(noQ){
   var w=noQ?[]:kWords();
   var list=S.runs.filter(function(r){
@@ -115,7 +115,7 @@ function kFiltersHtml(sec){
   }
   return h;
 }
-function kOpenFilters(){ var m=$("kbFilt"); KB.fFrom=document.activeElement; KB.fOpen=true; m.hidden=false; kChrome(); requestAnimationFrame(function(){ if(KB.fOpen) m.classList.add("on"); }); var d=m.querySelector(".mfdone"); if(d) d.focus({preventScroll:true}); }
+function kOpenFilters(){ var m=$("kbFilt"); KB.fFrom=document.activeElement; KB.fOpen=true; m.hidden=false; kChrome(); requestAnimationFrame(function(){ if(KB.fOpen) m.classList.add("on"); }); var d=m.querySelector(".mfg button:not([disabled]),.mfg input,.mfg select")||m.querySelector(".mfdone"); if(d) d.focus({preventScroll:true}); /* focus starts on the first choice */ }
 function kCloseFilters(){ var m=$("kbFilt"), was=KB.fOpen; KB.fOpen=false; m.classList.remove("on"); setTimeout(function(){ if(!KB.fOpen) m.hidden=true; },220); var f=KB.fFrom; KB.fFrom=null; if(was&&f&&f.focus&&document.contains(f)) f.focus({preventScroll:true}); }
 
 /* Search field, section switch with counts, filter button and pills. */
@@ -123,7 +123,7 @@ function kChrome(){
   var sec=S.dbTab, q=!!KB.q;
   KSEC.forEach(function(x){ var n=$("kbN-"+x[0]); if(!n) return; var c=x[0]==="devs"&&!S.loaded?"":kList(x[0]).length; n.textContent=c===""?"":c; n.parentNode.classList.toggle("none",q&&c===0); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-dbs]"),function(b){ b.setAttribute("aria-pressed",String(b.getAttribute("data-dbs")===sec)); });
-  var f=kActive(sec); $("kbFn").textContent=f.length||""; $("kbF").classList.toggle("on",f.length>0); $("kbF").hidden=sec==="met"; var so=document.querySelector(".ksort"); if(so) so.hidden=sec==="met";
+  var f=kActive(sec); $("kbFn").textContent=f.length||""; var kc2=document.querySelector("#kbFilt [data-kbclear]"); if(kc2) kc2.disabled=!f.length; $("kbF").classList.toggle("on",f.length>0); $("kbF").hidden=sec==="met"; var so=document.querySelector(".ksort"); if(so) so.hidden=sec==="met";
   $("kbPills").innerHTML=f.map(function(x){ return '<button type="button" class="kpill" data-kbpx="'+x[0]+'" aria-label="Remove '+esc(x[1])+'">'+esc(x[1])+XICON+'</button>'; }).join("")+(f.length>1?'<button type="button" class="link" data-kbclear>Clear all</button>':"");
   $("kbPills").hidden=!f.length;
   $("kbX").hidden=!KB.q;
@@ -132,8 +132,9 @@ function kChrome(){
 function kHead(n,label){ return '<div class="grp">'+label+' <span class="n">'+n+'</span></div>'; }
 /* When the search finds nothing here, point to the sections where it does. */
 function kEmpty(sec){
-  var why=KB.q&&!kActive(sec).length?"The search finds nothing here.":KB.q?"The search and filters leave this empty.":"These filters leave the list empty.";
-  var elsewhere=KB.q?KSEC.filter(function(x){ return x[0]!==sec&&kList(x[0]).length; }).map(function(x){ return '<button type="button" class="btn quiet" data-dbs="'+x[0]+'">'+x[1]+' <span class="n">'+kList(x[0]).length+'</span></button>'; }).join(""):"";
+  var others=KB.q?KSEC.filter(function(x){ return x[0]!==sec&&kList(x[0]).length; }):[];
+  var why=KB.q&&!kActive(sec).length?(others.length?"This section has no matches. Other sections do:":"The search finds nothing in the Knowledge base."):KB.q?"The search and filters leave this empty.":"These filters leave the list empty.";
+  var elsewhere=others.map(function(x){ return '<button type="button" class="btn quiet" data-dbs="'+x[0]+'">'+x[1]+' <span class="n">'+kList(x[0]).length+'</span></button>'; }).join("");
   return '<div class="empty kempty"><p>'+why+'</p>'+(elsewhere?'<div class="kgo">'+elsewhere+'</div>':"")+(kActive(sec).length?'<button type="button" class="link" data-kbclear>Clear the filters</button>':"")+'</div>';
 }
 /* A run's sites, each with the number of runs held there; tapping one lists those runs. */
@@ -149,7 +150,7 @@ function renderRunList(){
   if(!list.length){ el.innerHTML=h+kEmpty("runs"); return; }
   h+='<div class="ents">';
   list.forEach(function(r){
-    h+='<details class="ent" data-runent="'+esc(r.id)+'"'+(open[r.id]?" open":"")+'><summary><span class="ent-s"><span><span class="t">'+esc(r.name)+'</span><span class="meta"><b>'+esc(r.org)+'</b><span>'+fmtDate(r)+'</span>'+(r.params?'<span class="n">'+fmtParams(r.params)+'</span>':"")+'</span></span>'+CHEV+'</span></summary><div class="ent-body">'+runBody(r)+siteChips(r)+coChips(r)+conChips(runConcepts(r))+'<span class="kact">'+(r.placed.length?'<a class="btn quiet" href="#map/'+esc(r.id)+'">Show on the map</a>':"")+(onMap(r)&&S.runs.length>1?'<button type="button" class="btn quiet" data-kbcmp="'+esc(r.id)+'">Compare</button>':"")+'</span></div></details>';
+    h+='<details class="ent" data-runent="'+esc(r.id)+'"'+(open[r.id]?" open":"")+'><summary><span class="ent-s"><span><span class="t">'+esc(r.name)+'</span><span class="meta"><b>'+esc(r.org)+'</b><span>'+fmtDate(r)+'</span>'+(r.params?'<span class="n">'+fmtParams(r.params)+'</span>':"")+'</span></span>'+CHEV+'</span></summary><div class="ent-body">'+runBody(r)+siteChips(r)+coChips(r)+conChips(runConcepts(r))+'<span class="kact">'+(r.placed.length?'<a class="btn primary" href="#map/'+esc(r.id)+'">Show on the map</a>':"")+(onMap(r)&&S.runs.length>1?'<button type="button" class="btn quiet" data-kbcmp="'+esc(r.id)+'">Compare</button>':"")+(BY[r.dev]&&BY[r.dev].status==="approved"&&!wfItem(BY[r.dev])?'<button type="button" class="btn quiet" data-rundb="'+esc(r.dev)+'">Open the news entry</button>':"")+'<button type="button" class="btn quiet" data-cite="'+esc(r.id)+'" aria-haspopup="dialog">Cite</button></span></div></details>';
   });
   el.innerHTML=h+'</div>';
 }
@@ -167,7 +168,9 @@ function renderConcepts(){
   el.innerHTML=h;
 }
 function conBody(c){
-  var h=c.def.split(/\n+/).filter(function(p){return p.trim();}).map(function(p){ return '<p>'+inline(p.trim())+'</p>'; }).join("");
+  /* The short line stands under the term, so a definition that opens with it goes on from there. */
+  var df=c.def.trim(), sh=(c.short||"").trim(); if(sh&&/[.!?]$/.test(sh)&&df.indexOf(sh)>=0) df=df.replace(sh,"").replace(/ {2,}/g," ").replace(/ +\n/g,"\n").trim();
+  var h=df.split(/\n+/).filter(function(p){return p.trim();}).map(function(p){ return '<p>'+inline(p.trim())+'</p>'; }).join("");
   if(c.aka.length) h+='<p class="kx"><span>Also called</span>'+c.aka.map(esc).join(", ")+'</p>';
   var runs=conRuns(c);
   if(runs.length) h+='<p class="kx"><span>Runs</span>'+(c.k>=0?runs.slice(0,8):runs).map(function(r){ return '<button type="button" class="kchip" data-run="'+esc(r.id)+'">'+esc(r.name)+'</button>'; }).join("")+(c.k>=0&&runs.length>8?'<button type="button" class="link" data-kbconruns="'+esc(c.id)+'">All '+runs.length+'</button>':"")+'</p>';
@@ -192,7 +195,7 @@ function renderNews(){
     h+='<details class="ent" data-ent="'+esc(it.id)+'"'+(open[it.id]?" open":"")+'><summary><span class="ent-s"><span><span class="t">'+esc(it.title)+'</span><span class="meta">'+(it.subject?'<b>'+esc(it.subject)+'</b>':"")+(it.when?'<span>'+esc(it.when)+'</span>':"")+'</span><span class="meta">'+(it.topic?'<span class="tp">'+tdot(it.topic)+it.topic+'</span>':"")+(it.region?'<span>'+it.region+'</span>':"")+'<span class="chip '+c[0]+'">'+c[1]+'</span>'+(it.by==="you"?'<span class="chip">Added by hand</span>':"")+'</span></span>'+CHEV+'</span></summary>';
     var lr=S.runs.filter(function(r){return r.dev===it.id;})[0];
     var rl=S.rules.filter(function(r){ return r.devs.indexOf(it.id)>=0; });
-    h+='<div class="ent-body">'+(it.sum?'<p>'+esc(it.sum)+'</p>':"")+(it.why?'<p>'+esc(it.why)+'</p>':"")+(lr?'<div class="ent-run"><b>'+esc(lr.name)+'</b>'+runFacts(lr)+'<span class="tcard-a">'+(lr.placed.length?'<a class="btn primary" href="#map/'+esc(lr.id)+'">Show on the map</a>':'')+'<button type="button" class="btn quiet" data-run="'+esc(lr.id)+'">Run record</button></span></div>':'')+(rl.length?'<p class="kx"><span>Regulation</span>'+rl.map(function(r){ return '<button type="button" class="kchip" data-kbrule="'+esc(r.id)+'">'+esc(r.short||r.title)+'</button>'; }).join("")+'</p>':"")+sourcesHtml(it)+(canWrite()?'<button type="button" class="btn quiet" data-back="'+esc(it.id)+'">Move back to the inbox</button>':"")+'</div></details>';
+    h+='<div class="ent-body">'+(it.sum?'<p>'+esc(it.sum)+'</p>':"")+(it.why?'<p>'+esc(it.why)+'</p>':"")+(lr?'<div class="ent-run"><b>'+esc(lr.name)+'</b>'+runFacts(lr)+'<span class="tcard-a">'+(lr.placed.length?'<a class="btn primary" href="#map/'+esc(lr.id)+'">Show on the map</a>':'')+'<button type="button" class="btn quiet" data-run="'+esc(lr.id)+'">Open the run entry</button></span></div>':'')+(rl.length?'<p class="kx"><span>Regulation</span>'+rl.map(function(r){ return '<button type="button" class="kchip" data-kbrule="'+esc(r.id)+'">'+esc(r.short||r.title)+'</button>'; }).join("")+'</p>':"")+sourcesHtml(it)+(canWrite()?'<button type="button" class="btn quiet" data-back="'+esc(it.id)+'">Move back to the inbox</button>':"")+'</div></details>';
   });
   el.innerHTML=h+'</div>';
 }
@@ -200,7 +203,7 @@ function renderPolicy(){
   var el=$("polList"); if(!el) return;
   if(!S.rules.length){ el.innerHTML='<p class="empty">'+(S.loaded?"The record holds no regulation entries yet.":"")+'</p>'; return; }
   var list=kRules(), open=keepOpen(el,"data-rule"), any=KB.q||kActive("reg").length;
-  var h=kHead(list.length,any?"Matching entries":"All entries, "+({new:"newest first",status:"by status",az:"A to Z"}[KSORT_BY.reg]||"newest first"));
+  var h=kHead(list.length,any?"Matching instruments":"All instruments, "+({new:"newest first",status:"by status",az:"A to Z"}[KSORT_BY.reg]||"newest first"));
   if(!list.length){ el.innerHTML=h+kEmpty("reg"); return; }
   h+='<div class="ents">';
   list.forEach(function(r){
@@ -219,8 +222,12 @@ function renderDatabase(){
 /* Opening an entry from elsewhere clears the search and filters that could hide it. */
 function kReveal(sec,sel){
   S.dbTab=sec; KB.q=""; $("kbQ").value=""; kClear(sec);
-  var go=function(){ renderDatabase(); reveal(document.querySelector(sel)); var m=String(sel).match(/="([^"]*)"/); try{ history.replaceState(history.state,"","#knowledge/"+KHASH[sec]+(m&&sec!=="devs"?"/"+encodeURIComponent(m[1]):"")); }catch(e){} };
-  if(S.view!=="database"){ location.hash="knowledge"; setTimeout(go,300); } else go();
+  /* Moving from one entry to another adds a step to the history, so Back returns to the entry before, as the map's links do;
+     arriving from another tab, or by Back itself, only names the entry in the address. */
+  var within=S.view==="database";
+  var go=function(){ renderDatabase(); reveal(document.querySelector(sel)); var m=String(sel).match(/="([^"]*)"/), h="#knowledge/"+KHASH[sec]+(m&&sec!=="devs"?"/"+encodeURIComponent(m[1]):"");
+    try{ if(within&&location.hash!==h) history.pushState(null,"",h); else history.replaceState(history.state,"",h); }catch(e){} };
+  if(!within){ location.hash="knowledge"; setTimeout(go,300); } else go();
 }
 function openRun(id){ kReveal("runs",'[data-runent="'+String(id).replace(/"/g,"")+'"]'); }
 function openEntry(id){ kReveal("devs",'[data-ent="'+String(id).replace(/"/g,"")+'"]'); }
