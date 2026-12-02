@@ -66,6 +66,7 @@ function pairs(r){
   if(m==="none"||s.length<2) return out;
   if(m==="star"){ for(i=1;i<s.length;i++) out.push([s[0],s[i]]); return out; }
   if(m==="pair") return [[s[0],s[1]]];
+  if(m==="ring"){ for(i=0;i<s.length;i++) out.push([s[i],s[(i+1)%s.length]]); return out; } /* each site to the next and the last back to the first, as INTELLECT-1's ring all-reduce */
   for(i=0;i<s.length;i++) for(j=i+1;j<s.length;j++) out.push([s[i],s[j]]);
   return out;
 }

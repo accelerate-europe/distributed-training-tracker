@@ -431,7 +431,7 @@ html.mdragging,html.mdragging *{cursor:grabbing!important;-webkit-user-select:no
 .mfleg .ln{display:inline-block;width:22px;border-top:2px solid var(--ink2)}.mfleg .ln.d{border-top-style:dashed}
 .mfdone{width:100%;margin-top:16px;min-height:46px}
 .mfilt .mtime{position:static;max-width:none;width:100%;transform:none!important;opacity:1!important;pointer-events:auto!important;box-shadow:none;background:var(--sunk);-webkit-backdrop-filter:none;backdrop-filter:none;box-sizing:border-box}
-@media (min-width:720px){ .mtop{right:auto;width:min(460px,calc(100% - 20px))} .mpills{right:auto;max-width:min(460px,calc(100% - 20px))} }
+@media (min-width:720px){ .mpills{right:auto;max-width:min(460px,calc(100% - 20px))} } /* the bar spans the map at every size, so Filters sits in its top right corner (2 December 2026) */
 
 #mQ:not(:focus){-webkit-user-select:none;user-select:none}
 
