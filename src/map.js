@@ -3,7 +3,7 @@
 /* The map fills the tab. Runs whose sites are named are drawn as sites joined by links, coloured by how the run was coordinated.
    A panel holds a year timeline, the record and the selected run: a sheet with three heights on a phone, a sidebar from tablet width up.
    Land and borders are projected at build time into a 1000 by 520 frame; sites and links are placed here in screen pixels, so line widths and dash patterns stay the same at every zoom. */
-var MP={coT:"",coQ:"",coSel:"",coCl:null,layer:"runs",jur:"",regS:"all",regT:"all",sort:"size",run:null,focus:"link",reg:"",t:null,t0:0,built:false,kWorld:1,y0:null,y1:null,kind:-1,area:"",ctry:"",onlyMap:true,list:"runs",q:"",more:false,detent:"half",vis:0,playing:0,sig:"",drawn:"",f2:"",t2:""};
+var MP={coT:"",coQ:"",coSel:"",coCl:null,layer:"runs",jur:"",regS:"all",regT:"all",sort:"size",run:null,focus:"link",reg:"",t:null,t0:0,built:false,kWorld:1,y0:null,y1:null,kind:-1,area:"",ctry:"",onlyMap:false,list:"runs",q:"",more:false,detent:"half",vis:0,playing:0,sig:"",drawn:"",f2:"",t2:""};
 var SBY; if(!SBY) SBY={}; /* the device copy may have filled it before this line runs */
 var MREG={world:[-130,-44,158,68],europe:[-12,35,45,70],americas:[-128,-36,-34,58],asia:[66,-40,154,52]};
 var COORD=["One organisation runs the training across several sites","Several organisations or contributors run it together","Each participant trains locally and shares updates","One organisation at one site"];
@@ -129,7 +129,7 @@ function kSpan(r,km){ var s=SBY[siteIds(r)[0]]; if(!s) return MP.kWorld*140; var
 /* The tracker's name leads back to the landing view, as a site's name does (Jason Hoelscher-Obermaier, 30 November 2026):
    the Map tab, the Runs layer, nothing open, no search and no filters, the whole world. */
 function goHome(){
-  MP.cmp=null; MP.run=null; MP.focus="link"; MP.drawn=""; MP.q=""; MP.coQ=""; MP.more=false;
+  MP.cmp=null; MP.run=null; MP.focus="link"; MP.drawn=""; MP.q=""; MP.coQ=""; MP.more=false; MP.onlyMap=false;
   MP.coT=""; MP.kind=-1; S.trReal=false; MP.regS="all"; MP.regT="all"; stopPlay(); MP.y0=null; MP.y1=null; MP.ctry=""; MP.area=""; MP.reg="world";
   if(MP.layer!=="runs") setLayer("runs"); MP.jur=""; MP.coSel=""; MP.coCl=null; MP.coAll=""; chooser(null);
   var q=$("mQ"); if(q) q.value="";
@@ -544,7 +544,7 @@ function cmpHtml(a,b){
 function detailHtml(r){
   var placed=onMap(r), ids=placed?siteIds(r):[], focus=placed&&MP.focus!=="link"&&ids.indexOf(MP.focus)>=0?MP.focus:"link";
   if(focus==="link"&&placed&&!pairs(r).length) focus=ids[0];
-  var list=placedShown(), i=list.map(function(x){return x.id;}).indexOf(r.id);
+  var list=recRuns(), i=list.map(function(x){return x.id;}).indexOf(r.id); /* Previous and Next follow the list the reader sees, runs off the map included */
   var h='<div class="mnav"><button type="button" class="mback" data-mdesel>'+BACK+'Runs</button>'+(i>=0&&list.length>1?'<span class="n">'+(i+1)+' of '+list.length+'</span><button type="button" class="mstep" data-mstep="-1" aria-label="Previous run">'+BACK+'</button><button type="button" class="mstep" data-mstep="1" aria-label="Next run">'+NEXT+'</button>':"")+(S.runs.length>1?'<button type="button" class="mstep mcmpb" data-mcmp aria-pressed="'+(MP.cmp===r.id)+'" aria-label="'+(MP.cmp===r.id?"Stop comparing":"Compare with another run")+'">'+CMPI+'<span>'+(MP.cmp===r.id?"Comparing":"Compare")+'</span></button>':"")+'<button type="button" class="mstep mcite" data-cite="'+esc(r.id)+'" aria-haspopup="dialog" aria-label="Cite this run">'+QUOTE+'</button>'+(document.documentElement.classList.contains("public")?'<button type="button" class="mstep mshare" data-mshare aria-label="Share this run">'+SHARE+'</button>':"")+'</div>'+cmpBar();
   h+='<div class="mhead"><span class="mk"><i class="kd '+kc(r)+'"></i>'+(r.k>=0?KLAB[r.k]:"")+'</span><h2 class="mt">'+esc(r.name)+'</h2><p class="mo">'+esc(r.org)+(r.org?" · ":"")+fmtDate(r)+'</p>';
   h+='<span class="meta"><span class="chip '+(r.ev==="real"?"primary":"ind")+'">'+evLabel(r)+'</span>'+(r.self?'<span class="chip">Self-reported</span>':"")+(r.mixed?'<span class="chip">Mixed chips</span>':"")+'</span>'+(r.plain&&!cmpRun()?'<p class="mplain">'+gloss(r.plain)+'</p>':"")+(cmpRun()?"":keyFigs(r))+'</div>'+(cmpRun()?cmpHtml(cmpRun(),r):"");
@@ -884,7 +884,7 @@ function deselect(){
 function mFocus(sel){ setTimeout(function(){ var b=$("mBody"), t=(sel&&b.querySelector(sel))||b.querySelector("button,a[href],input"); if(t) t.focus({preventScroll:true}); },0); }
 /* The empty list names the filters as many as are on: "This filter" or "These filters". */
 function fEmpty(){ var n=+(($("mFn")||{}).textContent)||0; return n===1?"This filter leaves the list empty.":"These filters leave the list empty."; }
-function step(n){ var list=placedShown(), i=list.map(function(x){return x.id;}).indexOf(MP.run); if(i<0||!list.length) return; pick(list[(i+n+list.length)%list.length].id,"link"); }
+function step(n){ var list=recRuns(), i=list.map(function(x){return x.id;}).indexOf(MP.run); if(i<0||!list.length) return; pick(list[(i+n+list.length)%list.length].id,"link"); }
 function setYears(a,b){ MP.y0=a===null?null:Math.min(a,b); MP.y1=a===null?null:Math.max(a,b); var r=mrun(MP.run); if(r&&!inYears(r)) MP.run=null; renderPanel(true); if(MP.built) paint(); }
 function stopPlay(){ if(MP.playing){ clearTimeout(MP.playing); MP.playing=0; } }
 /* Play: the map fills up year by year, each run drawn in as its year arrives. */
