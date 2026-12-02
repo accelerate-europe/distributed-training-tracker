@@ -3,7 +3,7 @@
 /* Headline tiles, two scatters with fitted trends, runs per year and leaderboards, all linked: a selection or a highlighted year carries across them.
    Fitted lines are analysis drawn from the record, labelled as such, and never stored. */
 var TR={view:"charts",kind:-1,sel:null,yr:null,seen:false,scale:{size:"log",eff:"log",bw:"log"},zx:null,front:false,bn:{},h100:false};
-function trList(){ return S.runs.filter(function(r){ return (!S.trReal||r.ev==="real")&&(TR.kind<0||r.k===TR.kind)&&(S.trRange!=="recent"||(r.date&&+r.date.slice(0,4)>=2024)); }); }
+function trList(){ return S.runs.filter(function(r){ return (!S.trReal||r.ev==="real")&&extOk(r)&&(TR.kind<0||r.k===TR.kind)&&(S.trRange!=="recent"||(r.date&&+r.date.slice(0,4)>=2024)); }); }
 function decYear(r){ if(!r.date) return null; var p=r.date.split("-"); return +p[0]+((+p[1]-1)+(+p[2]-1)/31)/12; }
 function trRun(id){ return S.runs.filter(function(r){return r.id===id;})[0]||null; }
 function kcol(k){ return "var(--k"+(k<0?3:k)+")"; }
@@ -14,7 +14,7 @@ function r2(f){ return 'R<sup>2</sup> '+f.r2.toFixed(2); }
 function ease(t){ return 1-Math.pow(1-t,3); }
 
 /* Headline tiles count up as they appear. */
-function trFiltered(){ return S.trReal||TR.kind>=0||S.trRange==="recent"; }
+function trFiltered(){ return S.trReal||!!S.trExt||TR.kind>=0||S.trRange==="recent"; }
 /* The answer first: how many runs were made public in each of the last few years, and the largest model, for the selection on screen. */
 function trLede(){
   var el=$("trLede"); if(!el) return;
@@ -348,7 +348,7 @@ function trZoomReset(){ TR.zx=null; var c=$("tSize")._c; if(c&&c.zm) c.svg.call(
 /* One card for a run wherever Trends opens it (a tile, a chart point): kind, title, who and when with its evidence,
    the facts, and the ways on (30 November 2026, so the three cards no longer differ). */
 function runCard(r,close){
-  return '<div class="tcard" style="--c:'+kcol(r.k)+'"><div class="tcard-h"><i class="kd" style="--c:'+kcol(r.k)+'"></i><span>'+(r.k>=0?KLAB[r.k]:"")+'</span><button type="button" class="tx" '+close+' aria-label="Close">'+'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>'+'</button></div><b class="tcard-t">'+esc(r.name)+'</b><span class="tcard-m">'+esc(r.org)+' · '+fmtDate(r)+' · '+esc(evLabel(r))+'</span>'+(peekFacts(r).length?'<span class="tcard-f n">'+peekFacts(r).join(" · ")+'</span>':'')+peekActs(r)+'</div>';
+  return '<div class="tcard" style="--c:'+kcol(r.k)+'"><div class="tcard-h"><i class="kd" style="--c:'+kcol(r.k)+'"></i><span>'+(r.k>=0?KLAB[r.k]:"")+'</span><button type="button" class="tx" '+close+' aria-label="Close">'+'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>'+'</button></div><b class="tcard-t">'+esc(r.name)+'</b><span class="tcard-m">'+esc(r.org)+' · '+fmtDate(r)+' · '+esc(evLabel(r))+(r.x?' · '+XLAB[r.x]:"")+'</span>'+(peekFacts(r).length?'<span class="tcard-f n">'+peekFacts(r).join(" · ")+'</span>':'')+peekActs(r)+'</div>';
 }
 function trCard(r){ return runCard(r,"data-trclose"); }
 function trSelect(){
@@ -367,7 +367,7 @@ function boardPeek(btn){
   if(open||!r){ TR.bopen=null; return; }
   TR.bopen={id:r.id,t:btn.closest(".board").querySelector("h3").textContent}; /* reopened after the boards redraw, as after Back */
   btn.setAttribute("aria-expanded","true");
-  btn.insertAdjacentHTML("afterend",'<div class="bpeek"><span class="tcard-m">'+esc(r.org)+' · '+esc(fmtDate(r))+' · '+esc(evLabel(r))+'</span>'+(peekFacts(r).length?'<span class="tcard-f n">'+peekFacts(r).join(" · ")+'</span>':'')+peekActs(r)+'</div>');
+  btn.insertAdjacentHTML("afterend",'<div class="bpeek"><span class="tcard-m">'+esc(r.org)+' · '+esc(fmtDate(r))+' · '+esc(evLabel(r))+(r.x?' · '+XLAB[r.x]:"")+'</span>'+(peekFacts(r).length?'<span class="tcard-f n">'+peekFacts(r).join(" · ")+'</span>':'')+peekActs(r)+'</div>');
 }
 /* A headline tile opens its run just under the tiles. */
 function tilePeek(id){
@@ -402,6 +402,7 @@ function renderTrends(){
   body.hidden=!has; wait.hidden=has;
   if(!has){ wait.innerHTML=S.dead?'<p class="empty">The tracker\'s data cannot be reached from this view.</p>':S.trLoaded?'<p class="empty">The baseline of training runs is not on file yet.</p>':'<div class="sk" style="margin-top:22px;height:250px"></div><div class="sk"></div>'; return; }
   Array.prototype.forEach.call(document.querySelectorAll("[data-trev]"),function(b){ b.setAttribute("aria-pressed",String((b.getAttribute("data-trev")==="real")===S.trReal)); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-trx]"),function(b){ b.setAttribute("aria-pressed",String(b.getAttribute("data-trx")===(S.trExt||""))); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-trr]"),function(b){ b.setAttribute("aria-pressed",String(b.getAttribute("data-trr")===S.trRange)); });
   var tk=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-trk");
   $("trKinds").innerHTML=KLAB.slice(0,3).map(function(n,k){ return '<button type="button" class="mkind" data-trk="'+k+'" aria-pressed="'+(TR.kind===k)+'"><i class="kd k'+k+'"></i>'+n+'</button>'; }).join("");
@@ -429,13 +430,13 @@ function renderTrends(){
       return; }
     var f=e.target.closest("[data-trfopen],[data-trfdone],[data-trfclear],[data-trpx],#trFilt");
     if(f&&f.id==="trFilt"){ if(e.target===f){ trFClose(); return; } f=null; }
-    if(f){ if(f.hasAttribute("data-trfopen")) trFOpen(); else if(f.hasAttribute("data-trfdone")) trFClose(); else if(f.hasAttribute("data-trfclear")){ S.trReal=false; TR.kind=-1; renderTrends(); } else { if(f.getAttribute("data-trpx")==="ev") S.trReal=false; else TR.kind=-1; renderTrends(); trRefocus("#trPills [data-trpx]","#trF"); } return; }
+    if(f){ if(f.hasAttribute("data-trfopen")) trFOpen(); else if(f.hasAttribute("data-trfdone")) trFClose(); else if(f.hasAttribute("data-trfclear")){ S.trReal=false; S.trExt=""; TR.kind=-1; renderTrends(); } else { if(f.getAttribute("data-trpx")==="ev") S.trReal=false; else if(f.getAttribute("data-trpx")==="x") S.trExt=""; else TR.kind=-1; renderTrends(); trRefocus("#trPills [data-trpx]","#trF"); } return; }
     var t=e.target.closest("[data-trun],[data-trfig],[data-trgo],[data-trkb],[data-trk],[data-trmap],[data-trclose],[data-trtclose]"); if(!t) return;
     if(t.hasAttribute("data-trun")&&t.closest(".board")) boardPeek(t);
     else if(t.hasAttribute("data-trun")) tilePeek(t.getAttribute("data-trun"));
     else if(t.hasAttribute("data-trfig")) figPeek(t.getAttribute("data-trfig"));
     else if(t.hasAttribute("data-trgo")) goPeek(t);
-    else if(t.hasAttribute("data-trkb")){ /* Show in Knowledge opens the runs in the Knowledge base, with the same coordination and evidence chosen */ S.dbTab="runs"; KB.q=""; var kq=$("kbQ"); if(kq) kq.value=""; kClear("runs"); if(TR.kind>=0) KB.k=TR.kind; if(S.trReal) KB.ev="real"; location.hash=t.getAttribute("data-trkb"); }
+    else if(t.hasAttribute("data-trkb")){ /* Show in Knowledge opens the runs in the Knowledge base, with the same coordination and evidence chosen */ S.dbTab="runs"; KB.q=""; var kq=$("kbQ"); if(kq) kq.value=""; kClear("runs"); if(TR.kind>=0) KB.k=TR.kind; if(S.trReal) KB.ev="real"; if(S.trExt) KB.x=S.trExt; location.hash=t.getAttribute("data-trkb"); }
     else if(t.hasAttribute("data-trtclose")){ var ot=document.querySelector('#trTiles .tile[aria-expanded="true"]'); tilePeek(null); if(ot) ot.focus({preventScroll:true}); }
     else if(t.hasAttribute("data-trk")){ var k=+t.getAttribute("data-trk"); TR.kind=TR.kind===k?-1:k; renderTrends(); }
     else if(t.hasAttribute("data-trmap")){ location.hash="map/"+encodeURIComponent(t.getAttribute("data-trmap")); }
@@ -453,9 +454,9 @@ function renderTrends(){
 /* Carousels: a swipe or the arrows move one card; the dots show where you are. */
 /* Charts or Records. dir: 0 no animation, 1 the new view comes in from the right, -1 from the left. */
 /* The filters that Charts and Records share, behind one Filter button with a count; what is active shows as removable pills beside it. */
-function trFChrome(){ var n=(S.trReal?1:0)+(TR.kind>=0?1:0), b=$("trF"), p=$("trPills"); if(!b||!p) return;
+function trFChrome(){ var n=(S.trReal?1:0)+(S.trExt?1:0)+(TR.kind>=0?1:0), b=$("trF"), p=$("trPills"); if(!b||!p) return;
   $("trFn").textContent=n||""; b.classList.toggle("on",n>0); var tc=document.querySelector("#trFilt [data-trfclear]"); if(tc) tc.disabled=!n;
-  var h=(S.trReal?'<button type="button" class="kpill" data-trpx="ev" aria-label="Remove Demonstrated only">Demonstrated only'+XICON+'</button>':'')+(TR.kind>=0?'<button type="button" class="kpill" data-trpx="k" aria-label="Remove '+KLAB[TR.kind]+'">'+KLAB[TR.kind]+XICON+'</button>':'')+(n>1?'<button type="button" class="link" data-trfclear>Clear all</button>':'');
+  var h=(S.trReal?'<button type="button" class="kpill" data-trpx="ev" aria-label="Remove Demonstrated only">Demonstrated only'+XICON+'</button>':'')+(S.trExt?'<button type="button" class="kpill" data-trpx="x" aria-label="Remove '+(S.trExt==="full"?"Full training runs only":"Test runs only")+'">'+(S.trExt==="full"?"Full training runs only":"Test runs only")+XICON+'</button>':'')+(TR.kind>=0?'<button type="button" class="kpill" data-trpx="k" aria-label="Remove '+KLAB[TR.kind]+'">'+KLAB[TR.kind]+XICON+'</button>':'')+(n>1?'<button type="button" class="link" data-trfclear>Clear all</button>':'');
   p.innerHTML=h; p.hidden=!n; }
 function trFOpen(){ var m=$("trFilt"); m.hidden=false; requestAnimationFrame(function(){ m.classList.add("on"); }); var d=m.querySelector(".mfg button:not([disabled]),.mfg input,.mfg select")||m.querySelector(".mfdone"); if(d) d.focus({preventScroll:true}); /* focus starts on the first choice */ }
 function trFClose(){ var m=$("trFilt"); if(m.hidden) return; m.classList.remove("on"); setTimeout(function(){ if(!m.classList.contains("on")) m.hidden=true; },220); var b=$("trF"); if(b) b.focus({preventScroll:true}); }

@@ -135,6 +135,7 @@ html.mdragging,html.mdragging *{cursor:grabbing!important;-webkit-user-select:no
 .mkinds{display:flex;flex-wrap:wrap;gap:6px}
 .mev{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
 .mev button{min-height:36px}
+.mev.mext{grid-template-columns:repeat(3,minmax(0,1fr))} /* Training: All runs, Full training, Test runs */
 .mkinds::-webkit-scrollbar{display:none}
 .mkind{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:600;color:var(--ink2);white-space:nowrap;transition:background .16s var(--ease)}
 .mkind .n{font-weight:500;color:var(--ink3)}

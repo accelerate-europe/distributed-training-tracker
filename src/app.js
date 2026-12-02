@@ -10,7 +10,7 @@ var REGIONS = ["Europe","North America","Asia","Global"];
 var KIND = {Run:"Runs",Actor:"Actors",Programme:"Programmes"};
 
 /* The record lives in the artifact's private database. The page keeps a copy on the device so it opens at once. */
-var S = {view:"map",dbTab:"runs",rules:[],concepts:[],companies:[],sites:[],filter:null,runs:[],figs:[],trLoaded:false,trReal:false,trRange:"all",trSel:{size:null,eff:null},trQ:"",trKind:"",fgMetric:"",fgBasis:"",sel:null,dbTopic:"",dbRegion:"",dbQ:"",items:[],steps:[],reports:[],questions:[],sources:[],scan:null,fmt:"report",draft:null,polished:false,dirty:false,busy:false,loaded:false,dead:false,nulled:false,slow:false};
+var S = {view:"map",dbTab:"runs",rules:[],concepts:[],companies:[],sites:[],filter:null,runs:[],figs:[],trLoaded:false,trReal:false,trExt:"",trRange:"all",trSel:{size:null,eff:null},trQ:"",trKind:"",fgMetric:"",fgBasis:"",sel:null,dbTopic:"",dbRegion:"",dbQ:"",items:[],steps:[],reports:[],questions:[],sources:[],scan:null,fmt:"report",draft:null,polished:false,dirty:false,busy:false,loaded:false,dead:false,nulled:false,slow:false};
 var BY = {}, db = null, pending = {}, pendingSteps = {}, chains = {}, unsubs = [], loadT = 0, detailSig = "", itemsSig = "";
 
 var $=function(id){return document.getElementById(id);};
@@ -247,7 +247,7 @@ var BASIS=["deployment","measured","product claim","forecast","estimate"];
 function num(v){ return typeof v==="number"&&isFinite(v)&&v>0?v:null; }
 function cleanSources(a){ return (Array.isArray(a)?a:[]).filter(function(s){return s&&str(s.n)&&/^https?:\/\//.test(str(s.u));}).map(function(s){return {n:s.n,u:s.u,g:GRADE.test(s.g)?s.g:"Secondary"};}); }
 /* Where each figure was read: the field, the sentence it was read from and the page, kept with the run. */
-var QLAB={params_b:"Parameters",tokens_b:"Tokens",gpus:"Accelerators",chips:"Chips",sites:"Sites",nodes:"Nodes",owners:"Owners",distance_km:"Distance",link_gbps:"Link",latency_ms:"Latency",efficiency_pct:"Efficiency",duration_days:"Duration",date:"Date",org:"Organisation",evidence:"Evidence",method:"Technical method",efficiencyNote:"Efficiency",linkNote:"Link",distanceNote:"Distance",latencyNote:"Latency",name:"Name",datePrecision:"Date"};
+var QLAB={extent:"Training",params_b:"Parameters",tokens_b:"Tokens",gpus:"Accelerators",chips:"Chips",sites:"Sites",nodes:"Nodes",owners:"Owners",distance_km:"Distance",link_gbps:"Link",latency_ms:"Latency",efficiency_pct:"Efficiency",duration_days:"Duration",date:"Date",org:"Organisation",evidence:"Evidence",method:"Technical method",efficiencyNote:"Efficiency",linkNote:"Link",distanceNote:"Distance",latencyNote:"Latency",name:"Name",datePrecision:"Date"};
 /* A quote may support several fields ("gpus/chips", "params_b, tokens_b") or carry a working remark ("note (workers)"): the label names the fields in words and drops the rest. */
 var QLAB2={note:"Note",region:"Region",plain:"Summary",placed:"Sites"};
 function qLabel(f){ var out=[]; String(f).split(/[\/,]/).forEach(function(p){ var k=p.trim().replace(/\s*\(.*\)\s*$/,"").split(/\s+/)[0], l=QLAB[k]||QLAB2[k]; if(l&&out.indexOf(l)<0) out.push(l); }); return out; }
@@ -273,7 +273,7 @@ function quotesHtml(r,open){ var q=r.quotes||[]; if(!q.length) return "";
 document.addEventListener("toggle",function(e){ var d=e.target; if(d&&d.classList&&d.classList.contains("rqd")&&!d.closest("#v-inbox")) QOPEN=d.open; },true);
 function normRun(d){
   if(!d||!str(d.id)||!str(d.name)||d.scope==="out"||(d.scope==="pending"&&!normRun.all)) return null;
-  return {id:d.id,pend:d.scope==="pending",quotes:normQuotes(d.quotes),name:str(d.name).replace(/(\d) (km|Gbps|Mbps|ms|MW|GW|B|T)\b/g,"$1\u00a0$2"),added:str(d.added),org:str(d.org),date:/^\d{4}-\d{2}-\d{2}$/.test(str(d.date))?d.date:"",prec:str(d.datePrecision),k:KINDS.indexOf(d.kind),region:str(d.region),params:num(d.params_b),tokens:num(d.tokens_b),gpus:num(d.gpus),chips:str(d.chips),mixed:d.mixedChips===true,sites:num(d.sites),nodes:num(d.nodes),owners:num(d.owners),dist:num(d.distance_km),distNote:str(d.distanceNote),link:num(d.link_gbps),linkNote:str(d.linkNote),eff:num(d.efficiency_pct),effFloor:d.efficiencyFloor===true,effNote:str(d.efficiencyNote),days:num(d.duration_days),method:str(d.method),plain:str(d.plain),self:d.selfReported===true,ev:EVID[d.evidence]?d.evidence:"not stated",note:str(d.note),dev:str(d.dev),sources:cleanSources(d.sources),software:str(d.software),mesh:/^(pair|star|ring|mesh|none)$/.test(d.mesh)?d.mesh:"",lat:num(d.latency_ms),latNote:str(d.latencyNote),placed:(Array.isArray(d.placed)?d.placed:[]).filter(function(p){return p&&str(p.site);}).map(function(p){return {site:p.site,at:str(p.at)};})};
+  return {id:d.id,pend:d.scope==="pending",quotes:normQuotes(d.quotes),name:str(d.name).replace(/(\d) (km|Gbps|Mbps|ms|MW|GW|B|T)\b/g,"$1\u00a0$2"),added:str(d.added),org:str(d.org),date:/^\d{4}-\d{2}-\d{2}$/.test(str(d.date))?d.date:"",prec:str(d.datePrecision),k:KINDS.indexOf(d.kind),region:str(d.region),params:num(d.params_b),tokens:num(d.tokens_b),gpus:num(d.gpus),chips:str(d.chips),mixed:d.mixedChips===true,sites:num(d.sites),nodes:num(d.nodes),owners:num(d.owners),dist:num(d.distance_km),distNote:str(d.distanceNote),link:num(d.link_gbps),linkNote:str(d.linkNote),eff:num(d.efficiency_pct),effFloor:d.efficiencyFloor===true,effNote:str(d.efficiencyNote),days:num(d.duration_days),method:str(d.method),plain:str(d.plain),self:d.selfReported===true,ev:EVID[d.evidence]?d.evidence:"not stated",note:str(d.note),dev:str(d.dev),sources:cleanSources(d.sources),software:str(d.software),mesh:/^(pair|star|ring|mesh|none)$/.test(d.mesh)?d.mesh:"",x:/^(full|test)$/.test(d.extent)?d.extent:"",xn:str(d.extentNote),lat:num(d.latency_ms),latNote:str(d.latencyNote),placed:(Array.isArray(d.placed)?d.placed:[]).filter(function(p){return p&&str(p.site);}).map(function(p){return {site:p.site,at:str(p.at)};})};
 }
 /* Frontier models from Epoch AI's database, for comparison in Trends only: sizes the developers state. */
 function normFront(d){ if(!d||!str(d.id)||!str(d.name)||num(d.params_b)===null||!/^\d{4}-\d{2}-\d{2}$/.test(str(d.date))) return null; return {id:d.id,name:d.name,org:str(d.org),date:d.date,prec:"day",params:d.params_b,sources:cleanSources(d.sources)}; }
@@ -386,9 +386,13 @@ function fmtTokens(b){ return b>=1000?sig4(b/1000)+" trillion":b>=1?sig4(b)+" bi
 function fmtLink(g){ return g>=1000?sig4(g/1000)+" Tbps":g>=1?sig4(g)+" Gbps":sig4(g*1000)+" Mbps"; }
 function fmtDate(x){ if(!x.date) return "Undated"; var p=x.date.split("-"); return x.prec==="year"?p[0]:x.prec==="month"?MONTHS[+p[1]-1]+" "+p[0]:(+p[2])+" "+MONTHS[+p[1]-1]+" "+p[0]; }
 function kdot(k){ return '<i class="kd" style="--c:var(--k'+(k<0?3:k)+')"></i>'; }
-function trRuns(){ return S.trReal?S.runs.filter(function(r){return r.ev==="real";}):S.runs; }
+function trRuns(){ return S.runs.filter(function(r){return (!S.trReal||r.ev==="real")&&extOk(r);}); }
+/* Training, 2 December 2026: a full training run trained a model to the end its source states; a test run ran briefly across the sites to measure speed or stability. */
+var XLAB={full:"Full training run",test:"Test run"};
+function extOk(r){ return !S.trExt||r.x===S.trExt; }
+function xChip(r){ return r.x?'<span class="chip xchip">'+XLAB[r.x]+'</span>':""; }
 function runChips(r){
-  return '<span class="meta">'+(r.k>=0?'<span class="mtag">'+kdot(r.k)+KLAB[r.k]+'</span>':"")+'<span class="chip '+(r.ev==="real"?"primary":"ind")+'">'+evLabel(r)+'</span>'+(r.self?'<span class="chip">Self-reported</span>':"")+(r.mixed?'<span class="chip">Mixed chips</span>':"")+'</span>';
+  return '<span class="meta">'+(r.k>=0?'<span class="mtag">'+kdot(r.k)+KLAB[r.k]+'</span>':"")+'<span class="chip '+(r.ev==="real"?"primary":"ind")+'">'+evLabel(r)+'</span>'+xChip(r)+(r.self?'<span class="chip">Self-reported</span>':"")+(r.mixed?'<span class="chip">Mixed chips</span>':"")+'</span>';
 }
 function runFacts(r){
   var f=[];
@@ -402,6 +406,7 @@ function runFacts(r){
   if(r.link||r.linkNote) f.push(["Link",(r.link?fmtLink(r.link):"")+(r.link&&r.linkNote?". ":"")+r.linkNote]);
   if(r.eff||r.effNote) f.push(["Efficiency",(r.eff?effVal(r):"")+(r.eff&&r.effNote?". ":"")+r.effNote]);
   if(powerW(r)) f.push(["Power",esc(fmtPower(powerW(r))+" for the accelerators ")+estLink("power"),1]);
+  if(r.x) f.push(["Training",XLAB[r.x]+(r.xn?": "+r.xn:"")]);
   if(r.days) f.push(["Duration",plural(r.days,"day")]);
   if(r.method) f.push(["Technical method",gloss(r.method.charAt(0).toUpperCase()+r.method.slice(1)),1]);
   return f.length?'<dl class="facts">'+f.map(function(x){return '<dt>'+termLabel(x[0])+'</dt><dd>'+(x[2]?x[1]:esc(x[1]))+'</dd>';}).join("")+'</dl>':"";
@@ -731,10 +736,11 @@ function route(){
 
 /*MAP*/
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-dbs],[data-trev],[data-trr],[data-run],[data-rundb],[data-fgclear],[data-id],[data-act],[data-fmt],[data-arch],[data-back],[data-write],[data-tick],#backBtn,#retryBtn,#polishBtn,#copyBtn,#copyMdBtn,#saveBtn");
+  var t=e.target.closest("[data-dbs],[data-trev],[data-trx],[data-trr],[data-run],[data-rundb],[data-fgclear],[data-id],[data-act],[data-fmt],[data-arch],[data-back],[data-write],[data-tick],#backBtn,#retryBtn,#polishBtn,#copyBtn,#copyMdBtn,#saveBtn");
   if(!t) return;
   if(t.hasAttribute("data-dbs")){ S.dbTab=t.getAttribute("data-dbs"); renderDatabase(); try{ history.replaceState(null,"","#knowledge/"+KHASH[S.dbTab]); }catch(e2){} }
   else if(t.hasAttribute("data-trev")){ S.trReal=t.getAttribute("data-trev")==="real"; renderTrends(); }
+  else if(t.hasAttribute("data-trx")){ S.trExt=t.getAttribute("data-trx"); renderTrends(); }
   else if(t.hasAttribute("data-trr")){ S.trRange=t.getAttribute("data-trr"); renderTrends(); }
   else if(t.hasAttribute("data-run")) openRun(t.getAttribute("data-run"));
   else if(t.hasAttribute("data-rundb")) openEntry(t.getAttribute("data-rundb"));

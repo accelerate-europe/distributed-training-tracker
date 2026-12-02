@@ -48,7 +48,7 @@ var AREARX={europe:/europe|\bEU\b|united kingdom|\bUK\b|germany|france|netherlan
 function runArea(r,a){ var b=MREG[a]; if(!b) return true; var pl=r.placed||[];
   if(pl.length) return pl.some(function(p){ var s=SBY[p.site]; return s&&s.lon>=b[0]&&s.lon<=b[2]&&s.lat>=b[1]&&s.lat<=b[3]; });
   return !!(AREARX[a]&&AREARX[a].test(r.region||"")); }
-function evOk(r){ return !S.trReal||demo(r); }
+function evOk(r){ return (!S.trReal||demo(r))&&extOk(r); }
 function shown(r){ return inYears(r)&&inArea(r)&&evOk(r)&&(MP.kind<0||r.k===MP.kind)&&(!MP.q||mMatch(runHay(r),mWords())); }
 function runHay(r){ return [String(r.name).replace(/\u00a0/g," "),r.org,r.plain,r.method,r.chips,r.note,r.region,r.software,(r.placed||[]).map(function(p){return SBY[p.site]?SBY[p.site].name:"";}).join(" ")].join(" ").toLowerCase(); }
 function placedShown(){ return placedAll().filter(shown); }
@@ -131,7 +131,7 @@ function kSpan(r,km){ var s=SBY[siteIds(r)[0]]; if(!s) return MP.kWorld*140; var
    the Map tab, the Runs layer, nothing open, no search and no filters, the whole world. */
 function goHome(){
   MP.cmp=null; MP.run=null; MP.focus="link"; MP.drawn=""; MP.q=""; MP.coQ=""; MP.more=false; MP.onlyMap=false;
-  MP.coT=""; MP.kind=-1; S.trReal=false; MP.regS="all"; MP.regT="all"; stopPlay(); MP.y0=null; MP.y1=null; MP.ctry=""; MP.area=""; MP.reg="world";
+  MP.coT=""; MP.kind=-1; S.trReal=false; S.trExt=""; MP.regS="all"; MP.regT="all"; stopPlay(); MP.y0=null; MP.y1=null; MP.ctry=""; MP.area=""; MP.reg="world";
   if(MP.layer!=="runs") setLayer("runs"); MP.jur=""; MP.coSel=""; MP.coCl=null; MP.coAll=""; chooser(null);
   var q=$("mQ"); if(q) q.value="";
   if(S.view!=="map"){ location.hash="map"; setTimeout(function(){ if(MP.built) worldView(); },80); return; }
@@ -537,7 +537,7 @@ function cmpHtml(a,b){
   var cell=function(r,v,self){ return v?'<b class="n">'+esc(v)+(self&&r.self?'<small>Self-reported</small>':"")+'</b>':'<b class="na">Not given</b>'; };
   var rows=[["Parameters",function(r){return r.params?fmtParams(r.params):"";}],["Tokens",function(r){return r.tokens?fmtTokens(r.tokens):"";}],["Accelerators",function(r){return r.gpus?fmtN(r.gpus):"";}],["Chips",function(r){return r.chips;}],["Sites",function(r){return r.sites?fmtN(r.sites):"";}],["Nodes",function(r){return r.nodes?fmtN(r.nodes):"";}],["Owners",function(r){return r.owners?fmtN(r.owners):"";}],
     ["Distance",function(r){return r.dist?fmtN(Math.round(r.dist))+" km":"";},1],["Bandwidth",function(r){return r.link?fmtLink(r.link):"";},1],["Latency",function(r){return r.lat?fmtN(r.lat)+" ms":"";},1],["Efficiency",function(r){return r.eff?effVal(r):"";},1],["Power, est.",function(r){return powerW(r)?fmtPower(powerW(r)):"";}],
-    ["Coordination",function(r){return r.k>=0?KLAB[r.k]:"";}],["Evidence",function(r){return demo(r)?"Demonstrated":"Indicative";}],["Date",function(r){return r.date?fmtDate(r):"";}]];
+    ["Coordination",function(r){return r.k>=0?KLAB[r.k]:"";}],["Evidence",function(r){return demo(r)?"Demonstrated":"Indicative";}],["Training",function(r){return r.x?XLAB[r.x]:"";}],["Date",function(r){return r.date?fmtDate(r):"";}]];
   var h='<div class="mcmp" role="table" aria-label="Comparison"><div class="mcmpr mcmph" role="row"><span></span><button type="button" class="mcmpn" data-mswap aria-label="Open '+esc(a.name)+'"><i class="kd '+kc(a)+'"></i>'+esc(a.name)+'</button><span class="mcmpn cur"><i class="kd '+kc(b)+'"></i>'+esc(b.name)+'</span></div>';
   rows.forEach(function(x){ var va=x[1](a), vb=x[1](b); if(!va&&!vb) return; h+='<div class="mcmpr" role="row"><span role="rowheader">'+termLabel(x[0])+'</span>'+cell(a,va,x[2])+cell(b,vb,x[2])+'</div>'; });
   return h+'</div>';
@@ -548,7 +548,7 @@ function detailHtml(r){
   var list=recRuns(), i=list.map(function(x){return x.id;}).indexOf(r.id); /* Previous and Next follow the list the reader sees, runs off the map included */
   var h='<div class="mnav"><button type="button" class="mback" data-mdesel>'+BACK+'Runs</button>'+(i>=0&&list.length>1?'<span class="n">'+(i+1)+' of '+list.length+'</span><button type="button" class="mstep" data-mstep="-1" aria-label="Previous run">'+BACK+'</button><button type="button" class="mstep" data-mstep="1" aria-label="Next run">'+NEXT+'</button>':"")+(S.runs.length>1?'<button type="button" class="mstep mcmpb" data-mcmp aria-pressed="'+(MP.cmp===r.id)+'" aria-label="'+(MP.cmp===r.id?"Stop comparing":"Compare with another run")+'">'+CMPI+'<span>'+(MP.cmp===r.id?"Comparing":"Compare")+'</span></button>':"")+'<button type="button" class="mstep mcite" data-cite="'+esc(r.id)+'" aria-haspopup="dialog" aria-label="Cite this run">'+QUOTE+'</button>'+(document.documentElement.classList.contains("public")?'<button type="button" class="mstep mshare" data-mshare aria-label="Share this run">'+SHARE+'</button>':"")+'</div>'+cmpBar();
   h+='<div class="mhead"><span class="mk"><i class="kd '+kc(r)+'"></i>'+(r.k>=0?KLAB[r.k]:"")+'</span><h2 class="mt">'+esc(r.name)+'</h2><p class="mo">'+esc(r.org)+(r.org?" · ":"")+fmtDate(r)+'</p>';
-  h+='<span class="meta"><span class="chip '+(r.ev==="real"?"primary":"ind")+'">'+evLabel(r)+'</span>'+(r.self?'<span class="chip">Self-reported</span>':"")+(r.mixed?'<span class="chip">Mixed chips</span>':"")+'</span>'+(r.plain&&!cmpRun()?'<p class="mplain">'+gloss(r.plain)+'</p>':"")+(cmpRun()?"":keyFigs(r))+'</div>'+(cmpRun()?cmpHtml(cmpRun(),r):"");
+  h+='<span class="meta"><span class="chip '+(r.ev==="real"?"primary":"ind")+'">'+evLabel(r)+'</span>'+xChip(r)+(r.self?'<span class="chip">Self-reported</span>':"")+(r.mixed?'<span class="chip">Mixed chips</span>':"")+'</span>'+(r.plain&&!cmpRun()?'<p class="mplain">'+gloss(r.plain)+'</p>':"")+(cmpRun()?"":keyFigs(r))+'</div>'+(cmpRun()?cmpHtml(cmpRun(),r):"");
   if(placed){
     var sb=function(id){ var s=SBY[id], p=r.placed.filter(function(x){return x.site===id;})[0]; var cc=p&&chipCount(p.at); return '<button type="button" class="msb'+(cc?' hasc':'')+'" data-mfocus="'+esc(id)+'" aria-pressed="'+(focus===id)+'"><b>'+esc(s.name)+'</b>'+(cc?chipViz(cc):'<span>'+(p&&p.at?esc(p.at):s.prec==="region"?"Placed by region":esc(s.where))+'</span>')+'</button>'; };
     var np=pairs(r).length, lk=np?'<button type="button" class="mlk '+kc(r)+'" data-mfocus="link" aria-pressed="'+(focus==="link")+'"><b class="n">'+(r.dist?fmtN(Math.round(r.dist))+" km":r.link?fmtLink(r.link):plural(np,"link"))+'</b><i></i><span>'+(np>1?plural(np,"link"):"Link")+'</span></button>':"";
@@ -565,7 +565,7 @@ function detailHtml(r){
     h+='<dl class="facts"><dt>At this site</dt><dd'+(p&&p.at?"":' class="quiet"')+'>'+(p&&p.at?esc(p.at):"Not given")+'</dd>'+(s.coordNote?'<dt>On the map</dt><dd>'+esc(s.coordNote)+'</dd>':"")+'</dl>';
     if(others.length) h+='<p class="mlab">Other runs here</p><div class="mothers">'+others.map(function(o){ return '<button type="button" data-mpick="'+esc(o.id)+'" data-mf="'+esc(focus)+'"><i class="kd '+kc(o)+'"></i><span><b>'+esc(o.name)+'</b><small>'+esc(o.org)+'</small></span></button>'; }).join("")+'</div>';
   }
-  h+='<p class="mlab">How it ran</p><dl class="facts mhow"><dt>Coordination</dt><dd>'+(r.k>=0?(coordConcept(r.k)?termLabel(COORD[r.k],coordConcept(r.k)).replace('class="gl"','class="gl mcon"'):COORD[r.k]):'<span class="quiet">Not given</span>')+(r.owners||r.nodes||r.sites?'<small class="n">'+[r.sites?factTerm(r.sites,"site","sites","site"):"",r.nodes?factTerm(r.nodes,"node","nodes","node"):"",r.owners?factTerm(r.owners,"owner","owners","owner"):""].filter(Boolean).join(" · ")+'</small>':"")+'</dd>'+(runCos(r).length?'<dt>Companies</dt><dd class="mcos">'+runCos(r).map(function(c){ return '<button type="button" class="kchip" data-mcogo="'+esc(c.id)+'"><i class="cosq t-'+c.type+'"></i>'+esc(c.name)+'</button>'; }).join("")+'</dd>':"")+'<dt>Technical method</dt><dd>'+(r.method?gloss(r.method.charAt(0).toUpperCase()+r.method.slice(1)):'<span class="quiet">Not given</span>')+'</dd><dt>Software</dt><dd>'+(r.software?esc(r.software):'<span class="quiet">Not given</span>')+'</dd></dl>';
+  h+='<p class="mlab">How it ran</p><dl class="facts mhow"><dt>Coordination</dt><dd>'+(r.k>=0?(coordConcept(r.k)?termLabel(COORD[r.k],coordConcept(r.k)).replace('class="gl"','class="gl mcon"'):COORD[r.k]):'<span class="quiet">Not given</span>')+(r.owners||r.nodes||r.sites?'<small class="n">'+[r.sites?factTerm(r.sites,"site","sites","site"):"",r.nodes?factTerm(r.nodes,"node","nodes","node"):"",r.owners?factTerm(r.owners,"owner","owners","owner"):""].filter(Boolean).join(" · ")+'</small>':"")+'</dd>'+(r.x?'<dt>Training</dt><dd>'+XLAB[r.x]+(r.xn?'<small>'+esc(r.xn)+'</small>':"")+'</dd>':"")+(runCos(r).length?'<dt>Companies</dt><dd class="mcos">'+runCos(r).map(function(c){ return '<button type="button" class="kchip" data-mcogo="'+esc(c.id)+'"><i class="cosq t-'+c.type+'"></i>'+esc(c.name)+'</button>'; }).join("")+'</dd>':"")+'<dt>Technical method</dt><dd>'+(r.method?gloss(r.method.charAt(0).toUpperCase()+r.method.slice(1)):'<span class="quiet">Not given</span>')+'</dd><dt>Software</dt><dd>'+(r.software?esc(r.software):'<span class="quiet">Not given</span>')+'</dd></dl>';
   h+=(r.note?'<p class="mnote">'+gloss(r.note)+'</p>':"")+quotesHtml(r)+sourcesHtml(r);
   var d=BY[r.dev];
   h+='<details class="ent mfull"><summary><span class="ent-s"><span class="t">Full record</span>'+CHEV+'</span></summary><div class="ent-body">'+runFacts(r)+(d&&d.status==="approved"&&!wfItem(d)?'<button type="button" class="btn quiet" data-rundb="'+esc(d.id)+'">Open the news entry</button>':"")+'</div></details>';
@@ -665,7 +665,7 @@ var AREAS={europe:"Europe",americas:"Americas",asia:"Asia-Pacific"};
 function activeFilters(){ var f=[];
   if(MP.layer==="reg"){ if(MP.regS!=="all") f.push(["regs",MP.regS==="force"?"In force or under way":"Proposed or planned"]); if(MP.regT!=="all") f.push(["regt",MP.regT==="explicit"?"Addresses pooling":"Limits compute"]); }
   else if(MP.layer==="co"){ if(MP.coT) f.push(["cot",COT[MP.coT]]); }
-  else{ if(MP.kind>=0) f.push(["kind",KLAB[MP.kind]]); if(ranged()) f.push(["years",MP.y0===MP.y1?String(MP.y0):MP.y0+" to "+MP.y1]); if(S.trReal) f.push(["ev","Demonstrated only"]); }
+  else{ if(MP.kind>=0) f.push(["kind",KLAB[MP.kind]]); if(ranged()) f.push(["years",MP.y0===MP.y1?String(MP.y0):MP.y0+" to "+MP.y1]); if(S.trReal) f.push(["ev","Demonstrated only"]); if(S.trExt) f.push(["ext",S.trExt==="full"?"Full training runs only":"Test runs only"]); }
   if(MP.ctry) f.push(["ctry",MP.ctry]); else if(MP.area) f.push(["area",AREAS[MP.area]||MP.area]);
   return f; }
 function filtersHtml(){
@@ -677,6 +677,7 @@ function filtersHtml(){
   else if(MP.layer==="runs"){
     h+='<div class="mfg"><p class="mfl">Coordination</p><div class="mkinds">'+KLAB.slice(0,3).map(function(n,k){ var c=placedAll().filter(function(r){return r.k===k&&inYears(r)&&inArea(r)&&evOk(r);}).length; return '<button type="button" class="mkind" data-mkind="'+k+'" aria-pressed="'+(MP.kind===k)+'"><i class="kd k'+k+'"></i>'+n+' <span class="n">'+c+'</span></button>'; }).join("")+'</div></div>';
     h+='<div class="mfg"><p class="mfl">Evidence</p><div class="segc mev" role="group" aria-label="Evidence"><button type="button" data-mev="all" aria-pressed="'+!S.trReal+'">All runs</button><button type="button" data-mev="demo" aria-pressed="'+S.trReal+'">Demonstrated only</button></div><p class="mfleg"><span><i class="ln"></i>Demonstrated</span><span><i class="ln d"></i>Indicative</span></p></div>';
+    h+='<div class="mfg"><p class="mfl">Training</p><div class="segc mev mext" role="group" aria-label="Training"><button type="button" data-mext="" aria-pressed="'+!S.trExt+'">All runs</button><button type="button" data-mext="full" aria-pressed="'+(S.trExt==="full")+'">Full training</button><button type="button" data-mext="test" aria-pressed="'+(S.trExt==="test")+'">Test runs</button></div></div>';
   }
   var cur=MP.area||(MP.reg==="world"?"world":"");
   h+='<div class="mfg"><p class="mfl">Region</p><div class="mkinds">'+[["world","World"],["europe","Europe"],["americas","Americas"],["asia","Asia-Pacific"]].map(function(x){ return '<button type="button" class="mkind" data-mreg="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
@@ -718,10 +719,10 @@ document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.
 function openFilters(){ var m=$("mFilt"); MP.fFrom=document.activeElement; MP.fOpen=true; m.hidden=false; $("mFBody")._h=""; mapChrome(); requestAnimationFrame(function(){ if(MP.fOpen) m.classList.add("on"); }); var d=m.querySelector(".mfg button:not([disabled]),.mfg input,.mfg select")||m.querySelector(".mfdone"); if(d) d.focus({preventScroll:true}); /* focus starts on the first choice */ }
 function closeFilters(){ var m=$("mFilt"), was=MP.fOpen; MP.fOpen=false; m.classList.remove("on"); setTimeout(function(){ if(!MP.fOpen) m.hidden=true; },220); var f=MP.fFrom; MP.fFrom=null; if(was&&f&&f.focus&&document.contains(f)) f.focus({preventScroll:true}); }
 function dropFilter(k){
-  if(k==="kind") MP.kind=-1; else if(k==="years"){ stopPlay(); setYears(null,null); } else if(k==="ev") S.trReal=false; else if(k==="regs") MP.regS="all"; else if(k==="regt") MP.regT="all"; else if(k==="cot") MP.coT="";
+  if(k==="kind") MP.kind=-1; else if(k==="years"){ stopPlay(); setYears(null,null); } else if(k==="ev") S.trReal=false; else if(k==="ext") S.trExt=""; else if(k==="regs") MP.regS="all"; else if(k==="regt") MP.regT="all"; else if(k==="cot") MP.coT="";
   else if(k==="ctry"){ setCountry(""); return; } else if(k==="area"){ MP.area=""; MP.reg="world"; regChips(); flyView(false,declutter); }
   var r=mrun(MP.run); if(r&&!shown(r)) deselect(); regPaint(); renderPanel(true); paint(); }
-function clearFilters(){ MP.coT=""; MP.kind=-1; S.trReal=false; MP.regS="all"; MP.regT="all"; stopPlay(); MP.y0=null; MP.y1=null; MP.ctry=""; MP.area=""; MP.reg="world"; regChips(); syncTimeline(); var r=mrun(MP.run); if(r&&!shown(r)) deselect(); regPaint(); renderPanel(true); paint(); flyView(false,declutter); }
+function clearFilters(){ MP.coT=""; MP.kind=-1; S.trReal=false; S.trExt=""; MP.regS="all"; MP.regT="all"; stopPlay(); MP.y0=null; MP.y1=null; MP.ctry=""; MP.area=""; MP.reg="world"; regChips(); syncTimeline(); var r=mrun(MP.run); if(r&&!shown(r)) deselect(); regPaint(); renderPanel(true); paint(); flyView(false,declutter); }
 /* The brief over the list: why distributed training matters, then five figures from the record.
    On a phone the text sits behind one clear button that opens it in a sheet; on wider screens it is shown in place.
    The figures read the whole record, whatever the filters, and the brief hides while a search is typed. */
@@ -869,7 +870,7 @@ function pick(id,focus){
   if(MP.built) requestAnimationFrame(function(){ if(MP.run!==id) return; paint(); if(onMap(r)&&changed) flyView(false,declutter); });
 }
 /* A run that is opened is always drawn: the filters that would hide it are lifted. */
-function revealRun(r){ if(MP.kind>=0&&r.k!==MP.kind) MP.kind=-1; if(!inArea(r)){ MP.area=""; MP.ctry=""; } if(!inYears(r)){ MP.y0=null; MP.y1=null; stopPlay(); } if(!evOk(r)) S.trReal=false; if(MP.q&&!shown(r)) MP.q=""; }
+function revealRun(r){ if(MP.kind>=0&&r.k!==MP.kind) MP.kind=-1; if(!inArea(r)){ MP.area=""; MP.ctry=""; } if(!inYears(r)){ MP.y0=null; MP.y1=null; stopPlay(); } if(!evOk(r)){ S.trReal=false; S.trExt=""; } if(MP.q&&!shown(r)) MP.q=""; }
 function deselect(){
   var was=MP.run, kb=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#mBody");
   MP.run=null; MP.focus="link"; MP.drawn="";
@@ -930,7 +931,7 @@ function play(){
     MP.tapAt=now; setTimeout(function(){ mapTap(x,y); },0); });
   mbox.addEventListener("pointercancel",function(){ tp=null; setHover(""); });
   v.addEventListener("click",function(e){
-    var t=e.target.closest("[data-mfopen],[data-mfclose],[data-mfclear],[data-mpx],[data-mlayer],[data-mjur],[data-mregs],[data-mregt],[data-mev],[data-msite],[data-mfocus],[data-mpick],[data-mreg],[data-mdesel],[data-mstep],[data-mlist],[data-mf2],[data-mkind],[data-mmore],[data-mzoom],[data-mplay],[data-myears],[data-y],[data-mqclear],[data-mctryx],[data-mshare],[data-mcmp],[data-mcmpx],[data-mswap],[data-mco],[data-mcogo],[data-mcocl],[data-mcorun],[data-mcoall],[data-mcot],[data-mcoshelf],#mGrab");
+    var t=e.target.closest("[data-mfopen],[data-mfclose],[data-mfclear],[data-mpx],[data-mlayer],[data-mjur],[data-mregs],[data-mregt],[data-mev],[data-mext],[data-msite],[data-mfocus],[data-mpick],[data-mreg],[data-mdesel],[data-mstep],[data-mlist],[data-mf2],[data-mkind],[data-mmore],[data-mzoom],[data-mplay],[data-myears],[data-y],[data-mqclear],[data-mctryx],[data-mshare],[data-mcmp],[data-mcmpx],[data-mswap],[data-mco],[data-mcogo],[data-mcocl],[data-mcorun],[data-mcoall],[data-mcot],[data-mcoshelf],#mGrab");
     if(!t||(t.hasAttribute("data-msite")&&e.detail)){
       /* A pointer tap on the map: resolved by distance. A keyboard press on a site button falls through to the site. */
       if(e.detail>1&&e.target.closest("#mapbox")){ MP.dblAt=Date.now(); clearTimeout(MP.emptyT); return; } /* the second click of a double click only zooms */
@@ -954,6 +955,7 @@ function play(){
     if(t.hasAttribute("data-mjur")){ pickJur(t.getAttribute("data-mjur")); return; }
     if(t.hasAttribute("data-mregs")){ MP.regS=t.getAttribute("data-mregs"); regPaint(); renderPanel(true); return; }
     if(t.hasAttribute("data-mregt")){ MP.regT=t.getAttribute("data-mregt"); regPaint(); renderPanel(true); return; }
+    if(t.hasAttribute("data-mext")){ S.trExt=t.getAttribute("data-mext"); var r6=mrun(MP.run); if(r6&&!shown(r6)) deselect(); renderPanel(true); paint(); return; }
     if(t.hasAttribute("data-mev")){ S.trReal=t.getAttribute("data-mev")==="demo"; var r4=mrun(MP.run); if(r4&&!shown(r4)) deselect(); renderPanel(true); paint(); return; }
     if(t.hasAttribute("data-msite")) siteTap(t.getAttribute("data-msite"));
     else if(t.hasAttribute("data-mfocus")){ MP.focus=t.getAttribute("data-mfocus"); renderPanel(true); paint(); }

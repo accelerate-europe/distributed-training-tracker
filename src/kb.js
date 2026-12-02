@@ -1,5 +1,5 @@
 /* ---------- Knowledge base: runs, concepts, news and regulation, with one search and one filter sheet ---------- */
-var KB={q:"",k:-1,ev:"all",y:"",area:"",site:"",sort:"new",theme:"",topic:"",region:"",j:"",s:"all"};
+var KB={q:"",k:-1,ev:"all",x:"",y:"",area:"",site:"",sort:"new",theme:"",topic:"",region:"",j:"",s:"all"};
 var KSEC=[["runs","Runs"],["con","Concepts"],["devs","News"],["reg","Regulation"],["met","Methods"]], KHASH={runs:"runs",con:"concepts",devs:"news",reg:"regulation",met:"methods"};
 /* How the tracker's own calculations are made. Every figure marked est. links to its entry here. */
 var METHODS=[
@@ -11,6 +11,7 @@ var METHODS=[
   "The approach has limits. The same report finds that frontier developers prefer a single site where power allows, that public evidence of distributed training at frontier scale remains thin, and that a failed link between sites can halt a run even when every data centre is running."],
   src:[{n:"Epoch AI, Introducing the AI Chip Imports explorer, 27 October 2026",u:"https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer",g:"Secondary"},{n:"Epoch AI, AI Chip Imports data, cumulative compute by country to 2026 Q2 (India and Japan shares calculated from it)",u:"https://epoch.ai/data/ai-chip-imports",g:"Secondary"},{n:"Juijn et al. (2026), Europe 2031, Compute Forecast, and its database of European AI data centres",u:"https://europe2031.ai/compute-forecast",g:"Secondary"},{n:"Andersson Lipcsey and Negele (2026), Pooling Europe\u2019s compute, RAND Europe RR-A5013-1, summary and sections 3.3 and 4.2",u:"https://www.rand.org/t/RRA5013-1",g:"Secondary"},{n:"Proposal for a Cloud and AI Development Act, COM(2026) 502, Council doc. 10104/26, Articles 8 and 9",u:"https://data.consilium.europa.eu/doc/document/ST-10104-2026-INIT/en/pdf",g:"Primary"},{n:"Annexes to COM(2026) 502, Council doc. 10104/26 ADD 1, Annex I",u:"https://data.consilium.europa.eu/doc/document/ST-10104-2026-ADD-1/en/pdf",g:"Primary"},{n:"State Council policy library, \u53d1\u6539\u6570\u636e\u30142023\u30151779\u53f7, 25 December 2023",u:"https://www.gov.cn/zhengce/zhengceku/202401/content_6924596.htm",g:"Primary"}]},
  {id:"find",t:"How runs are found and checked",p:["A training run is recorded only when an original source that was opened and read gives at least one of its size, its hardware or the links between its sites. Each figure is kept with the page it came from and, where the page\u2019s text could be saved, the sentence it was read from, shown under Read in the sources.","Runs are found in five ways: web searches in English, Chinese, Japanese and Korean for training across sites or owners; papers that build on the field\u2019s core methods, such as DiLoCo, SWARM and Hivemind, followed through the work that cites them; the pages, code repositories and dashboards of the decentralised training networks; announcements by telecom operators, cloud providers, supercomputing centres and consortia; and lists compiled by others, among them [Epoch AI\u2019s annotated database of decentralised training papers](https://docs.google.com/spreadsheets/d/1CCiS6vKQjv2MQQVl-DmYRVWv9AklGyoEPF_fDYRT5-s/edit?gid=2104304951#gid=2104304951). A list compiled by others only points to a run: its figures are taken from the run\u2019s own paper or post.","A scan runs every week, and the runs it finds wait for the curator\u2019s approval before they appear. Once a month the record is compared with Epoch AI\u2019s database for runs not yet checked, and once a quarter a sample of runs is reopened against their sources. A figure an organisation gives about its own run is marked self-reported; where sources disagree, the record follows the original and the note says so."]},
+ {id:"training",t:"Full training and test runs",p:["Each run is also marked by how far training went across the sites, as its sources state. A full training run is a model trained to the end its source states: a released or evaluated model, a stated token budget or number of epochs, or a research experiment run to its planned end, however small the model. A test run is a short run across the sites to measure speed, throughput or stability, without finishing a model across them.","A run whose sources do not settle it carries neither label. The quote that decides each label is under Read in the sources, marked Training."]},
  {id:"estimates",t:"Estimated figures",p:["A few figures in the tracker are calculated rather than taken from a source. Each is marked est. and links here.","They are calculated only for runs whose source gives both the number of accelerators and one named chip type with a datasheet on file. Runs on mixed, unnamed or other chips are left out, and where a source states the figure itself, the source\u2019s figure is used."]},
  {id:"h100",t:"H100-equivalents",p:["The number of chips times the chip\u2019s peak dense BF16 or FP16 tensor throughput, divided by the H100\u2019s 989.5 TFLOPS.","Peak figures come from NVIDIA\u2019s product pages. Where a page gives only the figure with sparsity, the dense figure is half of it, as NVIDIA\u2019s footnotes state; where a chip comes in several forms, the SXM form is used. Peak throughput compares the hardware, not what a run achieved."],chips:"tf"},
  {id:"power",t:"Accelerator power",p:["The number of chips times the chip\u2019s maximum board power, its thermal design power on NVIDIA\u2019s product pages, in the SXM form where a part comes in several.","It counts the accelerators only, at full rated power. Servers, networking and cooling are left out, so a site draws more; a run that does not hold its chips at full power draws less."],chips:"w"},
@@ -60,7 +61,7 @@ function kHit(parts,w){ if(!w.length) return true; var hay=parts.join(" ").repla
 function kRuns(noQ){
   var w=noQ?[]:kWords();
   var list=S.runs.filter(function(r){
-    if(KB.k>=0&&r.k!==KB.k) return false; if(KB.ev==="real"&&!demo(r)) return false; if(KB.y&&String(yearOf(r))!==KB.y) return false; if(KB.area&&!runArea(r,KB.area)) return false; if(KB.site&&siteIds(r).indexOf(KB.site)<0) return false;
+    if(KB.k>=0&&r.k!==KB.k) return false; if(KB.ev==="real"&&!demo(r)) return false; if(KB.x&&r.x!==KB.x) return false; if(KB.y&&String(yearOf(r))!==KB.y) return false; if(KB.area&&!runArea(r,KB.area)) return false; if(KB.site&&siteIds(r).indexOf(KB.site)<0) return false;
     return kHit([r.name,r.org,r.plain,r.method,r.chips,r.note,r.software,r.region,KLAB[r.k]||"",(r.placed||[]).map(function(p){ var s=SBY[p.site]; return s?s.name+" "+(s.place||""):""; }).join(" ")],w);
   });
   var byDate=function(a,b){ return a.date<b.date?1:a.date>b.date?-1:a.name<b.name?-1:1; };
@@ -82,13 +83,13 @@ function kMets(noQ){ var w=noQ?[]:kWords(); return METHODS.filter(function(m){ r
 /* The filters in force in a section, as [key, label] pairs; each shows as a removable pill. */
 function kActive(sec){
   var f=[];
-  if(sec==="runs"){ if(KB.k>=0) f.push(["k",KLAB[KB.k]]); if(KB.ev==="real") f.push(["ev","Demonstrated only"]); if(KB.y) f.push(["y",KB.y]); if(KB.area) f.push(["area",AREAS[KB.area]]); if(KB.site&&SBY[KB.site]) f.push(["site","At "+SBY[KB.site].name]); }
+  if(sec==="runs"){ if(KB.k>=0) f.push(["k",KLAB[KB.k]]); if(KB.ev==="real") f.push(["ev","Demonstrated only"]); if(KB.x) f.push(["x",KB.x==="full"?"Full training runs only":"Test runs only"]); if(KB.y) f.push(["y",KB.y]); if(KB.area) f.push(["area",AREAS[KB.area]]); if(KB.site&&SBY[KB.site]) f.push(["site","At "+SBY[KB.site].name]); }
   if(sec==="con"&&KB.theme) f.push(["theme",THEMES.filter(function(x){return x[0]===KB.theme;})[0][1]]);
   if(sec==="devs"){ if(KB.topic) f.push(["topic",KB.topic]); if(KB.region) f.push(["region",KB.region]); }
   if(sec==="reg"){ if(KB.j) f.push(["j",JGROUPS.filter(function(x){return x[0]===KB.j;})[0][1]]); if(KB.s!=="all") f.push(["s",KSTAT.filter(function(x){return x[0]===KB.s;})[0][1]]); }
   return f;
 }
-function kDrop(k){ var D={k:-1,ev:"all",y:"",area:"",site:"",sort:"new",theme:"",topic:"",region:"",j:"",s:"all"}; if(k in D) KB[k]=D[k]; }
+function kDrop(k){ var D={k:-1,ev:"all",x:"",y:"",area:"",site:"",sort:"new",theme:"",topic:"",region:"",j:"",s:"all"}; if(k in D) KB[k]=D[k]; }
 function kClear(sec){ kActive(sec).forEach(function(x){ kDrop(x[0]); }); }
 
 function chip(attr,val,label,on,n,dot){ return '<button type="button" class="mkind" '+attr+'="'+esc(val)+'" aria-pressed="'+on+'">'+(dot||"")+esc(label)+(n!==undefined?' <span class="n">'+n+'</span>':"")+'</button>'; }
@@ -99,6 +100,7 @@ function kFiltersHtml(sec){
   if(sec==="runs"){
     h+=grpF("Coordination",'<div class="mkinds">'+KLAB.slice(0,3).map(function(n,k){ return chip("data-kbk",k,n,KB.k===k,S.runs.filter(function(r){return r.k===k;}).length,'<i class="kd k'+k+'"></i>'); }).join("")+'</div>');
     h+=grpF("Evidence",segOf("data-kbev",[["all","All runs"],["real","Demonstrated only"]],KB.ev));
+    h+=grpF("Training",segOf("data-kbx",[["","All runs"],["full","Full training"],["test","Test runs"]],KB.x));
     var ys={}; S.runs.forEach(function(r){ var y=yearOf(r); if(y) ys[y]=(ys[y]||0)+1; });
     h+=grpF("Year",'<div class="mkinds">'+Object.keys(ys).sort().reverse().map(function(y){ return chip("data-kby",y,y,KB.y===y,ys[y]); }).join("")+'</div>');
     h+=grpF("Region",'<div class="mkinds">'+Object.keys(AREAS).map(function(a){ return chip("data-kba",a,AREAS[a],KB.area===a,S.runs.filter(function(r){return runArea(r,a);}).length); }).join("")+'</div>');
@@ -235,7 +237,7 @@ function openConcept(id){ kReveal("con",'[data-concept="'+String(id).replace(/"/
 function openRule(id){ kReveal("reg",'[data-rule="'+String(id).replace(/"/g,"")+'"]'); }
 
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-kbfopen],[data-kbdone],[data-kbclear],[data-kbpx],[data-kbk],[data-kbev],[data-kby],[data-kba],[data-kbsort],[data-kbth],[data-kbt],[data-kbr],[data-kbj],[data-kbs],[data-kbcon],[data-kbrule],[data-kbconruns],[data-kbsite],[data-kbcmp],[data-kbco],#kbX,#kbFilt");
+  var t=e.target.closest("[data-kbfopen],[data-kbdone],[data-kbclear],[data-kbpx],[data-kbk],[data-kbev],[data-kbx],[data-kby],[data-kba],[data-kbsort],[data-kbth],[data-kbt],[data-kbr],[data-kbj],[data-kbs],[data-kbcon],[data-kbrule],[data-kbconruns],[data-kbsite],[data-kbcmp],[data-kbco],#kbX,#kbFilt");
   if(!t) return;
   if(t.id==="kbFilt"){ if(e.target===t) kCloseFilters(); return; }
   var sec=S.dbTab, tog=function(k,v){ KB[k]=KB[k]===v?(k==="k"?-1:""):v; };
@@ -252,6 +254,7 @@ document.addEventListener("click",function(e){
   else if(t.hasAttribute("data-kbpx")) kDrop(t.getAttribute("data-kbpx"));
   else if(t.hasAttribute("data-kbk")) tog("k",+t.getAttribute("data-kbk"));
   else if(t.hasAttribute("data-kbev")) KB.ev=t.getAttribute("data-kbev");
+  else if(t.hasAttribute("data-kbx")) KB.x=t.getAttribute("data-kbx");
   else if(t.hasAttribute("data-kby")) tog("y",t.getAttribute("data-kby"));
   else if(t.hasAttribute("data-kba")) tog("area",t.getAttribute("data-kba"));
   else if(t.hasAttribute("data-kbsort")) KB.sort=t.getAttribute("data-kbsort");

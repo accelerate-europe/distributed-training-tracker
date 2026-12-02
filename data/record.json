@@ -8,6 +8,8 @@
    "datePrecision": "month",
    "efficiencyNote": "Perplexity up to 1.91 times better than standard federations on uneven data, yet worse than centralised training in most settings.",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "12 to 21 federated rounds per model",
    "kind": "federated",
    "method": "federations of federations with partly personalised layers",
    "name": "WorldLM",
@@ -33,6 +35,12 @@
      "quote": "[Submitted on 23 May 2024 ( v1 ), last revised 27 May 2024 (this version, v2)]",
      "url": "https://arxiv.org/abs/2405.14446",
      "value": "2024-05-23"
+    },
+    {
+     "field": "extent",
+     "quote": "Model (size) #Rounds ... English (75M) 12 ... English (125M) 21 ... Multi (250M) 12 ... Our federated training uses the parameters shown in Table 1",
+     "url": "https://arxiv.org/pdf/2405.14446v2",
+     "value": "Full training run"
     }
    ],
    "region": "Europe",
@@ -52,6 +60,8 @@
    "datePrecision": "month",
    "efficiencyNote": "With LoRA, Rouge-1 of 32.331 federated against 32.384 centralised, while adapters cost 0.058% of the communication of full fine-tuning.",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "Five federated epochs of fine-tuning, then evaluated",
    "gpus": 16,
    "kind": "federated",
    "method": "federated parameter-efficient fine-tuning of ChatGLM-6B",
@@ -91,6 +101,12 @@
      "quote": "[Submitted on 16 Oct 2023]",
      "url": "https://arxiv.org/abs/2310.10049",
      "value": "2023-10-16"
+    },
+    {
+     "field": "extent",
+     "quote": "We set the FL training epoch to 5 and run the experiments in the LAN network environment. ... We adopt Rouge-1, Rouge-2, Rouge-l [Lin, 2004] and BLEU-4 [Papineni et al., 2002] to evaluate the performance of fine-tined LLMs.",
+     "url": "https://arxiv.org/pdf/2310.10049",
+     "value": "Full training run"
     }
    ],
    "region": "Asia",
@@ -112,6 +128,8 @@
    "datePrecision": "day",
    "efficiencyNote": "At 10B parameters, evaluation loss 0.19% below data-parallel training with one or two replicas and 0.29% above with four, with total communication reduced by a factor of over 100; wall-clock times are modelled.",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "Compute-optimal budget, 200 billion tokens at 10B",
    "kind": "one owner, several sites",
    "method": "DiLoCo with 30 inner steps, studied across model sizes and replica counts",
    "name": "Scaling laws for DiLoCo (10B)",
@@ -150,6 +168,12 @@
      "quote": "DiLoCo, M=1 ... 2.086 (-0.19%) ... DiLoCo, M=4 ... 2.096 (+0.29%); reducing total communication by a factor of over 100",
      "url": "https://arxiv.org/html/2503.09799v1",
      "value": "-0.19% / +0.29%, >100x"
+    },
+    {
+     "field": "extent",
+     "quote": "Following the Chinchilla scaling laws [Hoffmann et al., 2022] we assume that the optimal token budget is given by D = 20N . Unless otherwise indicated, in all experiments we train using this number of tokens. ... We validated this by training 4B and 10B models with hyperparameters set via our scaling laws.",
+     "url": "https://arxiv.org/pdf/2503.09799v1",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -169,6 +193,8 @@
    "date": "2025-09-29",
    "datePrecision": "day",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "First run on Psyche's test network, planned for 20 trillion tokens",
    "kind": "several owners",
    "method": "Psyche network with DisTrO, coordinated by smart contracts on Solana",
    "name": "Consilience 40B",
@@ -200,6 +226,12 @@
      "quote": "The Next Phase of Psyche Psyche Team 2025-09-29",
      "url": "https://nousresearch.com/the-next-phase-of-psyche",
      "value": "2025-09-29"
+    },
+    {
+     "field": "extent",
+     "quote": "Our initial training run on testnet verified that we can train models over internet bandwidth at significant parameter and dataset sizes. By both measures, our Consilience 40B run was the largest distributed pre-training run ever.",
+     "url": "https://nousresearch.com/the-next-phase-of-psyche",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -239,6 +271,8 @@
    "date": "2026-09-01",
    "datePrecision": "day",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "Stopped after 7 of 20 planned rounds when the link failed",
    "kind": "federated",
    "method": "asynchronous federated tuning: each node trained LoRA adapters on its own culturally specific data and periodically merged compressed LoRA weight deltas from the other; seven retained rounds of 20 planned",
    "mixedChips": true,
@@ -288,6 +322,12 @@
      "quote": "Milestone \"zero\" (M0) was Project Tapestry’s first technical milestone. It was completed September 1, 2026.",
      "url": "https://github.com/The-AI-Alliance/tapestry/tree/develop/website/announcements/milestone-zero",
      "value": "2026-09-01"
+    },
+    {
+     "field": "extent",
+     "quote": "The run stopped short of its planned 20 rounds because the sites became mutually offline. ... A longer rerun is still required for a stable final model ... The primary objective of this experiment was to perform a stress test of the framework",
+     "url": "https://github.com/The-AI-Alliance/tapestry/blob/develop/website/announcements/milestone-zero/BharatGen_Monash_M0_Report.pdf",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -319,6 +359,8 @@
    "dev": "geomesh",
    "efficiencyNote": "Time to target perplexity: 7.5 hours for the 500M model against 22.8 for HALoS, and up to 70.2% less than DiLoCo, with communication cut about 32 times.",
    "evidence": "emulated",
+   "extent": "full",
+   "extentNote": "Compute-optimal token budget",
    "gpus": 4,
    "kind": "one owner, several sites",
    "linkNote": "580 to 940 Mbps in the paper (0.58 to 0.94 Gbps by unit conversion), measured between the Azure regions with iperf and imposed on the emulated regions.",
@@ -359,6 +401,12 @@
      "quote": "[Submitted on 16 Sep 2026]",
      "url": "https://arxiv.org/abs/2609.18388",
      "value": "2026-09-16"
+    },
+    {
+     "field": "extent",
+     "quote": "Following the Chinchilla scaling law (Hoffmann et al., 2022; Charles et al., 2025), the token budget is set to 20× the number of model parameters. In addition, we set compute time budgets of 15, 30, and 50 hours for the 150M, 300M, and 500M models",
+     "url": "https://arxiv.org/pdf/2609.18388",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -384,6 +432,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Modelled wall time of 95.6 hours against 147.9 centralised (0.65 times) and perplexity of 13.8 against 16.6, with 64 to 512 times less communication.",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "7B model trained from scratch, then evaluated",
    "gpus": 32,
    "kind": "federated",
    "linkNote": "The paper's map gives links of 0.8 to 8 Gbps between the sites; the slowest, between Maharashtra and Quebec, is the bottleneck of the ring.",
@@ -448,6 +498,12 @@
      "quote": "[v1] Tue, 5 Nov 2024 08:48:25 UTC",
      "url": "https://arxiv.org/abs/2411.02908",
      "value": "2024-11-05"
+    },
+    {
+     "field": "extent",
+     "quote": "Using Photon, we train models up to 7B parameters from scratch in federations of 16 to 4 clients, using full participation every round ... we also show that the models produced by Photon are effective for downstream tasks in Appendix D.1.",
+     "url": "https://arxiv.org/pdf/2411.02908v1",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -474,6 +530,8 @@
    "distance_km": 14555,
    "efficiencyNote": "Against eight GPUs in one zone, the four-continent setup was 7% slower for vision models and 41% slower for language models; Hivemind itself reached at best 78% of the local baseline.",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "Throughput in samples per second",
    "gpus": 8,
    "kind": "one owner, several sites",
    "latencyNote": "Delay on the slowest pair.",
@@ -555,6 +613,12 @@
      "quote": "[v1] Mon, 5 Jun 2023 18:17:37 UTC",
      "url": "https://arxiv.org/abs/2306.03163v1",
      "value": "2023-06-05"
+    },
+    {
+     "field": "extent",
+     "quote": "(C) Intercontinental scalability. To take geo-distribution to the extreme, we spawn VMs in up to 4 regions: USA, EU, ASIA, and AUS, to see how much worse bandwidth affects the training throughput",
+     "url": "https://arxiv.org/html/2306.03163v4",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -580,6 +644,8 @@
    "datePrecision": "day",
    "dev": "neurips-geodist-roadmap",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A preliminary run to show the system stays stable",
    "gpus": 6,
    "kind": "several owners",
    "mesh": "star",
@@ -659,6 +725,12 @@
      "quote": "Madison, WI Columbus, OH … Austin, TX (Figure 4 map labels)",
      "url": "https://arxiv.org/pdf/2610.32215",
      "value": "Columbus, Madison and Austin"
+    },
+    {
+     "field": "extent",
+     "quote": "c) Preliminary results on Llama3-1B pretraining: We evaluate our system on Llama3-1B [1] to demonstrate that the design scales to more demanding workloads. ... the loss decreases steadily and without divergence. This shows that the system remains stable for larger models under realistic WAN conditions.",
+     "url": "https://arxiv.org/pdf/2610.32215",
+     "value": "Test run"
     }
    ],
    "region": "North America",
@@ -689,6 +761,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Up to 45% faster than SWARM, a crash-tolerant method, in heterogeneous settings with 10% crash rates.",
    "evidence": "emulated",
+   "extent": "test",
+   "extentNote": "Timing over 25 iterations and a check that the loss falls",
    "gpus": 5,
    "kind": "one owner, several sites",
    "linkNote": "The highest imposed bandwidth, 500 Mb/s in the paper (0.5 Gbps by unit conversion); the lowest was 50 Mb/s (0.05 Gbps).",
@@ -723,6 +797,12 @@
      "quote": "GWTF outperforms SWARM in all heterogeneous settings, with up to 45% speedup under 10% crash rates.",
      "url": "https://arxiv.org/html/2509.21221",
      "value": "45%"
+    },
+    {
+     "field": "extent",
+     "quote": "We report in Table II the following metrics, averaged over 25 iterations: (1) Minutes per microbatch: The maximum time per iteration (from the slowest data-holder’s perspective), divided by the number of microbatches processed",
+     "url": "https://arxiv.org/html/2509.21221",
+     "value": "Test run"
     }
    ],
    "region": "Europe",
@@ -746,6 +826,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Matches a baseline that sees the same amount of data.",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "Fine-tuning runs whose models were averaged and evaluated",
    "kind": "one owner, several sites",
    "method": "independent fine-tuning on each node with weights averaged at the end",
    "name": "lo-fi: distributed fine-tuning without communication",
@@ -771,6 +853,12 @@
      "quote": "We fine-tune the 125M parameter model with 4 nodes, and we fine-tune the 1.3B parameter model with 8 nodes. When using lo-fi there is no communication between nodes, so the experiments produce 4 and 8 models, respectively.",
      "url": "https://arxiv.org/pdf/2210.11948",
      "value": "simulated"
+    },
+    {
+     "field": "extent",
+     "quote": "We fine-tune the 125M parameter model with 4 nodes, and we fine-tune the 1.3B parameter model with 8 nodes. When using lo-fi there is no communication between nodes, so the experiments produce 4 and 8 models, respectively.",
+     "url": "https://arxiv.org/pdf/2210.11948",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -793,6 +881,8 @@
    "date": "2025-05-11",
    "datePrecision": "day",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "Reinforcement learning run, model released",
    "kind": "several owners",
    "linkNote": "About 590 Mb/s: the average throughput of the SHARDCAST weight broadcast to all nodes (62 GB in about 14 minutes), as stated in Prime Intellect's paper.",
    "link_gbps": 0.59,
@@ -820,6 +910,12 @@
      "quote": "INTELLECT-2 Release ... MAY 11TH, 2025",
      "url": "https://www.primeintellect.ai/blog/intellect-2-release",
      "value": "2025-05-11"
+    },
+    {
+     "field": "extent",
+     "quote": "In this report, we introduce INTELLECT-2, the first globally distributed reinforcement learning run of a 32-billion-parameter language model. We are open-sourcing the trained model, tasks & verifier environments along with all infrastructure components",
+     "url": "https://arxiv.org/html/2505.07291v1",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -856,6 +952,7 @@
    "dev": "fair",
    "distance_km": 1127,
    "evidence": "deployment",
+   "extent": "not stated",
    "kind": "one owner, several sites",
    "mesh": "pair",
    "method": "dedicated wide-area network so that one training job can draw on several sites",
@@ -937,6 +1034,8 @@
    "efficiencyNote": null,
    "efficiency_pct": null,
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "LoRA fine-tuning over five rounds, then scored on SuperGLUE",
    "gpus": null,
    "kind": "federated",
    "latency_ms": null,
@@ -974,6 +1073,12 @@
      "quote": "arXiv:2402.12271v1 [cs.DC] 19 Feb 2024",
      "url": "https://arxiv.org/html/2402.12271",
      "value": "2024-02-19"
+    },
+    {
+     "field": "extent",
+     "quote": "FedAvg is used as the FL algorithm. The number of global communication rounds is set to 5 ... Table 3 presents a comparative analysis of the performance achieved by the LLaMA 2 7B model when fine-tuned under different settings: federated learning (FL), global training using centralized data (Global), and local training",
+     "url": "https://arxiv.org/html/2402.12271",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -998,6 +1103,8 @@
    "efficiencyNote": "Performance of over 97% of centralised training, as the report words it.",
    "efficiency_pct": 97,
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A live-network validation of the fibre link",
    "kind": "one owner, several sites",
    "mesh": "pair",
    "method": "distributed training over a multi-core fibre system carrying 800 Gb/s per wavelength",
@@ -1046,6 +1153,12 @@
      "quote": "IT之家 3 月 3 日消息，据中国电信研究院今日消息 [IT Home, 3 March: according to China Telecom Research Institute today] (page dated 2026年03月03日)",
      "url": "https://tech.ifeng.com/c/8rBi6tKkZhM",
      "value": "2026-03-03"
+    },
+    {
+     "field": "extent",
+     "quote": "完成业界首个基于多芯光纤的多智算中心分布式训练现网验证 [completed the industry's first live-network validation of distributed training across several AI computing centres over multi-core fibre] ... 首次在多芯光纤环境中验证了跨城市、大规模智算互连方面的工程可行性与性能优势 [validated for the first time, over multi-core fibre, the engineering feasibility and performance advantages of large-scale cross-city AI computing interconnection]",
+     "url": "https://tech.ifeng.com/c/8rBi6tKkZhM",
+     "value": "Test run"
     }
    ],
    "region": "Asia",
@@ -1064,6 +1177,8 @@
    "date": "2026-07-14",
    "datePrecision": "month",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "444 steps, run to test the system",
    "gpus": 1,
    "kind": "several owners",
    "method": "asynchronous RL (Dr.GRPO with a token gate) with rollouts on Apple silicon in int8 MLX and training on one B200 in Megatron; sparse weight deltas pushed over the internet",
@@ -1090,6 +1205,12 @@
      "quote": "\"datePublished\":\"2026-07-14\" (page metadata)",
      "url": "https://pluralis.ai/blog/rl-post-training-on-macs/",
      "value": "2026-07-14"
+    },
+    {
+     "field": "extent",
+     "quote": "We report the run through its 100th published weight version; by then the held-out gain had slowed to about half a point of pass@1 per ten versions. ... We ran it to test the system and showcase the library release.",
+     "url": "https://pluralis.ai/blog/rl-post-training-on-macs/",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -1109,6 +1230,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Goodput of the largest job rose from 85% to 97% after a change in failure recovery.",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "Pre-training of the released Gemini Ultra model",
    "kind": "one owner, several sites",
    "method": "model parallelism within SuperPods of 4,096 chips and data parallelism across SuperPods in several data centres",
    "mixedChips": false,
@@ -1129,6 +1252,12 @@
      "quote": "[Submitted on 19 Dec 2023 (v1), last revised 9 May 2025 (this version, v5)]",
      "url": "https://arxiv.org/abs/2312.11805",
      "value": "2023-12-19"
+    },
+    {
+     "field": "extent",
+     "quote": "Training Gemini Ultra used a large fleet of TPUv4 accelerators owned by Google across multiple datacenters. ... at Gemini Ultra scale, we combine SuperPods in multiple datacenters ... allows a single Python process to orchestrate the entire training run",
+     "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_1_report.pdf",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -1167,6 +1296,8 @@
    "datePrecision": "month",
    "dev": "pluralis-13b-test",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A systems test, 62 billion tokens",
    "kind": "several owners",
    "method": "systems test of peer-to-peer routing on the Agora network, trained on the FineWeb-Edu dataset",
    "name": "Pluralis-13B test of peer-to-peer routing",
@@ -1187,6 +1318,12 @@
      "quote": "Pluralis-13B Systems test of peer-to-peer routing Sep 2026 · 62B tokens",
      "url": "https://pluralis.ai",
      "value": "2026-09-15"
+    },
+    {
+     "field": "extent",
+     "quote": "Pluralis-13B Systems test of peer-to-peer routing Sep 2026 · 62B tokens",
+     "url": "https://pluralis.ai/",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -1214,6 +1351,7 @@
    "distance_km": 14484,
    "efficiencyNote": "A quality comparison at equal compute, not throughput: about 0.2525 bits per byte against 0.2549 for standard training, about 1% lower.",
    "evidence": "real",
+   "extent": "not stated",
    "gpus": 320,
    "kind": "one owner, several sites",
    "link_gbps": 25,
@@ -1243,6 +1381,8 @@
    "distance_km": 83,
    "efficiencyNote": "Training throughput is described as close to same-site levels.",
    "evidence": "deployment",
+   "extent": "test",
+   "extentNote": "Step time and throughput benchmarks",
    "kind": "one owner, several sites",
    "linkNote": "136 Tbps in each direction, with latency guaranteed at 0.9 ms.",
    "link_gbps": 136000,
@@ -1282,6 +1422,12 @@
      "quote": "\"datePublished\":\"2026-09-23T11:00:01+00:00\" (page metadata)",
      "url": "https://drivenets.com/blog/inside-whitefibers-long-distance-scale-across-deployment/",
      "value": "2026-09-23"
+    },
+    {
+     "field": "extent",
+     "quote": "The real test is whether AI training jobs run as well across this distance as they would in a single site. We benchmarked training workloads across the two locations, measuring step time and compute throughput against same-site performance.",
+     "url": "https://drivenets.com/blog/inside-whitefibers-long-distance-scale-across-deployment/",
+     "value": "Test run"
     }
    ],
    "region": "North America",
@@ -1302,6 +1448,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Local training that skips global communication cut traffic to 12.7 TB per machine, against 633 TB for plain 4-way data parallelism, with under 50% overhead.",
    "evidence": "claim",
+   "extent": "full",
+   "extentNote": "3.53 billion tokens of further training, model released",
    "kind": "one owner, several sites",
    "linkNote": "Connections of up to 1 Gbps.",
    "link_gbps": 1,
@@ -1342,6 +1490,12 @@
      "quote": "Published 11/29/2022",
      "url": "https://www.together.ai/blog/releasing-v1-of-gpt-jt-powered-by-open-source-ai",
      "value": "2022-11-29"
+    },
+    {
+     "field": "extent",
+     "quote": "We first conduct training for 2.62 billion tokens using the UL2 loss, followed by 0.92 billion tokens of a loss that is a mixture of three components ... The result is GPT-JT.",
+     "url": "https://www.together.ai/blog/releasing-v1-of-gpt-jt-powered-by-open-source-ai",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -1366,6 +1520,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Communication through SURFdrive took less than 3% of total training time, as stated.",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "1,000 epochs, five per round, then evaluated",
    "gpus": 2,
    "kind": "federated",
    "mesh": "pair",
@@ -1409,6 +1565,12 @@
      "quote": "[Submitted on 7 May 2026]",
      "url": "https://arxiv.org/abs/2605.06820",
      "value": "2026-05-07"
+    },
+    {
+     "field": "extent",
+     "quote": "All experiments ran for 250 epochs (5 per FL round), and the final models were trained for 1000 epochs.",
+     "url": "https://arxiv.org/pdf/2605.06820",
+     "value": "Full training run"
     }
    ],
    "region": "Europe",
@@ -1432,6 +1594,8 @@
    "efficiencyNote": "Training performance of over 97% of a single data centre in the January 2025 report; a July 2025 release says 97 to 99% depending on model and communication mode.",
    "efficiency_pct": 97,
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A trial commercial use of the network, measured against one data centre",
    "gpus": 1024,
    "kind": "one owner, several sites",
    "mesh": "pair",
@@ -1488,6 +1652,12 @@
      "quote": "快科技1月23日消息 [Kuai Technology, 23 January] (page dated 2025年01月23日)",
      "url": "https://tech.ifeng.com/c/8gNPisXuSmD",
      "value": "2025-01-23"
+    },
+    {
+     "field": "extent",
+     "quote": "中国电信研究院、天翼云、北京电信成功了完成业内首个1024卡、千亿参数商用大模型的分布式联合训练真实用户试商用。 [China Telecom Research Institute, Tianyi Cloud and Beijing Telecom completed the industry's first trial commercial use with a real user of distributed joint training of a 1,024-card, hundred-billion-parameter commercial large model.] ... 本次试商用基于北京现网800G广域智联无损网络 [this trial commercial use was based on Beijing's live 800G wide-area lossless network]",
+     "url": "https://tech.ifeng.com/c/8gNPisXuSmD",
+     "value": "Test run"
     }
    ],
    "region": "Asia",
@@ -1518,6 +1688,8 @@
    "datePrecision": "month",
    "duration_days": 21,
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A public test over three weeks, 36 billion tokens",
    "gpus": 1700,
    "kind": "several owners",
    "linkNote": "Contributors took part with as little as 80 Mbps.",
@@ -1578,6 +1750,12 @@
      "quote": "Node0-7.5B First open run, on Agora's predecessor Sep 2025 · 37B tokens",
      "url": "https://pluralis.ai/",
      "value": "2025-09"
+    },
+    {
+     "field": "extent",
+     "quote": "To test the system, we conducted a public training run using the full system described above, training a 7.5B OLMo-style model entirely over the internet with globally distributed consumer GPUs. The run went for over 3 weeks and consumed 36B tokens using the fineweb-edu dataset.",
+     "url": "https://pluralis.ai/blog/pluralis-multi-party-training-stack/",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -1603,6 +1781,8 @@
    "datePrecision": "day",
    "efficiencyNote": "1.5 times faster than conventional data-parallel training on one cloud server with 8 V100 GPUs when training ALBERT-large from scratch on preemptible nodes; the 1.3 times speed-up against gossip-based methods is for ResNet-50 on ImageNet.",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "Trained to its final loss",
    "gpus": 66,
    "kind": "one owner, several sites",
    "linkNote": "The paper gives 100 to 1,500 Mb/s per worker; the AWS spot instances were capped at 1 Gb/s with tc.",
@@ -1656,6 +1836,12 @@
      "quote": "1.3x speedup for ResNet-50 training on ImageNet compared to competitive gossip-based strategies and 1.5x speedup when training ALBERT-large on preemptible compute nodes",
      "url": "https://arxiv.org/html/2103.03239",
      "value": "1.5x / 1.3x"
+    },
+    {
+     "field": "extent",
+     "quote": "Figure 4 (right) demonstrates that Moshpit SGD with a fully preemptible fleet of machines trains 1.5 times faster than the traditional data-parallel setup. The final loss achieved by two training strategies is the same within the margin of error.",
+     "url": "https://arxiv.org/html/2103.03239v4",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -1680,6 +1866,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Up to 4.3 times faster end to end on slower networks, and 4.9 times with gradient compression added.",
    "evidence": "emulated",
+   "extent": "full",
+   "extentNote": "Fine-tuning for 10 epochs per task",
    "gpus": 32,
    "kind": "one owner, several sites",
    "linkNote": "The slowest bandwidth tested, 100 Mbps in the paper (0.1 Gbps by unit conversion), imposed with Linux traffic control on AWS instances; tests also ran at 10 Gbps, 1 Gbps, 500 Mbps and 300 Mbps.",
@@ -1726,6 +1914,12 @@
      "quote": "Submitted on 2 Jun 2022 (v1)",
      "url": "https://arxiv.org/abs/2206.01299",
      "value": "2022-06-02"
+    },
+    {
+     "field": "extent",
+     "quote": "Sequence Classification. We use the AdamW optimizer to fine-tune the model for 10 epochs. ... Language Modeling. For both WikiText and arXiv datasets, we use AdamW optimizer with a learning rate of 5.0e-6. We train the model for 10 epochs with a macro-batch size of 32",
+     "url": "https://arxiv.org/pdf/2206.01299",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -1750,6 +1944,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Reported to surpass the synchronous baseline, with full pipeline utilisation by construction.",
    "evidence": "not stated",
+   "extent": "full",
+   "extentNote": "Trained to convergence over 50,000 iterations",
    "kind": "one owner, several sites",
    "method": "asynchronous pipeline parallelism with a Nesterov look-ahead correction",
    "name": "Asynchronous pipeline parallelism with Nesterov look-ahead (1B)",
@@ -1776,6 +1972,12 @@
      "quote": "[Submitted on 2 May 2025]",
      "url": "https://arxiv.org/abs/2505.01099",
      "value": "2025-05-02"
+    },
+    {
+     "field": "extent",
+     "quote": "Notably, for the first time, we train a 1B parameter model to convergence in the asynchronous PP setup outperforming the synchronous baseline. ... Figure 10: Training loss vs. wall-clock time for the 1B model, where all models were trained for 50k iterations.",
+     "url": "https://arxiv.org/pdf/2505.01099",
+     "value": "Full training run"
     }
    ],
    "selfReported": false,
@@ -1798,6 +2000,8 @@
    "date": "2022-05-19",
    "datePrecision": "month",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "2,000 steps across the two clouds, after 88,000 in one",
    "kind": "several owners",
    "linkNote": "Up to 60 Mbit/s over the internet between Baidu Cloud and Peng Cheng Cloud Brain I (0.06 Gbit/s by unit conversion); the paper puts the links between the clusters it used at up to 170 Mbit/s and 60 Mbit/s.",
    "link_gbps": 0.06,
@@ -1844,6 +2048,12 @@
      "quote": "[Submitted on 19 May 2022]",
      "url": "https://arxiv.org/abs/2205.09470",
      "value": "2022-05-19"
+    },
+    {
+     "field": "extent",
+     "quote": "for the inter-cloud training, we hot start the model with a checkpoint instead of training model from scratch. In the experiment, we first trained the model for Scenario-I on intra-cloud for 88,000 steps and then resume the training on the inter-cloud environment (Baidu Cloud and Peng Cheng Cloud Brain I) for another 2,000 steps.",
+     "url": "https://arxiv.org/pdf/2205.09470v1",
+     "value": "Test run"
     }
    ],
    "region": "Asia",
@@ -1863,6 +2073,8 @@
    "date": "2026-09-01",
    "datePrecision": "day",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "Two rounds of 7,500 local steps per site, 12 billion tokens",
    "gpus": 16,
    "kind": "federated",
    "latencyNote": "Round trip between Ohio and Sydney; 12.5 ms to Virginia.",
@@ -1939,6 +2151,12 @@
      "quote": "Milestone \"zero\" (M0) was Project Tapestry’s first technical milestone. It was completed September 1, 2026.",
      "url": "https://github.com/The-AI-Alliance/tapestry/tree/develop/website/announcements/milestone-zero",
      "value": "2026-09-01"
+    },
+    {
+     "field": "extent",
+     "quote": "Overall, this trial demonstrated that Flower could coordinate full-parameter continued pre-training across widely separated GPU clusters ... and completed a reproducible two-round training run. If allowed to continue, this globally distributed topology would have reproduced the OLMo 3 7B training run",
+     "url": "https://github.com/The-AI-Alliance/tapestry/tree/develop/website/announcements/milestone-zero",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -1965,6 +2183,7 @@
    "date": "2025-08-21",
    "datePrecision": "day",
    "evidence": "real",
+   "extent": "not stated",
    "kind": "several owners",
    "linkNote": "In a test measurement the communication of one step averaged 12 seconds, with the test node never exceeding 500 Mb/s.",
    "method": "SparseLoCo",
@@ -2029,6 +2248,8 @@
    "duration_days": 8,
    "efficiencyNote": "On downstream tasks the model was close to the far larger XLM-R.",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "Converged after 8 days, evaluated on downstream tasks",
    "kind": "several owners",
    "method": "DeDLOC on Hivemind: adaptive averaging among volunteer peers",
    "name": "sahajBERT (DeDLOC)",
@@ -2067,6 +2288,12 @@
      "quote": "The sahajBERT collaborative training event took place from May 12 to May 21.",
      "url": "https://huggingface.co/blog/collaborative-training",
      "value": "12 to 21 May"
+    },
+    {
+     "field": "extent",
+     "quote": "The model converged after 8 days of training, which is 1.8x as fast as regular distributed training with 8 V100 GPUs that we ran as a baseline",
+     "url": "https://arxiv.org/html/2106.10207v2",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -2095,6 +2322,7 @@
    "datePrecision": "day",
    "efficiencyNote": "About 1.2 times slower than data-centre networking when fine-tuning over 500 Mbps, with up to 117 times compression.",
    "evidence": "not stated",
+   "extent": "not stated",
    "kind": "one owner, several sites",
    "linkNote": "500 Mbps, given here as 0.5 Gbps.",
    "link_gbps": 0.5,
@@ -2152,6 +2380,7 @@
    "datePrecision": "day",
    "efficiencyNote": "Time to accuracy up to 104 times shorter than PyTorch DDP between clusters.",
    "evidence": "emulated",
+   "extent": "not stated",
    "kind": "one owner, several sites",
    "linkNote": "Wide-area bandwidth of 100 Mbps to 1 Gbps.",
    "link_gbps": 1,
@@ -2194,6 +2423,8 @@
    "efficiencyNote": "Simulated compute utilisation at 100 and 200 Mbps: DiLoCo 36% and 53%; GlobalM1 56% and 100%; GlobalM1LocalM2 36% and 66%.",
    "efficiency_pct": null,
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "10 billion tokens, main experiments repeated to 30 billion",
    "gpus": 8,
    "kind": "several owners",
    "latency_ms": null,
@@ -2238,6 +2469,12 @@
      "quote": "Translated to wall-clock time, training to 1T tokens at 200Mbps with M=8 and H=100 takes approximately 16 weeks for GlobalM1 versus 29 weeks for DiLoCo.",
      "url": "https://arxiv.org/html/2606.22768",
      "value": "16 against 29 weeks"
+    },
+    {
+     "field": "extent",
+     "quote": "We train a 1.5B parameter Llama 3 model (Grattafiori et al., 2024) on FineWeb (Penedo et al., 2024), and run experiments for 10B tokens, with main experiments replicated to 30B tokens (compute optimal). In our setup, we use 8 workers, each with a 40GB A100 GPU.",
+     "url": "https://arxiv.org/pdf/2606.22768",
+     "value": "Full training run"
     }
    ],
    "region": null,
@@ -2268,6 +2505,8 @@
    "datePrecision": "day",
    "efficiencyNote": "The abstract reports better results than full-precision DiLoCo at 1 to 3% density with 2-bit quantisation.",
    "evidence": "not stated",
+   "extent": "full",
+   "extentNote": "Token budget of 20 times the model size, then evaluated",
    "kind": "one owner, several sites",
    "method": "SparseLoCo: local steps with top-k sparsification, 2-bit quantisation and error feedback",
    "name": "SparseLoCo experiments (up to 2B)",
@@ -2293,6 +2532,12 @@
      "quote": "[Submitted on 21 Aug 2025 (this version)",
      "url": "https://arxiv.org/abs/2508.15706v1",
      "value": "2025-08-21"
+    },
+    {
+     "field": "extent",
+     "quote": "Our experiments use 178M-, 512M-, and 2B-parameter LLaMA-style decoder-only transformer on DCLM (Li et al., 2024) using the LLaMA-2 tokenizer (Touvron et al., 2023). Following Hoffmann et al. (2022), we allocate a token budget equal to 20× the model size.",
+     "url": "https://arxiv.org/pdf/2508.15706v2",
+     "value": "Full training run"
     }
    ],
    "selfReported": false,
@@ -2320,6 +2565,7 @@
    "efficiencyNote": "Equivalent compute of over 95% of a single cluster on one chip type, as the report words it.",
    "efficiency_pct": 95,
    "evidence": "real",
+   "extent": "not stated",
    "kind": "several owners",
    "mesh": "pair",
    "method": "DeepLink mixed training across clusters over China Unicom's AINET network",
@@ -2404,6 +2650,7 @@
    "efficiencyNote": "Joint training performance of the Hami and Shenzhen clusters rose 165% (联合训练性能提升165%).",
    "efficiency_pct": null,
    "evidence": "claim",
+   "extent": "not stated",
    "gpus": null,
    "kind": "several owners",
    "latency_ms": null,
@@ -2470,6 +2717,8 @@
    "efficiencyNote": "Overall training performance loss under 2% at 100 to 300 km, with data or pipeline parallelism across sites (整体训练性能损失均小于2%).",
    "efficiency_pct": null,
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A validation with performance tests",
    "gpus": null,
    "kind": "several owners",
    "latency_ms": null,
@@ -2550,6 +2799,12 @@
      "quote": "中兴通讯滨江机房的128卡GPU",
      "url": "https://www.zte.com.cn/china/about/magazine/zte-technologies/2025/3/3/9.html",
      "value": "Nanjing (Binjiang machine room)"
+    },
+    {
+     "field": "extent",
+     "quote": "中兴通讯和江苏电信合作进行了跨数据中心拉远训练验证。... 各种拉远场景的性能测试数据如表1所示。 [ZTE and Jiangsu Telecom carried out a validation of cross-data-centre remote training. ... Performance test data for the various remote scenarios are given in Table 1.]",
+     "url": "https://www.zte.com.cn/china/about/magazine/zte-technologies/2025/3/3/9.html",
+     "value": "Test run"
     }
    ],
    "region": "Asia",
@@ -2582,6 +2837,8 @@
    "duration_days": 0.61,
    "efficiencyNote": "Operational emissions cut to 5 to 12% of single-site baselines while training quality is kept.",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "12.8 billion tokens in 14.6 hours",
    "kind": "one owner, several sites",
    "method": "full-parameter training with Flower that switches between single-site training and federated synchronisation",
    "name": "Distributed pre-training during renewable curtailment windows",
@@ -2625,6 +2882,12 @@
      "quote": "[Submitted on 26 Feb 2026]",
      "url": "https://arxiv.org/abs/2602.22760",
      "value": "2026-02-26"
+    },
+    {
+     "field": "extent",
+     "quote": "we pretrain a nanochat [25] d20 (561M parameters) model on 12.8B tokens across three geographically distributed GPU clusters ... Our curtailment-aware approach completes training in 14.6 hours ... The final EMA-smoothed perplexity is 15.1",
+     "url": "https://arxiv.org/html/2602.22760",
+     "value": "Full training run"
     }
    ],
    "selfReported": true,
@@ -2651,6 +2914,8 @@
    "datePrecision": "month",
    "efficiencyNote": "Federated tuning beats local training by 12% or more on MT-Bench while exchanging only 0.06% of parameters.",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "200 federated rounds of instruction tuning, then evaluated",
    "gpus": 1,
    "kind": "federated",
    "method": "federated instruction tuning of Llama2-7B with LoRA",
@@ -2683,6 +2948,12 @@
      "quote": "[Submitted on 10 Feb 2024]",
      "url": "https://arxiv.org/abs/2402.06954",
      "value": "2024-02-10"
+    },
+    {
+     "field": "extent",
+     "quote": "We use the pre-trained Llama2-7B [4] as the base model and run 200 communication rounds of FL.",
+     "url": "https://arxiv.org/html/2402.06954v1",
+     "value": "Full training run"
     }
    ],
    "region": "Asia",
@@ -2705,6 +2976,8 @@
    "efficiencyNote": "Per-round overhead (weight exchange and checkpointing) stayed near 110 s, 32% of wall-clock time at 100 local steps, 5.7% at 1,000 and 3.1% at 2,000. The two-site run reached an effective 55k tokens a second against 192k for centralised training on Snellius.",
    "efficiency_pct": null,
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "20,000 optimiser steps",
    "gpus": null,
    "kind": "several owners",
    "latencyNote": "3 to 347 ms round trip from each site to the coordinator, not between sites.",
@@ -2807,6 +3080,12 @@
      "quote": "Snellius: the dutch national supercomputer.",
      "url": "https://arxiv.org/html/2610.03457",
      "value": "Netherlands"
+    },
+    {
+     "field": "extent",
+     "quote": "Training Qwen3-0.6B on C4 for 20,000 optimiser steps, the three-site run reaches a held-out perplexity of 34.7, against 28.2 for a centralised baseline. ... At matched tokens and matched steps, centralised training wins on quality and on wall-clock time.",
+     "url": "https://arxiv.org/html/2610.03457",
+     "value": "Full training run"
     }
    ],
    "region": "North America and Europe",
@@ -2838,6 +3117,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Top-1 recall of 16.4% against 16.5% for the server-trained model on logs, and slightly better in live use.",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "Converged after 3,000 rounds over 4 to 5 days, then tested live",
    "kind": "federated",
    "method": "federated averaging over 3,000 rounds with 100 to 500 client updates each",
    "name": "Gboard next-word prediction",
@@ -2882,6 +3163,12 @@
      "quote": "arXiv API: 1811.03604 published 2018-11-08",
      "url": "https://export.arxiv.org/api/query?id_list=1811.03604",
      "value": "2018-11-08"
+    },
+    {
+     "field": "extent",
+     "quote": "The federated CIFG converges after 3000 training rounds, over the course of which 600 million sentences are processed by 1.5 million clients. Training typically takes 4-5 days.",
+     "url": "https://arxiv.org/pdf/1811.03604",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -2904,6 +3191,8 @@
    "efficiencyNote": "Throughput gain from compression: up to 9 times from pipeline-parallel compression alone and beyond 40 times with data-parallel compression added, over about 200 Mbps links, against uncompressed training.",
    "efficiency_pct": null,
    "evidence": "emulated",
+   "extent": "full",
+   "extentNote": "10 epochs per domain",
    "gpus": null,
    "kind": "several owners",
    "latency_ms": null,
@@ -2948,6 +3237,12 @@
      "quote": "Table 3 reports results across Gemma, Qwen, Phi, LLaMA, and StableLM models, spanning 1B-8B parameters, 16-36 layers, and hidden dimensions from 1536 to 8192.",
      "url": "https://arxiv.org/html/2609.14339",
      "value": "1B to 8B"
+    },
+    {
+     "field": "extent",
+     "quote": "All models are trained for 10 epochs on the corresponding training datasets with learning rate 2 × 10−5 , cosine decay, 2k context length, and batch size 32. The system runs on a 7 × 8 mesh for the masked (fast) circuit and a 1 × 8 mesh for the unmasked (clean) circuit, with all inter-node links throttled to 200 Mbps",
+     "url": "https://arxiv.org/pdf/2609.14339",
+     "value": "Full training run"
     }
    ],
    "region": null,
@@ -2973,6 +3268,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Paths of 150M parameters matched the validation perplexity of a 1.3B dense model with 45% less wall-clock training time on C4.",
    "evidence": "not stated",
+   "extent": "full",
+   "extentNote": "88,000 weight-update steps",
    "kind": "one owner, several sites",
    "method": "modular paths trained with DiLoCo-style local SGD",
    "name": "DiPaCo",
@@ -2992,6 +3289,12 @@
      "quote": "While the dense 1.3B system required the use of all co-located devices, DiPaCo uses 256 islands of compute, each of which is one-eighth the number of devices used to train the baseline.",
      "url": "https://arxiv.org/html/2403.10616",
      "value": "45%"
+    },
+    {
+     "field": "extent",
+     "quote": "We report perplexity on the validation set against number of weight update steps used at training time, which is a close proxy for wall-clock time if all computations are done on the same accelerator type. The total number of weight update steps is set to 88,000.",
+     "url": "https://arxiv.org/pdf/2403.10616",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -3019,6 +3322,7 @@
    "efficiencyNote": null,
    "efficiency_pct": null,
    "evidence": "claim",
+   "extent": "not stated",
    "gpus": null,
    "kind": "one owner, several sites",
    "latencyNote": "Cross-domain routing latency is sub-millisecond (亚毫秒级的跨域路由时延).",
@@ -3079,6 +3383,8 @@
    "efficiencyNote": "Compute utilisation the authors derive from a 20 minute compute window and about 70 seconds of communication per round; it is not a throughput comparison with a centralised run, and they call their comparisons not fully controlled.",
    "efficiency_pct": 94.5,
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "1.1 trillion tokens, model released",
    "kind": "several owners",
    "method": "SparseLoCo (30 local steps, top-k sparsification, 2-bit quantisation) with Gauntlet validation, exchanged through object storage",
    "name": "Covenant-72B",
@@ -3123,6 +3429,12 @@
      "quote": "arXiv 2603.08163 v1 published 2026-03-09 (arXiv API)",
      "url": "https://export.arxiv.org/api/query?id_list=2603.08163",
      "value": "2026-03-09"
+    },
+    {
+     "field": "extent",
+     "quote": "The final model was trained for ∼1.1T tokens and achieves results competitive with centralized models trained at a similar scale ... We open-source intermediate and final pre-training checkpoints and post-training checkpoints under an Apache License.",
+     "url": "https://arxiv.org/html/2603.08163v2",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -3159,6 +3471,7 @@
    "efficiencyNote": "Equivalent compute stayed above 90%, as the report words it.",
    "efficiency_pct": 90,
    "evidence": "real",
+   "extent": "not stated",
    "kind": "several owners",
    "linkNote": "Under 10G of bandwidth.",
    "link_gbps": 10,
@@ -3231,6 +3544,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Converges faster and to a lower loss than DiLoCo with AdamW, and tolerates 2-bit compression of updates.",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "3.6 billion tokens, 13,733 steps",
    "kind": "one owner, several sites",
    "method": "DiLoCo with Muon as the inner optimiser",
    "name": "MuLoCo",
@@ -3269,6 +3584,12 @@
      "quote": "MuLoCo ... significantly outperforms DiLoCo while communicating 8× less",
      "url": "https://arxiv.org/pdf/2505.23725v1",
      "value": "8x"
+    },
+    {
+     "field": "extent",
+     "quote": "H = 30 local steps; and a compute optimal 3.6B total tokens resulting in 13, 733 total steps and T = 458 communication steps with the setting of BG and H.",
+     "url": "https://arxiv.org/pdf/2505.23725v1",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -3295,6 +3616,8 @@
    "distance_km": null,
    "efficiency_pct": null,
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "1B and 8B models: two epochs of continued pre-training in eight rounds",
    "gpus": null,
    "kind": "federated",
    "latency_ms": null,
@@ -3372,6 +3695,12 @@
      "quote": "hosted at Lawrence Livermore National Laboratory in Livermore, California",
      "url": "https://en.wikipedia.org/wiki/El_Capitan_(supercomputer)",
      "value": "Livermore"
+    },
+    {
+     "field": "extent",
+     "quote": "Training: continued pretraining (2 epochs) ... Federated: 8 rounds (hops/eldorado/rzadams) • Total training steps equivalent to non-federated training ... 1B Federated 11 hrs ... 8B Federated 28 hrs ... 70B Federated WIP",
+     "url": "https://github.com/ORNL/RealWorld_FL/blob/main/docs/slides/carlson-federated-llm-training-across-nnsa-labs.pdf",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -3413,6 +3742,8 @@
    "efficiencyNote": "Throughput of over 96% of the single-site baseline; model FLOP utilisation of 49% across two sites against 51% at one.",
    "efficiency_pct": 96,
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A throughput demonstration",
    "gpus": 3072,
    "kind": "one owner, several sites",
    "latencyNote": "Round trip.",
@@ -3490,6 +3821,12 @@
      "quote": "May 08, 2025 (byline of the post)",
      "url": "https://developer.nvidia.com/blog/turbocharge-llm-training-across-long-haul-data-center-networks-with-nvidia-nemo-framework/",
      "value": "2025-05-08"
+    },
+    {
+     "field": "extent",
+     "quote": "Next, the model was trained across two data centers, located approximately 1,000 kilometers apart, to demonstrate the effectiveness of these new features. As shown in Table 1, the setup achieved over 96% of baseline throughput at a 3,072 GPU scale",
+     "url": "https://developer.nvidia.com/blog/turbocharge-llm-training-across-long-haul-data-center-networks-with-nvidia-nemo-framework/",
+     "value": "Test run"
     }
    ],
    "region": "North America",
@@ -3509,6 +3846,8 @@
    "date": "2024-03-08",
    "datePrecision": "day",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "Training of the released Gemini 1.5 models",
    "kind": "one owner, several sites",
    "method": "multiple 4,096-chip TPUv4 pods distributed across several data centres",
    "mixedChips": false,
@@ -3529,6 +3868,12 @@
      "quote": "[Submitted on 8 Mar 2024 (v1), last revised 16 Dec 2024 (this version, v5)]",
      "url": "https://arxiv.org/abs/2403.05530",
      "value": "2024-03-08"
+    },
+    {
+     "field": "extent",
+     "quote": "Like Gemini 1.0 series, Gemini 1.5 models are trained on multiple 4096-chip pods of Google’s TPUv4 accelerators, distributed across multiple datacenters, and on a variety of multimodal and multilingual data. Our pre-training dataset includes data sourced across many different domains",
+     "url": "https://arxiv.org/pdf/2403.05530",
+     "value": "Full training run"
     }
    ],
    "selfReported": true,
@@ -3547,6 +3892,7 @@
    "datePrecision": "day",
    "dev": "maxtext-streaming-diloco",
    "evidence": "emulated",
+   "extent": "not stated",
    "kind": "one owner, several sites",
    "linkNote": "Aggregate bandwidth between the two slices throttled with a Linux traffic tool to 30 Gbit/s (labelled moderate congestion) and to 10 Gbit/s (severe congestion).",
    "link_gbps": 30,
@@ -3575,6 +3921,8 @@
    "efficiencyNote": "End-to-end effective model FLOPs utilisation as reported, including pipeline and outer-round communication; not a scaling efficiency against a single site.",
    "efficiency_pct": 48.3,
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A test run of 50.53 billion tokens to measure cost and throughput",
    "gpus": 48,
    "kind": "several owners",
    "method": "SparseLoCo across 12 replicas with streamed fragments, and subspace-compressed four-stage pipeline parallelism inside each replica, on GPUs rented through the Basilica platform",
@@ -3619,6 +3967,12 @@
      "quote": "BLOG-03 August 2026 16 min read Introducing Crucible",
      "url": "https://www.tplr.ai/publications/blog/introducing-crucible",
      "value": "2026-08-03"
+    },
+    {
+     "field": "extent",
+     "quote": "We have completed three end-to-end Crucible test runs. Our latest TEST_RUN_003, an 8B dense Llama-style model trained with SparseLoCo and four-stage low-bandwidth pipelines, used 48 A100 80 GB GPU workers organized as 12 replicas × 4 pipeline stages.",
+     "url": "https://www.tplr.ai/publications/blog/introducing-crucible",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -3639,6 +3993,8 @@
    "datePrecision": "day",
    "efficiencyNote": "The perplexity gap to centralised training runs from 10 down to 2 points and narrows as models grow.",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "16 rounds of 500 local steps, compared with centralised training",
    "kind": "federated",
    "method": "federated averaging with a momentum server optimiser and 500 local steps per round",
    "mixedChips": true,
@@ -3677,6 +4033,12 @@
      "quote": "arXiv API: 2405.10853 published 2024-05-17",
      "url": "https://export.arxiv.org/api/query?id_list=2405.10853",
      "value": "2024-05-17"
+    },
+    {
+     "field": "extent",
+     "quote": "All experiments use 500 local steps per round ... Most importantly, FL effectively trains the 1.3 B parameters model.",
+     "url": "https://arxiv.org/html/2405.10853v2",
+     "value": "Full training run"
     }
    ],
    "region": "Europe",
@@ -3697,6 +4059,8 @@
    "datePrecision": "day",
    "distance_km": 120,
    "evidence": "not stated",
+   "extent": "test",
+   "extentNote": "Time per iteration on a 64-NPU testbed",
    "gpus": 64,
    "kind": "one owner, several sites",
    "linkNote": "Total line rate of 3.2 Tbps over 120 km on the optical transport network between the regions; bandwidth across regions was varied by setting switch port rates.",
@@ -3764,6 +4128,12 @@
      "quote": "[Submitted on 14 Oct 2025]",
      "url": "https://arxiv.org/abs/2510.12064",
      "value": "2025-10-14"
+    },
+    {
+     "field": "extent",
+     "quote": "Fig. 4(d) evaluates the core benefit of GeoPipe—its ability to minimize the \"cross-DC bubble\" defined in our problem statement. ... Specifically, it achieves a maximum reduction of 78.91% in the computation bubble ratio and a corresponding ~9.1% improvement in average iteration time compared to the classic 1F1B scheduler.",
+     "url": "https://arxiv.org/pdf/2510.12064",
+     "value": "Test run"
     }
    ],
    "region": "Asia",
@@ -3789,6 +4159,8 @@
    "dev": "hermes43-psyche",
    "efficiencyNote": "Nous reports throughput equivalent to its centralised twin run and better downstream scores.",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "Post-training completed, model released",
    "kind": "several owners",
    "method": "Psyche (DisTrO) fine-tuning of Seed-OSS-36B, with a centralised run of the same recipe for comparison",
    "name": "Hermes 4.3 36B on Psyche",
@@ -3815,6 +4187,12 @@
      "quote": "Introducing Hermes 4.3: Local Intelligence Globally Trained Listen December 2025",
      "url": "https://nousresearch.com/introducing-hermes-4-3/",
      "value": "December 2025"
+    },
+    {
+     "field": "extent",
+     "quote": "Hermes 4.3 is our first production model post-trained entirely on the Psyche network ... The Psyche trained version of Hermes 4.3 outperformed the traditional centralized version on a suite of downstream tasks.",
+     "url": "https://nousresearch.com/introducing-hermes-4-3/",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -3840,6 +4218,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Throughput 357 times that of an AllReduce baseline under the same throttled links (3,728 against 10.4 tokens per second); it is not a comparison with an unthrottled cluster.",
    "evidence": "emulated",
+   "extent": "test",
+   "extentNote": "4,000 steps",
    "gpus": 160,
    "kind": "one owner, several sites",
    "linkNote": "Links between workers were throttled to 1 Gbps.",
@@ -3888,6 +4268,12 @@
      "quote": "the throughputs of AllReduce, CocktailSGD, and DiLoCoX reach 10.4 tokens/s, 2,427 tokens/s, and 3,728 tokens/s ... 357x",
      "url": "https://arxiv.org/html/2506.21263v1",
      "value": "3,728 vs 10.4 tokens/s, 357x"
+    },
+    {
+     "field": "extent",
+     "quote": "The total training step of all experiments is set to a fixed 4,000 steps ... after 4,000 training steps, the losses of AllReduce, DiLoCoX, and CocktailSGD reach 3.90, 4.20, and 5.23, respectively.",
+     "url": "https://arxiv.org/html/2506.21263v1",
+     "value": "Test run"
     }
    ],
    "region": "Asia",
@@ -3910,6 +4296,8 @@
    "date": "2018-10-09",
    "datePrecision": "day",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "Trained to its stopping point within 100 rounds",
    "kind": "federated",
    "method": "federated averaging with an Adam-inspired adaptive aggregation over a crowdsourced dataset partitioned by speaker",
    "name": "Federated training of the Hey Snips wake word detector",
@@ -3929,6 +4317,12 @@
      "quote": "[Submitted on 9 Oct 2018 ( v1 ), last revised 18 Feb 2019 (this version, v4)]",
      "url": "https://arxiv.org/abs/1810.05512",
      "value": "2018-10-09"
+    },
+    {
+     "field": "extent",
+     "quote": "We show that a revisited Federated Averaging algorithm with per-coordinate averaging based on Adam in place of standard global averaging allows the training to reach a target stopping criterion of 95% recall per 5 FAH within 100 communication rounds on our crowdsourced dataset",
+     "url": "https://arxiv.org/pdf/1810.05512",
+     "value": "Full training run"
     }
    ],
    "region": "Europe",
@@ -3948,6 +4342,8 @@
    "datePrecision": "month",
    "efficiencyNote": "In simulation, convergence up to 7.5 times faster than DiLoCo for the 410M model, and 68.6 times faster than fully synchronous SGD when the 160M model was trained to match the public checkpoints.",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "Trained to a target loss; 160M model to 223 billion tokens",
    "kind": "one owner, several sites",
    "method": "hierarchical asynchronous local SGD with regional and global parameter servers",
    "name": "HALoS",
@@ -3979,6 +4375,12 @@
      "quote": "[Submitted on 5 Jun 2025]",
      "url": "https://arxiv.org/abs/2506.04531",
      "value": "2025-06-05"
+    },
+    {
+     "field": "extent",
+     "quote": "We fully train the Pythia-160M model with HALoS until it matches or exceeds the performance of the publicly available model checkpoints trained by fully synchronous SGD on one epoch of the Pile dataset (207B tokens). In practice, this requires training on 223B tokens",
+     "url": "https://arxiv.org/html/2506.04531v1",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -4000,6 +4402,8 @@
    "dev": "google-decoupled-diloco",
    "efficiencyNote": "Step time about the same as a co-located run and more than 10 to 20 times faster than data-parallel training across the same sites; the 88% goodput figure comes from a simulation of 1.2 million chips.",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A comparison of step times",
    "kind": "one owner, several sites",
    "linkNote": "2 to 5 Gbps of existing wide-area capacity.",
    "link_gbps": 5,
@@ -4040,6 +4444,12 @@
      "quote": "[Submitted on 23 Apr 2026]",
      "url": "https://arxiv.org/abs/2604.21428",
      "value": "2026-04-23"
+    },
+    {
+     "field": "extent",
+     "quote": "We now perform for real a distributed experiment on a custom Chinchilla-like (Hoffmann et al., 2022) dense architecture with 12B parameters. ... We display in Figure 14 the step time, normalized by the speed of a collocated Decoupled DiLoCo experiment",
+     "url": "https://arxiv.org/pdf/2604.21428",
+     "value": "Test run"
     }
    ],
    "region": "North America",
@@ -4065,6 +4475,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Eight workers communicating 500 times less reached a perplexity of 15.02 against 15.30 for the synchronous baseline with eight times the batch.",
    "evidence": "not stated",
+   "extent": "full",
+   "extentNote": "88,000 steps: 24,000 of pre-training, then 64,000 with DiLoCo",
    "kind": "one owner, several sites",
    "method": "DiLoCo: local AdamW steps with a Nesterov outer step every 500 steps",
    "name": "DiLoCo",
@@ -4097,6 +4509,12 @@
      "quote": "Baseline 8x batch size with microbatching ... 15.30 ... DiLoCo ... 15.02",
      "url": "https://arxiv.org/html/2311.08105v3",
      "value": "15.02 vs 15.30"
+    },
+    {
+     "field": "extent",
+     "quote": "In Figure 2, we show the performance through time of DiLoCo (in blue with k = 8 replicas in the non-i.i.d. data setting) when each worker performs T = 128 times H = 500 inner steps (64,000 steps in total). In this experiment, DiLoCo starts from a model θ(0) pretrained for 24,000 steps.",
+     "url": "https://arxiv.org/pdf/2311.08105v3",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -4115,6 +4533,7 @@
    "date": "2024-12-02",
    "datePrecision": "day",
    "evidence": "real",
+   "extent": "not stated",
    "kind": "several owners",
    "linkNote": "VentureBeat quotes a design floor of 100 Mbps down and 10 Mbps up.",
    "method": "DisTrO, a compressed optimiser for training over the internet",
@@ -4161,6 +4580,8 @@
    "distance_km": null,
    "efficiency_pct": null,
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "Eight aggregation rounds, stopped short of convergence by design",
    "gpus": 1788,
    "kind": "federated",
    "latencyNote": "Average ping round trip from the server at Argonne: 17.281 ms to Frontier and 45.205 ms to Perlmutter; under 1 ms to Aurora and Polaris, which sit at Argonne with the server.",
@@ -4269,6 +4690,12 @@
      "quote": "Supercomputer facility operated by the US Department of Energy in Berkeley, California",
      "url": "https://en.wikipedia.org/wiki/National_Energy_Research_Scientific_Computing_Center",
      "value": "Berkeley"
+    },
+    {
+     "field": "extent",
+     "quote": "Our experiments focus on demonstrating a functional cross-facility FL framework rather than training to full convergence; accordingly, we conduct eight global (synchronous) rounds for the 64-node experiment",
+     "url": "https://arxiv.org/html/2603.19544",
+     "value": "Test run"
     }
    ],
    "region": "North America",
@@ -4315,6 +4742,8 @@
    "date": "2025-08-27",
    "datePrecision": "day",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "10 federated rounds of fine-tuning, then evaluated",
    "gpus": 64,
    "kind": "federated",
    "method": "blockchain-coordinated federated fine-tuning with defences against poisoned updates",
@@ -4355,6 +4784,12 @@
      "quote": "arXiv:2507.15349v2 [cs.LG] 27 Aug 2025",
      "url": "https://arxiv.org/html/2507.15349v2",
      "value": "2025-08-27"
+    },
+    {
+     "field": "extent",
+     "quote": "we fine-tuned Qwen-2.5 72b on 8 domain-specific datasets across 8 clients using QLoRA (Dettmers et al., 2023) combined with PEFT (Mangrulkar et al., 2022). ... conducted training over 3 local epochs and 20 local steps per client with 10 global communication rounds for FL.",
+     "url": "https://arxiv.org/pdf/2507.15349v2",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -4373,6 +4808,8 @@
    "date": "2025-04-24",
    "datePrecision": "day",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "150M model, 18,000 steps, evaluated on validation perplexity",
    "gpus": 4,
    "kind": "one owner, several sites",
    "method": "DiLoCo-style local SGD with fragment streaming, Taylor-expansion delay compensation and adaptive transmission",
@@ -4399,6 +4836,12 @@
      "quote": "[Submitted on 24 Apr 2025]",
      "url": "https://arxiv.org/abs/2504.17672",
      "value": "2025-04-24"
+    },
+    {
+     "field": "extent",
+     "quote": "Training Hyperparameters: All models are trained for a total of 18,000 local training steps.",
+     "url": "https://arxiv.org/pdf/2504.17672",
+     "value": "Full training run"
     }
    ],
    "region": "China",
@@ -4416,6 +4859,8 @@
    "date": "2026-10-19",
    "datePrecision": "day",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "Time per iteration over nine iterations",
    "gpus": 6,
    "kind": "several owners",
    "method": "automatic pipeline-parallel planning with GPU selection and non-uniform layer partitioning over a WireGuard VPN",
@@ -4435,6 +4880,12 @@
      "quote": "[Submitted on 19 Oct 2026]",
      "url": "https://arxiv.org/abs/2610.26178",
      "value": "2026-10-19"
+    },
+    {
+     "field": "extent",
+     "quote": "Table 2. Real-hardware scaling configurations. Avg. iteration times are measured over iterations 1-9, excluding warm-up (iteration 0).",
+     "url": "https://arxiv.org/html/2610.26178v1",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -4457,6 +4908,7 @@
    "efficiencyNote": "Average training speed relative to co-located devices on fast links, with a sustained peak of 82%; model FLOP utilisation averaged 30.8%.",
    "efficiency_pct": 65,
    "evidence": "real",
+   "extent": "not stated",
    "gpus": 48,
    "kind": "several owners",
    "linkNote": "Median upload of 856 Mbps and download of 1,322 Mbps per peer.",
@@ -4486,6 +4938,8 @@
    "date": "2025-07-07",
    "datePrecision": "day",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "Pre-training of the released Gemini 2.5 models",
    "kind": "one owner, several sites",
    "method": "synchronous data parallelism across multiple 8,960-chip TPUv5p pods distributed across several data centres",
    "mixedChips": false,
@@ -4506,6 +4960,12 @@
      "quote": "[Submitted on 7 Jul 2025 (v1), last revised 19 Dec 2025 (this version, v6)]",
      "url": "https://arxiv.org/abs/2507.06261",
      "value": "2025-07-07"
+    },
+    {
+     "field": "extent",
+     "quote": "This model family is the first to be trained on TPUv5p architecture. We employed synchronous data-parallel training to parallelise over multiple 8960-chip pods of Google’s TPUv5p accelerators, distributed across multiple datacenters. The main advances in software pre-training infrastructure",
+     "url": "https://arxiv.org/pdf/2507.06261",
+     "value": "Full training run"
     }
    ],
    "selfReported": true,
@@ -4523,6 +4983,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Matches synchronous local SGD per update and beats it in simulated wall-clock time.",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "88,000 steps per model, the first 24,000 as ordinary pre-training",
    "kind": "one owner, several sites",
    "method": "asynchronous local SGD with delayed Nesterov updates and dynamic local steps",
    "name": "Asynchronous Local-SGD for language modelling",
@@ -4549,6 +5011,12 @@
      "quote": "arXiv API: 2401.09135 published 2024-01-17",
      "url": "https://export.arxiv.org/api/query?id_list=2401.09135",
      "value": "2024-01-17"
+    },
+    {
+     "field": "extent",
+     "quote": "The total number of steps is set to 88,000 for all models, with 24,000 steps of pre-training done without any federated learning methods, akin to post Local-SGD (Lin et al., 2020).",
+     "url": "https://arxiv.org/pdf/2401.09135v2",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -4568,6 +5036,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Across three cloud regions with about 92 ms latency, 300.8 samples per second against 7.23 for model-parallel training with feed-forward blocks, and 0.68 against 0.01 with Transformer blocks; the comparison is with another method, not with one site.",
    "evidence": "simulated",
+   "extent": "test",
+   "extentNote": "Throughput over 10 batches",
    "kind": "one owner, several sites",
    "method": "decentralised mixture of experts found through a distributed hash table, trained asynchronously",
    "name": "Learning@home (decentralised mixture of experts)",
@@ -4598,6 +5068,12 @@
      "quote": "[Submitted on 10 Feb 2020 (v1)",
      "url": "https://arxiv.org/abs/2002.04013",
      "value": "2020-02-10"
+    },
+    {
+     "field": "extent",
+     "quote": "we can measure the throughput of the entire model as the time it takes to process 10 batches and dividing it by the total number of processed examples. ... we rented 3 instances with Tesla K80 hosted in West US, East US, and West Europe with average network latency of 92.49 ± 32.42 ms.",
+     "url": "https://arxiv.org/pdf/2002.04013",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -4619,6 +5095,8 @@
    "efficiencyNote": "Compute utilisation of 90 to 95%; the all-reduce took 6.9% of training time.",
    "efficiency_pct": 90,
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A demonstration measured by compute utilisation",
    "gpus": 32,
    "kind": "several owners",
    "linkNote": "127 to 935 Mbit/s measured between nodes.",
@@ -4692,6 +5170,12 @@
      "quote": "arXiv:2407.07852v1 [cs.LG] 10 Jul 2024",
      "url": "https://arxiv.org/html/2407.07852v1",
      "value": "2024-07-10"
+    },
+    {
+     "field": "extent",
+     "quote": "To showcase the functionality of decentralized training with OpenDiLoCo executed across different continents, we utilize our Hivemind implementation. ... We train our 1.1B parameter model with 500 local steps, as in our scaling experiment.",
+     "url": "https://arxiv.org/html/2407.07852v1",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -4720,6 +5204,8 @@
    "efficiencyNote": "Performance of over 95%.",
    "efficiency_pct": 95,
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A live-network trial on 32 cards, measured by time per iteration",
    "gpus": 32,
    "kind": "one owner, several sites",
    "linkNote": "Interconnect of 2 × 800G between the two centres.",
@@ -4760,6 +5246,12 @@
      "quote": "百亿 AI大模型跨域分布式训练性能达到 95% 以上",
      "url": "https://www.zte.com.cn/content/dam/zte-site/res-www-zte-com-cn/mediares/magazine/publication/com_cn/article/202506/3.pdf",
      "value": 95
+    },
+    {
+     "field": "extent",
+     "quote": "搭建基于光传送网（OTN）的跨智算中心现网试验环境 [built a live-network experimental environment across AI computing centres based on an optical transport network (OTN)] ... 将拉远场景在同一时间内完成的训练进度占比作为等效算力指标 [the share of training progress completed in the same time in the remote scenario is taken as the measure of equivalent computing power]",
+     "url": "https://www.zte.com.cn/content/dam/zte-site/res-www-zte-com-cn/mediares/magazine/publication/com_cn/article/202506/3.pdf",
+     "value": "Test run"
     }
    ],
    "region": "Asia",
@@ -4783,6 +5275,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Simulated: 95% compute utilisation at 1 to 5 Gbit/s where data-parallel training needs 100 to 300 Gbit/s, with 400 times fewer bits exchanged.",
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "Compute-optimal budget, 83 billion tokens at 4B",
    "kind": "one owner, several sites",
    "method": "streaming partial synchronisation with overlapped communication and 4-bit quantisation",
    "name": "Streaming DiLoCo",
@@ -4821,6 +5315,12 @@
      "quote": "arXiv:2501.18512v1 [cs.CL] 30 Jan 2025",
      "url": "https://arxiv.org/html/2501.18512v1",
      "value": "2025-01-30"
+    },
+    {
+     "field": "extent",
+     "quote": "Except mentioned otherwise, we use the C4 dataset (Raffel et al., 2020) and train models from 35 million to 4 billion parameters, all with a sequence length of 1,024. Each scale is trained with the chinchilla-optimal number of steps.",
+     "url": "https://arxiv.org/pdf/2501.18512v1",
+     "value": "Full training run"
     }
    ],
    "region": "North America",
@@ -4841,6 +5341,8 @@
    "datePrecision": "month",
    "efficiencyNote": "1.9 to 2.45 times the throughput of the DTFM planner on real GPUs in four zones; Sailor's own plan kept to one region.",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A throughput measurement on real GPUs",
    "kind": "one owner, several sites",
    "method": "automated planner for pipeline and data parallelism over heterogeneous and geo-distributed GPUs",
    "mixedChips": false,
@@ -4873,6 +5375,12 @@
      "quote": "[Submitted on 23 Apr 2025 ( v1 ), last revised 26 Sep 2025 (this version, v2)]",
      "url": "https://arxiv.org/abs/2504.17096",
      "value": "2025-04-23"
+    },
+    {
+     "field": "extent",
+     "quote": "Small-scale results on real hardware: Figure 11 shows an experiment with small-scale cluster in 4 cloud zones (2 regions) using 4 and 8 A100 GPUs per zone. ... Sailor leads to 1.9× and 2.45× higher throughput than DTFM for two cluster sizes.",
+     "url": "https://arxiv.org/html/2504.17096v2",
+     "value": "Test run"
     }
    ],
    "region": "North America",
@@ -4895,6 +5403,8 @@
    "efficiencyNote": "Simulated: with pipeline replicas on 100 Mb/s to 1 Gb/s links, compute utilisation above 97%.",
    "efficiency_pct": null,
    "evidence": "simulated",
+   "extent": "full",
+   "extentNote": "Compute-optimal budgets, 10 billion tokens at 1B",
    "gpus": null,
    "kind": "several owners",
    "latency_ms": null,
@@ -4938,6 +5448,12 @@
      "quote": "Affiliation: Covenant AI ... Affiliation: Mila, Concordia University",
      "url": "https://arxiv.org/html/2601.02360",
      "value": "Covenant AI; Mila"
+    },
+    {
+     "field": "extent",
+     "quote": "Unless otherwise stated, we use H = 50 inner steps and Chinchilla-optimal [3] training budgets on the DCLM dataset [5]. ... Table 6: 1B parameter results with SparseLoCo on DCLM (sequence length 1024, 10B tokens).",
+     "url": "https://arxiv.org/pdf/2601.02360",
+     "value": "Full training run"
     }
    ],
    "region": null,
@@ -4962,6 +5478,8 @@
    "date": "2022-07-07",
    "datePrecision": "day",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A demonstration through about 80% of a 31,250-step schedule",
    "kind": "several owners",
    "method": "DeDLOC-style collaborative training on Hivemind with 8-bit compression",
    "name": "Training Transformers Together",
@@ -4994,6 +5512,12 @@
      "quote": "[Submitted on 7 Jul 2022]",
      "url": "https://arxiv.org/abs/2207.03481",
      "value": "2022-07-07"
+    },
+    {
+     "field": "extent",
+     "quote": "In this demonstration, we collaboratively trained a text-to-image transformer similar to OpenAI DALL-E. ... The training run lasted for 2.5 months and passed ≈80% of the training schedule.",
+     "url": "https://arxiv.org/pdf/2207.03481",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -5015,6 +5539,7 @@
    "distance_km": 600,
    "efficiencyNote": "Compute efficiency of over 95% at 600 km; a report of a June 2026 forum says it rose from 40%.",
    "evidence": "deployment",
+   "extent": "not stated",
    "kind": "one owner, several sites",
    "mesh": "pair",
    "method": "distributed training and inference between an enterprise site and a regional computing centre over an intelligent IP wide-area network",
@@ -5081,6 +5606,8 @@
    "datePrecision": "day",
    "dev": "brics-fl-three-systems",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "A proof of concept: eight rounds on CIFAR-10",
    "gpus": 12,
    "kind": "federated",
    "mesh": "star",
@@ -5153,6 +5680,12 @@
      "quote": "housed in a new, energy efficient Modular Data Centre in Bristol, UK",
      "url": "https://arxiv.org/pdf/2410.11199",
      "value": "Bristol"
+    },
+    {
+     "field": "extent",
+     "quote": "We assess the feasibility of running unmodified production FL frameworks on batch-scheduled HPC with a proof-of-concept (PoC) implementation. It is not intended as a performance benchmark, but (1) demonstrates cross-silo federation across three independently administered systems",
+     "url": "https://arxiv.org/html/2611.30381",
+     "value": "Test run"
     }
    ],
    "region": "Europe",
@@ -5186,6 +5719,8 @@
    "efficiencyNote": "Share of the efficiency of a centralised H100 baseline, which the paper measures as tokens per second per unit of pooled spec-sheet compute.",
    "efficiency_pct": 63,
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "500 billion tokens over 40 days",
    "kind": "several owners",
    "linkNote": "200 Mbit/s is the admission floor per contributor, with a round-trip limit of 80 ms.",
    "link_gbps": 0.2,
@@ -5245,6 +5780,12 @@
      "quote": "[Submitted on 14 Jul 2026]",
      "url": "https://arxiv.org/abs/2607.13332",
      "value": "2026-07-14"
+    },
+    {
+     "field": "extent",
+     "quote": "We began the run on 14 May 2026 and finished on 23 June 2026, for a total run duration of 40 days. In total, the run processed 500B tokens, with a measured 30.8 ZettaFLOPs ... of compute performed over its full duration.",
+     "url": "https://arxiv.org/html/2607.13332v1",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -5266,6 +5807,8 @@
    "datePrecision": "month",
    "efficiencyNote": "Training up to 17 times faster than baselines, and GPU utilisation of up to 94% once idle time is filled with inference; data-parallel training slowed more than 15 times at 40 ms.",
    "evidence": "emulated",
+   "extent": "test",
+   "extentNote": "Time per iteration on a 12-GPU testbed",
    "gpus": 12,
    "kind": "one owner, several sites",
    "linkNote": "Single TCP connections gave 293 to 1,220 Mbps at delays of 10 to 40 ms; parallel connections raised this to 5 Gbps.",
@@ -5306,6 +5849,12 @@
      "quote": "[Submitted on 16 Nov 2024 ( v1 ), last revised 18 Oct 2025 (this version, v2)]",
      "url": "https://arxiv.org/abs/2411.14458",
      "value": "2024-11-16"
+    },
+    {
+     "field": "extent",
+     "quote": "Figure 9. [Testbed] Training latency (for one iteration) for GPT-A and GPT-B for different WAN latencies and number of microbatches (M). ... Fig.10 shows the training latency per iteration (average) for GPT-A and GPT-B.",
+     "url": "https://arxiv.org/html/2411.14458v2",
+     "value": "Test run"
     }
    ],
    "region": "Asia",
@@ -5326,6 +5875,8 @@
    "datePrecision": "day",
    "efficiencyNote": "1.45 to 9.39 times faster than baseline methods; the abstract speaks of three testbeds, the set-up section of four, and Table 5 lists two, of 24 and 48 GPUs.",
    "evidence": "emulated",
+   "extent": "test",
+   "extentNote": "Time per iteration",
    "gpus": 48,
    "kind": "one owner, several sites",
    "linkNote": "Links of 8 Mbps to 10 Gbps.",
@@ -5359,6 +5910,12 @@
      "quote": "our system and method can achieve 1.45 - 9.39x speedup compared to baseline methods",
      "url": "https://arxiv.org/html/2410.12707v1",
      "value": "1.45-9.39x"
+    },
+    {
+     "field": "extent",
+     "quote": "We use the averaged time costs as the latency of training one iteration (including processing all micro batches). ... As LLM like GPT2-XL is our main focus, we measure its latency four different testbeds.",
+     "url": "https://arxiv.org/html/2410.12707v1",
+     "value": "Test run"
     }
    ],
    "region": "Asia",
@@ -5380,6 +5937,8 @@
    "efficiencyNote": "Compute utilisation, the share of time not spent communicating: 83.0% for the global setting, 85.6% for the US plus Europe and 95.7% within the US. Model FLOP utilisation was 36.0% globally against 43.3% for the baseline.",
    "efficiency_pct": 83,
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "1 trillion tokens over 42 days, model released",
    "gpus": 112,
    "kind": "several owners",
    "linkNote": "Links between nodes ranged from 500 Mb/s to 4 Gb/s.",
@@ -5488,6 +6047,12 @@
      "quote": "Figure 2: Locations of the nodes by all 30 compute contributors for intellect-1. The lines between nodes illustrate the Ring-All-Reduce topology, spanning the whole globe from the US to Europe, Asia, and back to the US.",
      "url": "https://arxiv.org/html/2412.01152v1",
      "value": "Eight cities"
+    },
+    {
+     "field": "extent",
+     "quote": "The pre-training of INTELLECT-1 for 1 trillion tokens took place over 42 days, from October 10, 2024, to November 22, 2024. ... We open-source the INTELLECT-1 base model, intermediate checkpoints, pre-training data, post-trained checkpoints, post-train data",
+     "url": "https://arxiv.org/html/2412.01152v1",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -5512,6 +6077,8 @@
    "date": "2023-05-29",
    "datePrecision": "month",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "More than 20 models trained and deployed",
    "kind": "federated",
    "method": "DP-FTRL with adaptive clipping across user devices",
    "name": "Gboard language models with differential privacy",
@@ -5531,6 +6098,12 @@
      "quote": "[Submitted on 29 May 2023 ( v1 ), last revised 17 Jul 2023 (this version, v2)]",
      "url": "https://arxiv.org/abs/2305.18465",
      "value": "2023-05-29"
+    },
+    {
+     "field": "extent",
+     "quote": "With the help of pretraining on public data, we train and deploy more than twenty Gboard LMs that achieve high utility and ρ−zCDP privacy guarantees with ρ ∈ (0.2, 2), with two models additionally trained with secure aggregation",
+     "url": "https://arxiv.org/pdf/2305.18465",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -5550,6 +6123,8 @@
    "datePrecision": "day",
    "efficiencyNote": "The abstract claims convergence matching data-centre systems on 100 Gbps links, with up to 99% compression of activations.",
    "evidence": "real",
+   "extent": "test",
+   "extentNote": "1,000 iterations to compare speed",
    "gpus": 64,
    "kind": "one owner, several sites",
    "linkNote": "The abstract speaks of consumer connections as slow as 80 Mbps. The 8B run's lowest bandwidth was 60 Mbps (0.06 Gbps by unit conversion); the 80 Mbps in the abstract belongs to smaller experiments.",
@@ -5597,6 +6172,12 @@
      "quote": "[Submitted on 2 Jun 2025 (v1)",
      "url": "https://arxiv.org/abs/2506.01260",
      "value": "2025-06-02"
+    },
+    {
+     "field": "extent",
+     "quote": "To further explore the scalability, we trained a LLaMA 8B parameter variant ... on the C4 dataset across 64 L4 GPUs distributed across 8 instances. ... 8B Llama training for 1000 Iterations",
+     "url": "https://arxiv.org/html/2506.01260v3",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -5623,6 +6204,7 @@
    "distance_km": 120,
    "efficiencyNote": "The abstract says the design holds the performance loss from long-haul transmission to 3% against baseline approaches.",
    "evidence": "real",
+   "extent": "not stated",
    "gpus": 1024,
    "kind": "one owner, several sites",
    "method": "long-haul lossless network between data centres for language-model training",
@@ -5650,6 +6232,7 @@
    "distance_km": 35,
    "efficiencyNote": "Training time 1.005 times that of a single location over the photonic link, against 4.657 times over the internet; a 3,000 km case emulated by added delay gave 1.07 times.",
    "evidence": "real",
+   "extent": "not stated",
    "gpus": 4,
    "kind": "one owner, several sites",
    "link_gbps": 100,
@@ -5690,6 +6273,8 @@
    "datePrecision": "day",
    "efficiencyNote": "In the eight-region case, 1.7 to 3.5 times slower than data-centre training with Megatron or DeepSpeed, as the introduction and the results put it; the opening of the Evaluation section says 1.7 to 2.3.",
    "evidence": "emulated",
+   "extent": "test",
+   "extentNote": "Partial training to compare speed",
    "gpus": 64,
    "kind": "one owner, several sites",
    "latencyNote": "Latency of 10 to 250 ms was imposed by the authors, not measured on a run.",
@@ -5738,6 +6323,12 @@
      "quote": "our prototype in the global heterogeneous setting is only 1.7-3.5x slower than Megatron/Deepspeed in data centers; it is only 1.7 - 2.3x slower than these systems in data centers",
      "url": "https://arxiv.org/pdf/2206.01288",
      "value": "1.7-3.5x; 1.7-2.3x"
+    },
+    {
+     "field": "extent",
+     "quote": "Note that we also do not train a full system to full convergence, instead running partial training to confirm intermediate result equivalence across regimes.",
+     "url": "https://arxiv.org/pdf/2206.01288",
+     "value": "Test run"
     }
    ],
    "region": "Global",
@@ -5758,6 +6349,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Described as competitive per iteration with an AdamW baseline; both reach 51.0 on HellaSwag.",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "20,000 communication rounds, model released",
    "kind": "several owners",
    "method": "Gauntlet incentive scheme with the DeMo compressed optimiser, exchanged through S3-compatible buckets",
    "name": "Templar-1B (Gauntlet)",
@@ -5789,6 +6382,12 @@
      "quote": "arXiv:2505.21684v1 [cs.LG] 27 May 2025",
      "url": "https://arxiv.org/html/2505.21684v1",
      "value": "2025-05-27"
+    },
+    {
+     "field": "extent",
+     "quote": "We deployed Gauntlet to train a 1.2B model for 20K communication rounds in a completely permissionless manner. ... Our live 1.2B run ... yielded a competitive (on a per-iteration basis) 1.2B model",
+     "url": "https://arxiv.org/html/2505.21684v1",
+     "value": "Full training run"
     }
    ],
    "region": "Global",
@@ -5808,6 +6407,8 @@
    "datePrecision": "day",
    "efficiencyNote": "Per inner step, 4 times faster than DiLoCo and 351 times faster than FSDP at 100 Mb/s; not a ratio against one site.",
    "evidence": "emulated",
+   "extent": "test",
+   "extentNote": "Timing runs of two outer steps",
    "gpus": 32,
    "kind": "one owner, several sites",
    "linkNote": "Tested at 100 Mb/s, 1 Gb/s and 100 Gb/s.",
@@ -5848,6 +6449,12 @@
      "quote": "[Submitted on 12 Jun 2025 (this version), latest version 8 Sep 2026 ( v2 )]",
      "url": "https://arxiv.org/abs/2506.10911v1",
      "value": "2025-06-12"
+    },
+    {
+     "field": "extent",
+     "quote": "we recorded the average inner-step times for FSDP, DiLoCo, and NoLoCo on 32 workers under bandwidth-limited interconnects. Each run uses the medium model with pure DP, and executes two outer steps using a different interconnect speeds.",
+     "url": "https://arxiv.org/pdf/2506.10911",
+     "value": "Test run"
     }
    ],
    "selfReported": true,
@@ -5869,6 +6476,8 @@
    "date": "2024-10-07",
    "datePrecision": "day",
    "evidence": "real",
+   "extent": "full",
+   "extentNote": "1.3B model: 14 rounds of 500 local steps, then evaluated",
    "kind": "federated",
    "method": "DEPT: decoupled embeddings per data source with a shared transformer body aggregated by an outer optimiser, on the Flower framework",
    "name": "DEPT vocabulary-agnostic federated pre-training up to 1.3B",
@@ -5888,6 +6497,12 @@
      "quote": "[Submitted on 7 Oct 2024 ( v1 ), last revised 7 Apr 2025 (this version, v5)]",
      "url": "https://arxiv.org/abs/2410.05021",
      "value": "2024-10-07"
+    },
+    {
+     "field": "extent",
+     "quote": "For our experiments, we train decoder-only transformers—currently the most relevant architectures—ranging from 125M to 1.3B parameters ... Our results show that DEPT improves transformer body generalization (Tables 4 and 3), enhancing robustness (Fig. 3), plasticity (Fig. 4), and downstream performance (Table 7)",
+     "url": "https://arxiv.org/html/2410.05021",
+     "value": "Full training run"
     }
    ],
    "region": "North America and Europe",
