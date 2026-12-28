@@ -47,16 +47,17 @@ if len(sys.argv) > 1 and sys.argv[1] in ('--share', '--public', '--export'):
     keep['companies'] = snap.get('companies', {})
     keep['frontier'] = snap.get('frontier', {})
     keep['developments'] = {k: v for k, v in keep['developments'].items() if v.get('status') == 'approved'}
-    # Inbox items that proposed a run or a rule are working material, never news.
-    keep['developments'] = {k: v for k, v in keep['developments'].items() if not re.match(r'(Run|Rule|Rule update):\s', v.get('title', ''), re.I)}
+    # Inbox items that proposed a run, a rule or a company are working material, never news.
+    keep['developments'] = {k: v for k, v in keep['developments'].items() if not re.match(r'(Run|Rule|Rule update|Company|Company update):\s', v.get('title', ''), re.I)}
     keep['runs'] = {k: v for k, v in keep['runs'].items() if v.get('scope') not in ('out', 'pending')}
     # The review field records how a source was read; it stays in the private tracker.
     for col in ('runs', 'figures', 'developments', 'rules', 'concepts', 'companies', 'frontier'):
         for v in keep[col].values():
             v.pop('review', None)
-    # A rule draft waiting in the Inbox is working material, not part of the record.
+    # A rule or company draft waiting in the Inbox is working material, not part of the record.
     for v in keep['developments'].values():
         v.pop('ruleDraft', None)
+        v.pop('companyDraft', None)
     # Fields that record the scan's review, not the record: dropped from every copy that leaves the tracker.
     for v in keep['developments'].values():
         for f in ('pred', 'predWhy', 'by', 'via'):

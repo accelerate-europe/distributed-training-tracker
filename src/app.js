@@ -252,8 +252,8 @@ var QLAB={extent:"Training",params_b:"Parameters",tokens_b:"Tokens",gpus:"Accele
 var QLAB2={note:"Note",region:"Region",plain:"Summary",placed:"Sites"};
 function qLabel(f){ var out=[]; String(f).split(/[\/,]/).forEach(function(p){ var k=p.trim().replace(/\s*\(.*\)\s*$/,"").split(/\s+/)[0], l=QLAB[k]||QLAB2[k]; if(l&&out.indexOf(l)<0) out.push(l); }); return out; }
 function normQuotes(a){ return (Array.isArray(a)?a:[]).filter(function(x){ return x&&str(x.field)&&str(x.quote)&&/^https?:\/\//.test(str(x.url)); }).map(function(x){ return {f:x.field,l:qLabel(x.field),v:x.value==null?"":String(x.value),q:x.quote,u:x.url,n:str(x.n)}; }); }
-/* Inbox items that propose a run or a rule ("Run: …", "Rule: …", "Rule update: …") are working material: once decided they stay in the Inbox and never show as news. */
-function wfItem(it){ return /^(Run|Rule|Rule update):\s/i.test(String(it&&it.title||"")); }
+/* Inbox items that propose a run, a rule or a company ("Run: …", "Rule: …", "Rule update: …", "Company: …", "Company update: …") are working material: once decided they stay in the Inbox and never show as news. */
+function wfItem(it){ return /^(Run|Rule|Rule update|Company|Company update):\s/i.test(String(it&&it.title||"")); }
 /* The quotes behind a run's figures, folded under "Read in the sources" with their count; a quote that backs several figures shows once, with all their labels.
    Opened once, it stays open for the rest of the visit, across runs and redraws; in the Inbox it is open. */
 var QOPEN=false;
